@@ -1,13 +1,22 @@
 import { supabase } from "./js/supabase.js";
 
-const TEHRAN_SHIPPING = 150000;
-const OTHER_CITY_SHIPPING = 250000;
+const POST_PISHTAZ_SHIPPING = 100000;
+const TIPAX_SHIPPING_ESTIMATE = 300000; // پرداخت موقع تحویل (بین 250000 تا 350000)
+const CUSTOM_ORDER_DRAFT_KEY = "pendingCustomOrder";
+
+const CUSTOM_TYPE_FALLBACK = {
+    plaque: { label: "پلاک با طرح دلخواه", price: 380000 },
+    album: { label: "آلبوم با طرح دلخواه", price: 620000 }
+};
 
 let currentUser = null;
 let cart = null;
 let cartItems = [];
 let products = [];
 let promo = null;
+let isCustomMode = false;
+let customDraft = null;
+let customCatalog = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -34,18 +43,10 @@ function esc(value) {
 }
 
 function getShippingCost(city) {
-const normalizedCity = city
-    .trim()
-    .toLowerCase();
-
-if (
-    normalizedCity === "تهران" ||
-    normalizedCity === "tehran"
-) {
-    return TEHRAN_SHIPPING;
+    // پست پیشتاز: 100000 تومان (پرداخت در پرداخت)
+    // تیپاکس: پرداخت موقع تحویل (~300000 تومان)
+    return POST_PISHTAZ_SHIPPING;
 }
-
-return OTHER_CITY_SHIPPING;}
 
 function errorMessage(message) {
     const text = String(message || "").toLowerCase();
@@ -57,8 +58,15 @@ function errorMessage(message) {
         ["insufficient stock", "موجودی یکی از محصولات کافی نیست."],
         ["shipping name", "نام و نام خانوادگی الزامی است."],
         ["shipping phone", "شماره تماس الزامی است."],
+        ["postal code is invalid", "کد پستی وارد شده معتبر نیست."],
+        ["shipping postal", "کد پستی الزامی است."],
         ["shipping address", "آدرس ارسال الزامی است."],
         ["shipping city", "شهر الزامی است."],
+        ["contact name", "نام و نام خانوادگی الزامی است."],
+        ["contact phone", "شماره تماس الزامی است."],
+        ["unknown custom order type", "نوع سفارش اختصاصی نامعتبر است."],
+        ["invalid image path", "فایل طرح معتبر نیست. لطفاً دوباره از صفحه سفارش اختصاصی اقدام کنید."],
+        ["custom order draft", "اطلاعات سفارش اختصاصی پیدا نشد. لطفاً دوباره از صفحه سفارش اختصاصی اقدام کنید."],
         ["must be logged in", "لطفاً ابتدا وارد حساب کاربری شوید."],
         ["active payment already exists", "برای این سفارش یک پرداخت فعال وجود دارد."],
         ["order not found", "سفارش پیدا نشد."]
@@ -73,6 +81,81 @@ function errorMessage(message) {
         : (message || "خطایی هنگام انجام عملیات رخ داد.");
 
 
+}
+
+function clearCustomDraft() {
+    sessionStorage.removeItem(CUSTOM_ORDER_DRAFT_KEY);
+    customDraft = null;
+}
+
+function readCustomDraft() {
+    const params = new URLSearchParams(window.location.search);
+    const wantsCustom = params.get("custom") === "1";
+    const raw = sessionStorage.getItem(CUSTOM_ORDER_DRAFT_KEY);
+
+    if (!wantsCustom) {
+        return null;
+    }
+
+    if (!raw) {
+        throw new Error("Custom order draft not found");
+    }
+
+    let draft;
+    try {
+        draft = JSON.parse(raw);
+    } catch (error) {
+        sessionStorage.removeItem(CUSTOM_ORDER_DRAFT_KEY);
+        throw new Error("Custom order draft not found");
+    }
+
+    const type = draft?.custom_type === "album" ? "album" : "plaque";
+    if (!draft || !draft.contact_name || !draft.contact_phone) {
+        sessionStorage.removeItem(CUSTOM_ORDER_DRAFT_KEY);
+        throw new Error("Custom order draft not found");
+    }
+
+    return { ...draft, custom_type: type };
+}
+
+async function loadCustomCatalog(draft) {
+    const fallback = CUSTOM_TYPE_FALLBACK[draft.custom_type] || CUSTOM_TYPE_FALLBACK.plaque;
+
+    try {
+        const { data, error } = await supabase
+            .from("custom_order_products")
+            .select("code,label_fa,price")
+            .eq("code", draft.custom_type)
+            .eq("is_active", true)
+            .maybeSingle();
+
+        if (error) throw error;
+        if (!data) throw new Error("Catalog row missing");
+
+        customCatalog = {
+            code: data.code,
+            label: data.label_fa,
+            price: Number(data.price) || 0
+        };
+    } catch (error) {
+        console.warn("Custom catalog load failed, using display fallback:", error);
+        customCatalog = {
+            code: draft.custom_type,
+            label: fallback.label,
+            price: fallback.price
+        };
+    }
+
+    if (!customCatalog.price) {
+        throw new Error("Custom order draft not found");
+    }
+}
+
+function customDetailLine(draft) {
+    if (draft.custom_type === "album") {
+        return [draft.artist_name, draft.album_name].filter(Boolean).join(" — ");
+    }
+    return draft.design_title || "";
 }
 
 function showError(message) {
@@ -113,6 +196,9 @@ function getShipping() {
     const city =
         $("shippingCity")?.value.trim() || "";
 
+    const postalCode =
+        $("shippingPostalCode")?.value.trim() || "";
+
     const address =
         $("shippingAddress")?.value.trim() || "";
 
@@ -146,6 +232,26 @@ function getShipping() {
         return null;
     }
 
+    if (!postalCode) {
+        showError(
+            "لطفاً کد پستی خود را وارد کنید."
+        );
+
+        $("shippingPostalCode")?.focus();
+
+        return null;
+    }
+
+    if (!/^[1-9][0-9]{9}$/.test(postalCode)) {
+        showError(
+            "کد پستی وارد شده معتبر نیست."
+        );
+
+        $("shippingPostalCode")?.focus();
+
+        return null;
+    }
+
     if (!address) {
         showError(
             "لطفاً آدرس کامل خود را وارد کنید."
@@ -160,8 +266,9 @@ function getShipping() {
         name,
         phone,
         city,
+        postalCode,
         address,
-        shippingCost: getShippingCost(city)
+        shippingCost: getCurrentShippingCost()
     };
 
 
@@ -326,7 +433,40 @@ function productFor(item) {
     );
 }
 
+function applyCustomChrome() {
+    if (!isCustomMode) return;
+
+    const title = $("checkoutTitle");
+    if (title) title.textContent = "CUSTOM CHECKOUT";
+
+    const subtitle = $("checkoutSubtitle");
+    if (subtitle) subtitle.textContent = "SHIPPING & PAYMENT";
+
+    const backCart = $("checkoutBackCart");
+    if (backCart) {
+        backCart.href = "/#custom-order";
+        backCart.textContent = "← BACK TO CUSTOM ORDER";
+    }
+
+    const errorBack = $("checkoutPageErrorBack");
+    if (errorBack) {
+        errorBack.href = "/#custom-order";
+        errorBack.textContent = "← BACK TO CUSTOM ORDER";
+    }
+
+    if (customDraft?.contact_name && !$("shippingName")?.value) {
+        $("shippingName").value = customDraft.contact_name;
+    }
+    if (customDraft?.contact_phone && !$("shippingPhone")?.value) {
+        $("shippingPhone").value = customDraft.contact_phone;
+    }
+}
+
 function subtotal() {
+    if (isCustomMode) {
+        return Number(customCatalog?.price) || 0;
+    }
+
     return cartItems.reduce(
         (sum, item) => {
             const product = productFor(item);
@@ -345,6 +485,11 @@ function subtotal() {
 }
 
 async function refreshPromo() {
+    if (isCustomMode) {
+        promo = null;
+        return;
+    }
+
     try {
         const raw =
             sessionStorage.getItem(
@@ -407,13 +552,11 @@ async function refreshPromo() {
 }
 
 function getCurrentShippingCost() {
-    const city =
-        $("shippingCity")?.value.trim() || "";
-
-
-    return getShippingCost(city);
-
-
+    const method = document.querySelector('input[name="shippingMethod"]:checked')?.value || "post";
+    if (method === "tipax") {
+        return 0; // پرداخت موقع تحویل
+    }
+    return POST_PISHTAZ_SHIPPING;
 }
 
 function renderItems() {
@@ -422,6 +565,28 @@ function renderItems() {
 
 
     if (!box) {
+        return;
+    }
+
+    if (isCustomMode) {
+        const label = customCatalog?.label || CUSTOM_TYPE_FALLBACK[customDraft?.custom_type]?.label || "سفارش اختصاصی";
+        const detail = customDraft ? customDetailLine(customDraft) : "";
+        const hasImage = Boolean(customDraft?.image_path);
+
+        box.innerHTML = `
+            <article class="checkout-item">
+                <div class="checkout-item-image">
+                    <div class="checkout-no-image">N</div>
+                </div>
+                <div class="checkout-item-info">
+                    <h3>${esc(label)}</h3>
+                    ${detail ? `<p>${esc(detail)}</p>` : ""}
+                    <p>QTY: 1</p>
+                    ${hasImage ? "<p>📷 طرح پیوست شده</p>" : ""}
+                </div>
+                <div class="checkout-item-price">${money(subtotal())}</div>
+            </article>
+        `;
         return;
     }
 
@@ -530,8 +695,11 @@ function renderSummary() {
     }
 
     if ($("checkoutShipping")) {
+        const method = document.querySelector('input[name="shippingMethod"]:checked')?.value || "post";
         $("checkoutShipping").textContent =
-            money(shipping);
+            method === "tipax"
+                ? "پرداخت موقع تحویل"
+                : money(shipping);
     }
 
     if ($("checkoutTax")) {
@@ -552,8 +720,9 @@ function renderSummary() {
     }
 
     if ($("checkoutCartCount")) {
-        const count =
-            cartItems.reduce(
+        const count = isCustomMode
+            ? 1
+            : cartItems.reduce(
                 (sum, item) =>
                     sum +
                     (Number(item.quantity) || 0),
@@ -571,8 +740,9 @@ async function placeOrder(event) {
     event?.preventDefault();
 
     if (!currentUser) {
-        location.href =
-            "/login?redirect=checkout";
+        location.href = isCustomMode
+            ? "/login?redirect=customcheckout"
+            : "/login?redirect=checkout";
 
         return;
     }
@@ -616,34 +786,72 @@ async function placeOrder(event) {
         // CREATE ORDER
         // ==============================================
 
-        const {
-            data: orderId,
-            error
-        } = await supabase.rpc(
-            "create_order_from_cart",
-            {
-                p_shipping_name:
-                    shipping.name,
+        let orderId = null;
 
-                p_shipping_phone:
-                    shipping.phone,
-
-                p_shipping_address:
-                    `${shipping.city}، ${shipping.address}`,
-
-                p_promo_code:
-                    promo?.code || null,
-
-                p_shipping:
-                    shipping.shippingCost,
-
-                p_tax:
-                    0
+        if (isCustomMode) {
+            if (!customDraft || !customCatalog) {
+                throw new Error("Custom order draft not found");
             }
-        );
 
-        if (error) {
-            throw error;
+            const { data: createdId, error: customError } = await supabase.rpc(
+                "create_custom_order",
+                {
+                    p_custom_type: customDraft.custom_type,
+                    p_contact_name: customDraft.contact_name,
+                    p_contact_phone: customDraft.contact_phone,
+                    p_shipping_name: shipping.name,
+                    p_shipping_phone: shipping.phone,
+                    p_shipping_address: `${shipping.city}، ${shipping.address}، ${shipping.postalCode}`,
+                    p_shipping_postal_code: shipping.postalCode,
+                    p_artist_name: customDraft.artist_name || null,
+                    p_album_name: customDraft.album_name || null,
+                    p_design_title: customDraft.design_title || null,
+                    p_description: customDraft.description || null,
+                    p_image_path: customDraft.image_path || null,
+                    p_shipping: shipping.shippingCost
+                }
+            );
+
+            if (customError) {
+                throw customError;
+            }
+
+            orderId = createdId;
+        } else {
+            const {
+                data: createdId,
+                error
+            } = await supabase.rpc(
+                "create_order_from_cart",
+                {
+                    p_shipping_name:
+                        shipping.name,
+
+                    p_shipping_phone:
+                        shipping.phone,
+
+                    p_shipping_address:
+                        `${shipping.city}، ${shipping.address}، ${shipping.postalCode}`,
+
+                    p_shipping_postal_code:
+                        shipping.postalCode,
+
+                    p_promo_code:
+                        promo?.code || null,
+
+                    p_shipping:
+                        shipping.shippingCost,
+
+                    p_tax:
+                        0
+                }
+            );
+
+            if (error) {
+                throw error;
+            }
+
+            orderId = createdId;
         }
 
         if (!orderId) {
@@ -656,6 +864,10 @@ async function placeOrder(event) {
             "Created order ID:",
             orderId
         );
+
+        if (isCustomMode) {
+            clearCustomDraft();
+        }
 
         // ==============================================
         // GET ORDER NUMBER
@@ -797,8 +1009,8 @@ async function placeOrder(event) {
                 originalText;
         }
     }
-    
-    
+
+
 }
 function setupCityListener() {
     const cityInput =
@@ -812,6 +1024,10 @@ function setupCityListener() {
         "input",
         renderSummary
     );
+
+    document.querySelectorAll('input[name="shippingMethod"]').forEach(r => {
+        r.addEventListener("change", renderSummary);
+    });
 }
 
 
@@ -821,6 +1037,17 @@ function setupCityListener() {
 
 async function init() {
     try {
+        isCustomMode = false;
+        customDraft = null;
+        customCatalog = null;
+
+        try {
+            customDraft = readCustomDraft();
+            isCustomMode = Boolean(customDraft);
+        } catch (error) {
+            console.error("Custom checkout draft error:", error);
+            throw error;
+        }
 
         const {
             data: {
@@ -840,44 +1067,39 @@ async function init() {
 
 
         if (!currentUser) {
+            const loginHref = isCustomMode
+                ? "/login?redirect=customcheckout"
+                : "/login?redirect=checkout";
 
-            location.href =
-                "/login?redirect=checkout";
+            location.href = loginHref;
 
             return;
         }
 
 
         // ==============================================
-        // LOAD CART
+        // LOAD ORDER SOURCE (cart or custom draft)
         // ==============================================
 
-        await loadCart();
+        if (isCustomMode) {
+            customDraft = readCustomDraft();
+            if (!customDraft) {
+                throw new Error("Custom order draft not found");
+            }
 
-
-        // ==============================================
-        // LOAD PRODUCTS
-        // ==============================================
-
-        await loadProducts();
-
-
-        // ==============================================
-        // REFRESH PROMO
-        // ==============================================
-
-        await refreshPromo();
-
-
-        // ==============================================
-        // RENDER
-        // ==============================================
-
-        renderItems();
-
-        renderSummary();
-
-        setupCityListener();
+            await loadCustomCatalog(customDraft);
+            applyCustomChrome();
+            renderItems();
+            renderSummary();
+            setupCityListener();
+        } else {
+            await loadCart();
+            await loadProducts();
+            await refreshPromo();
+            renderItems();
+            renderSummary();
+            setupCityListener();
+        }
 
 
         // ==============================================

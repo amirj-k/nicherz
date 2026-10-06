@@ -1,8 +1,51 @@
+@font-face {
+  font-family: 'vazir'; /* یک نام دلخواه برای فونت خود بگذارید */
+  src: url('font/Vazir-Bold.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
 /* ظرف اصلی صفحه جزئیات محصول را روی پس‌زمینه قرار می‌دهد. */
 .product-detail-page {
   position: relative;
   z-index: 1;
   padding: 3em 2em 5em;
+}
+
+/* مسیر ناوبری محصول — HOME / SHOP / نام محصول */
+.product-breadcrumb {
+  width: min(90%, 90em);
+  margin: 0 auto 1.5em;
+  padding: 0.7em 1em;
+  font-family: Arial, sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.6em;
+}
+
+/* لینک‌های مسیر ناوبری. */
+.product-breadcrumb a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* افکت Hover روی لینک‌های مسیر ناوبری. */
+.product-breadcrumb a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* صفحه فعلی در مسیر ناوبری (نام محصول). */
+.product-breadcrumb [aria-current="page"] {
+  color: #ffd700;
+  font-weight: 600;
+  letter-spacing: 0.1em;
 }
 
 /* عرض و فاصله دکمه برگشت را تنظیم می‌کند. */
@@ -52,7 +95,7 @@
 /* بخش تصویر محصول را در زمان اسکرول ثابت نگه می‌دارد. */
 .product-detail-image {
   position: sticky;
-  top: 2em;
+  top: 7em;
   overflow: hidden;
   border-radius: 1.2em;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -61,9 +104,20 @@
     rgba(26, 26, 26, 0.96),
     rgba(8, 8, 8, 0.98)
   );
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
   animation: revealSection 0.9s ease forwards;
   animation-delay: 0.2s;
+}
+
+/* انیمیشن ورود نرم بخش‌های صفحه محصول. */
+@keyframes revealSection {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* تصویر اصلی محصول را تنظیم می‌کند. */
@@ -101,7 +155,7 @@
 .detail-name {
   margin: 0 0 0.5em;
   font-size: 2.5em;
-  font-family: "Metal Mania", cursive;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
   font-weight: normal;
   letter-spacing: 0.08em;
   line-height: 1.1;
@@ -166,7 +220,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.9em;
-  font-family: Arial, sans-serif;
+  font-family: 'vazir', sans-serif;
 }
 
 /* برچسب مشخصات. */
@@ -188,6 +242,16 @@
   font-size: 1.3em;
   color: rgba(255, 215, 0, 0.8);
   font-weight: bold;
+  font-family: 'vazir';
+}
+
+/* ردیف قیمت از بقیه ردیف‌های مشخصات متمایزتر دیده شود. */
+.detail-specs .spec-item:has(.price-highlight) {
+  margin-top: 0.2em;
+  padding: 0.7em 0.8em;
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 0.6em;
 }
 
 /* بخش انتخاب سایز. */
@@ -242,7 +306,21 @@
   border-color: rgba(255, 255, 255, 0.7);
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+/* سایز ناموجود: متمایز و غیرقابل کلیک. */
+.size-btn.disabled,
+.size-btn:disabled {
+  opacity: 0.35;
+  border-style: dashed;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.size-btn.disabled:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 /* بخش انتخاب تعداد محصول. */
@@ -296,9 +374,10 @@
   font-family: Arial, sans-serif;
 }
 
-/* حذف خط دور پیش‌فرض ورودی هنگام Focus. */
+/* فوکوس ورودی تعداد باید واضح باشد. */
 .qty-input:focus {
   outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
 
 /* حذف فلش‌های پیش‌فرض input عددی در WebKit. */
@@ -309,9 +388,9 @@
 }
 
 /* حذف فلش‌های پیش‌فرض input عددی در Firefox. */
-.qty-input[type="number"] {
+/* .qty-input[type="number"] {
   -moz-appearance: textfield;
-}
+} */
 
 /* دکمه اصلی اضافه کردن به سبد. */
 .add-to-cart-btn {
@@ -324,7 +403,7 @@
   );
   border: 1px solid rgba(255, 215, 0, 0.4);
   color: #ffd700;
-  font-family: "Metal Mania", cursive;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
   font-size: 1em;
   font-weight: bold;
   letter-spacing: 0.12em;
@@ -332,11 +411,10 @@
   border-radius: 0.8em;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
 }
 
 /* افکت Hover دکمه اضافه کردن به سبد. */
-.add-to-cart-btn:hover {
+.add-to-cart-btn:hover:not(:disabled) {
   border-color: rgba(255, 215, 0, 0.7);
   background: linear-gradient(
     135deg,
@@ -344,13 +422,21 @@
     rgba(255, 215, 0, 0.15)
   );
   color: #fff;
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
   transform: translateY(-2px);
 }
 
-/* حالت فشرده دکمه هنگام کلیک. */
-.add-to-cart-btn:active {
+.add-to-cart-btn:active:not(:disabled) {
   transform: translateY(0);
+}
+
+/* حالت ناموجود / غیرفعال دکمه خرید. */
+.add-to-cart-btn:disabled,
+.add-to-cart-btn[disabled] {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* اطلاعات تکمیلی ارسال، مرجوعی و پرداخت. */
@@ -396,10 +482,14 @@
   animation-delay: 0.4s;
 }
 
+.related-products[hidden] {
+  display: none !important;
+}
+
 /* عنوان محصولات مرتبط. */
 .section-title {
   margin: 0 0 2em;
-  font-family: "Metal Mania", cursive;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
   font-size: 1.8em;
   letter-spacing: 0.1em;
   text-align: center;
@@ -427,22 +517,19 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1.2em;
   box-shadow:
-    0 18px 35px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
   cursor: pointer;
   transition:
     transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+    border-color 0.22s ease,
+    background-color 0.22s ease;
 }
 
 /* افکت Hover کارت محصول مرتبط. */
 .related-product-card:hover {
   transform: translateY(-8px) scale(1.015);
   border-color: rgba(255, 255, 255, 0.5);
-  box-shadow:
-    0 20px 48px rgba(255, 255, 255, 0.08),
-    0 0 28px rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
 /* قاب تصویر محصول مرتبط. */
@@ -477,7 +564,7 @@
 /* نام محصول مرتبط. */
 .related-name {
   margin: 0;
-  font-family: "Metal Mania", cursive;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
   font-size: 1.1em;
   letter-spacing: 0.06em;
   color: #fff;
@@ -489,6 +576,7 @@
   font-size: 0.9em;
   color: rgba(255, 215, 0, 0.8);
   font-weight: bold;
+  font-family: 'vazir';
 }
 
 /* تنظیمات کلی واکنش‌گرا برای صفحه محصول. */

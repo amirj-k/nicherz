@@ -1,18 +1,11 @@
 import { supabase } from "./js/supabase.js";
 
 const bandsContainer = document.getElementById("bands-container");
-const searchInput = document.getElementById("bandSearch");
 
 const placeholder =
   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect width="100%25" height="100%25" fill="%230a0a0a"/><text x="50%25" y="50%25" fill="%23ffffff" font-size="28" font-family="Arial" dominant-baseline="middle" text-anchor="middle">No Image</text></svg>';
 
 let bands = [];
-
-const normalizeBand = (value) =>
-  String(value || "")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, " ");
 
 function getBandImageUrl(imageUrl) {
   if (!imageUrl) return "";
@@ -107,18 +100,6 @@ async function loadBands() {
 
   bands = data || [];
   renderBands(bands);
-}
-
-if (searchInput) {
-  searchInput.addEventListener("input", () => {
-    const searchValue = normalizeBand(searchInput.value);
-    if (searchValue === "") {
-      renderBands(bands);
-      return;
-    }
-    const filteredBands = bands.filter((band) => normalizeBand(band.name).includes(searchValue));
-    renderBands(filteredBands);
-  });
 }
 
 loadBands();

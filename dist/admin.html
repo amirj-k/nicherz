@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | NICHERZ</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="پنل مدیریت NICHERZ برای مدیریت سفارش‌ها، پرداخت‌ها و محصولات.">
+    <link rel="canonical" href="https://nicherz.ir/admin">
+    <link rel="stylesheet" href="/toast.css">
+    <link rel="stylesheet" href="/font-typography.css">
+    <link rel="stylesheet" href="/style-shop.css">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="/admin-products.css">
+    <link rel="stylesheet" href="/admin-payment.css">
+    <link rel="stylesheet" href="/admin-custom-orders.css">
+    <link rel="stylesheet" href="/admin-blog.css">
+    
+    <link rel="icon" href="/Images/logo.webp">
+    <link rel="stylesheet" href="/ui-ux-overrides.css">
+
+  <link rel="stylesheet" href="/nicherz.css?v=2026112601">
+</head>
+
+<body>
+    <div class="smoke-background" aria-hidden="true">
+        <div class="smoke smoke-one"></div>
+        <div class="smoke smoke-two"></div>
+        <div class="smoke smoke-three"></div>
+    </div>
+
+        <header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="NICHERZ — صفحه اصلی">
+      <img src="/Images/logo.webp" alt="" width="34" height="34" decoding="async">
+      <span class="site-brand__text"><strong>NICHERZ</strong><small>آلبوم فیزیکی</small></span>
+    </a>
+    <nav class="site-nav" aria-label="ناوبری اصلی"><a href="/shop">آلبوم‌ها</a><a href="/artists">هنرمندان</a><a href="/genres">ژانرها</a><a href="/blog">وبلاگ</a><a href="/custom-order">سفارش اختصاصی</a><a href="/contact">تماس</a></nav>
+    <div class="site-actions">
+      <form class="site-search" action="/shop" method="get" role="search">
+        <label class="sr-only" for="site-search-input">جستجوی آلبوم یا هنرمند</label>
+        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off">
+        <button type="submit" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.14l4.23 4.23-1.42 1.42-4.23-4.23A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <a class="site-action site-cart" href="/cart" aria-label="سبد خرید">سبد <span id="cartHeaderCount">(۰)</span></a>
+      <a class="site-action" href="/account" data-auth-link>حساب</a>
+    </div>
+  </div>
+</header>
+        <main class="admin-page">
+            <section class="admin-hero">
+                <h1 class="admin-title">ADMIN PANEL</h1>
+                <p class="admin-subtitle">NICHERZ MANAGEMENT</p>
+            </section>
+            <section id="adminError" class="admin-error" hidden>
+                <div class="admin-error-icon">!</div>
+                <h2>ACCESS DENIED</h2>
+                <p id="adminErrorText">You do not have permission to access this page.</p><a href="/shop"
+                    class="admin-action-button">RETURN TO SHOP</a>
+            </section>
+            <p id="adminLoadState" class="admin-load-state" role="status">Checking admin access…</p>
+            <section id="adminContent" class="admin-content" hidden>
+                <section class="admin-stats">
+                    <div class="admin-stat-card"><span class="admin-stat-label">LOADED ORDERS</span><strong
+                            id="totalOrders" class="admin-stat-value">0</strong></div>
+                    <div class="admin-stat-card"><span class="admin-stat-label">PENDING</span><strong id="pendingOrders"
+                            class="admin-stat-value">0</strong></div>
+                    <div class="admin-stat-card"><span class="admin-stat-label">PROCESSING</span><strong
+                            id="processingOrders" class="admin-stat-value">0</strong></div>
+                    <div class="admin-stat-card"><span class="admin-stat-label">DELIVERED</span><strong
+                            id="deliveredOrders" class="admin-stat-value">0</strong></div>
+                </section>
+                <section class="admin-card">
+                    <div class="admin-card-header">
+                        <div class="admin-section-number">01</div>
+                        <div>
+                            <h2>ORDER MANAGEMENT</h2>
+                            <p>MANAGE CUSTOMER ORDERS</p>
+                        </div><button id="refreshOrdersBtn" type="button" class="refresh-button">↻ REFRESH</button>
+                    </div>
+                    <div class="admin-toolbar">
+                        <div class="admin-filter"><label for="statusFilter">STATUS</label><select id="statusFilter">
+                                <option value="all">ALL ORDERS</option>
+                                <option value="pending">PENDING</option>
+                                <option value="confirmed">CONFIRMED</option>
+                                <option value="processing">PROCESSING</option>
+                                <option value="shipped">SHIPPED</option>
+                                <option value="delivered">DELIVERED</option>
+                                <option value="cancelled">CANCELLED</option>
+                            </select></div>
+                        <div class="admin-filter"><label for="paymentFilter">PAYMENT STATUS</label><select id="paymentFilter">
+                                <option value="all">ALL PAYMENTS</option>
+                                <option value="unpaid">UNPAID</option>
+                                <option value="pending">PENDING REVIEW</option>
+                                <option value="paid">PAID</option>
+                                <option value="failed">FAILED / REJECTED</option>
+                                <option value="cancelled">CANCELLED</option>
+                                <option value="refunded">REFUNDED</option>
+                            </select></div>
+                        <div class="admin-filter admin-search"><label for="adminOrderSearch">SEARCH LOADED ORDERS</label>
+                            <input id="adminOrderSearch" type="search" placeholder="Order ID, name or phone" autocomplete="off" aria-describedby="adminLoadedNote"></div>
+                        <div class="admin-order-count" role="status"><span id="visibleOrderCount">0</span> MATCHING LOADED ORDERS</div>
+                    </div>
+                    <p id="adminLoadedNote" class="admin-loaded-note">Counts, search and filters cover loaded data only, not the full database. Server row limits may omit orders, items or payments. Payment status uses the latest loaded payment, falling back to the order’s payment status.</p>
+                    <div id="adminOrdersList" class="admin-orders-list"></div>
+                    <div id="adminOrdersEmpty" class="admin-orders-empty" hidden>
+                        <div class="admin-empty-icon">—</div>
+                        <h3>NO ORDERS FOUND</h3>
+                        <p>There are no orders matching this filter.</p>
+                    </div>
+                </section>
+                <section id="customOrdersCard" class="admin-card" hidden>
+                    <div class="admin-card-header">
+                        <div class="admin-section-number">02</div>
+                        <div>
+                            <h2>CUSTOM ORDERS</h2>
+                            <p>سفارش‌های اختصاصی پلاک و آلبوم</p>
+                        </div><button id="refreshCustomOrdersBtn" type="button" class="refresh-button">↻ REFRESH</button>
+                    </div>
+                    <div class="admin-toolbar">
+                        <div class="admin-filter"><label for="customStatusFilter">STATUS</label><select id="customStatusFilter">
+                                <option value="all">ALL STATUSES</option>
+                                <option value="pending">در انتظار بررسی</option>
+                                <option value="approved">تایید شده</option>
+                                <option value="rejected">رد شده</option>
+                                <option value="completed">تکمیل شده</option>
+                            </select></div>
+                        <div class="admin-filter"><label for="customTypeFilter">TYPE</label><select id="customTypeFilter">
+                                <option value="all">ALL TYPES</option>
+                                <option value="plaque">پلاک</option>
+                                <option value="album">آلبوم</option>
+                            </select></div>
+                        <div class="admin-filter admin-search"><label for="customOrdersSearch">SEARCH</label>
+                            <input id="customOrdersSearch" type="search" placeholder="نام، شماره یا شناسه" autocomplete="off"></div>
+                        <div class="admin-order-count" role="status"><span id="visibleCustomCount">0</span> MATCHING</div>
+                    </div>
+                    <p id="customOrdersLoadState" class="admin-load-state" role="status"></p>
+                    <div id="customOrdersList" class="admin-orders-list"></div>
+                    <div id="customOrdersEmpty" class="admin-orders-empty" hidden>
+                        <div class="admin-empty-icon">—</div>
+                        <h3>NO CUSTOM ORDERS</h3>
+                        <p>سفارش اختصاصی‌ای برای نمایش وجود ندارد.</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+        <div id="adminOrderModal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalOrderTitle" tabindex="-1" hidden>
+            <div class="admin-modal-backdrop" data-close-admin-modal></div>
+            <div class="admin-modal-box"><button id="closeAdminModal" type="button" class="admin-modal-close" aria-label="Close order details">×</button>
+                <div class="admin-modal-header">
+                    <div>
+                        <div class="admin-modal-label">ORDER DETAILS</div>
+                        <h2 id="adminModalOrderTitle">ORDER #—</h2>
+                    </div><span id="adminModalStatus" class="admin-status">PENDING</span>
+                </div>
+                <section class="admin-detail-section">
+                    <div class="admin-detail-title">CUSTOMER</div>
+                    <div class="admin-detail-grid">
+                        <div class="admin-detail-box"><span>NAME</span><strong id="adminCustomerName">—</strong></div>
+                        <div class="admin-detail-box"><span>PHONE</span><strong id="adminCustomerPhone">—</strong></div>
+                        <div class="admin-detail-box"><span>POSTAL CODE</span><strong id="adminCustomerPostalCode">—</strong></div>
+                        <div class="admin-detail-box admin-detail-full"><span>ADDRESS</span><strong
+                                id="adminCustomerAddress">—</strong></div>
+                    </div>
+                </section>
+                <section class="admin-detail-section">
+                    <div class="admin-detail-title">ORDER ITEMS</div>
+                    <div id="adminModalItems" class="admin-modal-items"></div>
+                </section>
+                <section class="admin-detail-section">
+                    <div class="admin-detail-title">ORDER SUMMARY</div>
+                    <div class="admin-detail-grid">
+                        <div class="admin-detail-box"><span>SUBTOTAL</span><strong id="adminModalSubtotal">۰
+                                تومان</strong></div>
+                        <div class="admin-detail-box"><span>SHIPPING</span><strong id="adminModalShipping">۰
+                                تومان</strong></div>
+                        <div class="admin-detail-box"><span>TAX</span><strong id="adminModalTax">۰ تومان</strong></div>
+                        <div class="admin-detail-box"><span>DISCOUNT</span><strong id="adminModalDiscount">۰
+                                تومان</strong></div>
+                        <div class="admin-detail-box admin-detail-full"><span>TOTAL</span><strong id="adminModalTotal">۰
+                                تومان</strong></div>
+                        <div class="admin-detail-box"><span>CREATED AT</span><strong id="adminModalCreatedAt">—</strong>
+                        </div>
+                    </div>
+                </section>
+                <section class="admin-detail-section admin-status-section">
+                    <div class="admin-detail-title">UPDATE STATUS</div>
+                    <div class="admin-detail-group"><label for="adminStatusSelect">STATUS</label><select
+                            id="adminStatusSelect" class="update-status-button">
+                            <option value="pending">PENDING</option>
+                            <option value="confirmed">CONFIRMED</option>
+                            <option value="processing">PROCESSING</option>
+                            <option value="shipped">SHIPPED</option>
+                            <option value="delivered">DELIVERED</option>
+                            <option value="cancelled">CANCELLED</option>
+                        </select></div>
+                    <button type="button" id="updateStatusBtn" class="update-status-button">UPDATE STATUS</button>
+                </section>
+            </div>
+        </div>
+        <div id="adminSuccessModal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminSuccessTitle" aria-describedby="adminSuccessMessage" tabindex="-1" hidden>
+            <div class="admin-modal-backdrop" data-close-success></div>
+            <div class="admin-modal-box"><button id="closeAdminSuccessModal" type="button"
+                    class="admin-modal-close" aria-label="Close success message">×</button>
+                <div class="admin-modal-header">
+                    <div>
+                        <div class="admin-modal-label">SUCCESS</div>
+                        <h2 id="adminSuccessTitle">Order Updated Successfully</h2>
+                    </div><span id="adminSuccessMessage">Your order has been updated successfully.</span>
+                </div><button id="adminSuccessOk" type="button" class="admin-success-button">متوجه شدم</button>
+            </div>
+        </div>
+        <div id="customOrderModal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle" tabindex="-1" hidden>
+            <div class="admin-modal-backdrop" data-close-custom-modal></div>
+            <div class="admin-modal-box"><button id="closeCustomModal" type="button" class="admin-modal-close" aria-label="Close custom order details">×</button>
+                <div class="admin-modal-header">
+                    <div>
+                        <div class="admin-modal-label">CUSTOM ORDER</div>
+                        <h2 id="customModalTitle">سفارش #—</h2>
+                    </div><span id="customModalStatus" class="admin-status">در انتظار بررسی</span>
+                </div>
+                <section class="admin-detail-section">
+                    <div class="admin-detail-title">CUSTOMER</div>
+                    <div class="admin-detail-grid">
+                        <div class="admin-detail-box"><span>NAME</span><strong id="customModalName">—</strong></div>
+                        <div class="admin-detail-box"><span>PHONE</span><strong id="customModalPhone">—</strong></div>
+                        <div class="admin-detail-box"><span>TYPE</span><strong id="customModalType" dir="rtl">—</strong></div>
+                        <div class="admin-detail-box"><span>PRICE</span><strong id="customModalPrice">—</strong></div>
+                        <div class="admin-detail-box"><span>ORDER</span><strong id="customModalOrder">—</strong></div>
+                        <div class="admin-detail-box admin-detail-full" id="customModalAlbumBox" hidden><span>ALBUM</span><strong id="customModalAlbum" dir="rtl">—</strong></div>
+                        <div class="admin-detail-box admin-detail-full" id="customModalDesignBox" hidden><span>DESIGN TITLE</span><strong id="customModalDesign" dir="rtl">—</strong></div>
+                        <div class="admin-detail-box admin-detail-full"><span>DESCRIPTION</span><strong id="customModalDescription" dir="rtl">—</strong></div>
+                        <div class="admin-detail-box"><span>CREATED AT</span><strong id="customModalCreatedAt">—</strong></div>
+                    </div>
+                </section>
+                <section class="admin-detail-section">
+                    <div class="admin-detail-title">DESIGN IMAGE</div>
+                    <div id="customModalImageArea" class="admin-custom-image-area"><span class="admin-custom-no-image">تصویری ارسال نشده است.</span></div>
+                </section>
+                <section class="admin-detail-section">
+                    <div class="admin-detail-title">ADMIN NOTE</div>
+                    <textarea id="customModalNote" class="admin-custom-note" rows="3" placeholder="یادداشت داخلی (اختیاری)…" maxlength="2000"></textarea>
+                </section>
+                <section class="admin-detail-section admin-status-section">
+                    <div class="admin-detail-title">UPDATE STATUS</div>
+                    <div class="admin-detail-group"><label for="customStatusSelect">STATUS</label><select id="customStatusSelect" class="update-status-button">
+                            <option value="pending">در انتظار بررسی</option>
+                            <option value="approved">تایید شده</option>
+                            <option value="rejected">رد شده</option>
+                            <option value="completed">تکمیل شده</option>
+                        </select></div>
+                    <button type="button" id="updateCustomStatusBtn" class="update-status-button">UPDATE STATUS</button>
+                </section>
+            </div>
+        </div>
+        <script src="/toast.js"></script>
+        <script type="module" src="/admin.js"></script>
+        <script type="module" src="/admin-products.js"></script>
+        <script type="module" src="/admin-custom-orders.js"></script>
+        <script type="module" src="/admin-blog.js"></script>
+    </body>
+
+</html>

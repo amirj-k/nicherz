@@ -4,14 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>recover | NICHERZ</title>
-    <link rel="stylesheet" href="style-shop.css" />
-    <link rel="stylesheet" href="auth.css" />
-    <link rel="stylesheet" href="toast.css" />
-    <link rel="stylesheet" href="ui-ux-overrides.css">
+    <title>بازیابی حساب | NICHERZ</title>
+    <meta name="description" content="دسترسی به حساب NICHERZ خود را بازیابی کنید.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://nicherz.ir/recovery">
+    <link rel="stylesheet" href="/style-shop.css" />
+    <link rel="stylesheet" href="/auth.css" />
+    <link rel="stylesheet" href="/toast.css" />
+    <link rel="stylesheet" href="/ui-ux-overrides.css">
     <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/jpeg" href="./Images/logo.webp" />
-    <link rel="stylesheet" href="ui-ux-overrides.css">
+    <link rel="icon" href="/Images/logo.webp" />
 
 </head>
 
@@ -23,7 +25,7 @@
     </div>
     <header class="shop-header">
         <div class="shop-header-inner"><a class="brand-wrap auth-brand" href="/" aria-label="NICHERZ home">
-                <div class="brand-mark"><img src="./Images/logo.webp" alt="NICHERZ logo" /></div>
+                <div class="brand-mark"><img src="/Images/logo.webp" alt="NICHERZ logo" /></div>
                 <div class="brand-copy"><span class="brand-name">NICHERZ</span><small>ARCHIVE</small></div>
             </a>
             <nav class="header-nav" aria-label="Main navigation"><a href="/">HOME</a><a href="/shop">SHOP</a><a
@@ -36,13 +38,12 @@
     <main class="auth-page">
         <section class="auth-card">
             <p class="auth-kicker">NICHERZ / ARCHIVE</p>
-            <h1>Recover account</h1>
-            <br><br><br>
+            <h1>RECOVER ACCOUNT</h1>
+            <p class="auth-subtitle">We'll send you a reset link.</p>
             <form id="recoveryForm" class="auth-form"><label for="email">EMAIL</label><input id="email" name="email"
                     type="email" autocomplete="email" required placeholder="you@example.com" />
-                <br>
                 <button id="recoverBtn" type="submit" class="auth-submit">Recover password</button>
-                <p id="message"></p>
+                <p id="message" class="auth-message" aria-live="polite"></p>
             </form>
         </section>
     </main>
@@ -67,8 +68,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="config.js"></script>
-    <script src="recovery.js"></script>
+    <script src="/config.js"></script>
+    <script src="/recovery.js"></script>
 
 </body>
 

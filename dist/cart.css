@@ -1,0 +1,1031 @@
+/* فونت فارسی وزیرمتن — بومی سایت */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ظرف اصلی صفحه سبد خرید را تنظیم می‌کند. */
+.cart-page {
+  position: relative;
+  z-index: 1;
+  padding: 3em 2em 5em;
+  min-height: 60vh;
+}
+
+/* عنوان و توضیح بالای سبد خرید. */
+.cart-header {
+  width: min(90%, 90em);
+  margin: 0 auto 3em;
+  text-align: center;
+  animation: revealSection 0.9s ease forwards;
+  animation-delay: 0.1s;
+}
+
+/* عنوان اصلی سبد خرید. */
+.cart-title {
+  margin: 0 0 0.5em;
+  font-family: "Metal Mania", cursive;
+  font-size: 2.5em;
+  letter-spacing: 0.1em;
+  font-weight: normal;
+  color: #fff;
+}
+
+/* توضیح کوتاه زیر عنوان سبد. */
+.cart-subtitle {
+  margin: 0;
+  font-size: 0.95em;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* چیدمان دو ستونه آیتم‌ها و خلاصه سفارش. */
+.cart-container {
+  width: min(90%, 90em);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5em;
+  animation: revealSection 0.9s ease forwards;
+  animation-delay: 0.2s;
+}
+
+/* بخش لیست کالاهای سبد. */
+.cart-items-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+/* فاصله بین کارت‌های سبد. */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+
+
+/* حالت ظاهری زمانی که سبد خالی است. */
+.empty-cart {
+  text-align: center;
+  padding: 3em 2em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2em;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* آیکن سبد خالی. */
+.empty-icon {
+  font-size: 4em;
+  margin: 0 0 1em;
+}
+
+/* عنوان پیام سبد خالی. */
+.empty-cart h2 {
+  margin: 0 0 0.5em;
+  font-family: "Metal Mania", cursive;
+  font-size: 1.8em;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+/* متن توضیح سبد خالی. */
+.empty-cart p {
+  margin: 0 0 2em;
+  font-size: 0.95em;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: Arial, sans-serif;
+}
+
+/* دکمه ادامه خرید در حالت سبد خالی. */
+.continue-shopping-btn {
+  display: inline-block;
+  padding: 0.8em 1.5em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0.6em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* افکت Hover دکمه ادامه خرید. */
+.continue-shopping-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* بخش خلاصه سفارش. */
+.cart-summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+/* کارت خلاصه مبلغ سفارش. */
+.cart-summary {
+  padding: 2em;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 26, 0.96),
+    rgba(8, 8, 8, 0.98)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.2em;
+  box-shadow: var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+  position: sticky;
+  top: 2em;
+  height: fit-content;
+}
+
+/* عنوان خلاصه سفارش. */
+.summary-title {
+  margin: 0 0 1.5em;
+  font-family: "Metal Mania", cursive;
+  font-size: 1.4em;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #fff;
+}
+
+/* یک ردیف از مبلغ‌های خلاصه سفارش. */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8em 0;
+  font-size: 0.9em;
+  font-family: Arial, sans-serif;
+}
+
+/* برچسب مبلغ. */
+.summary-label {
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* مقدار مبلغ. */
+.summary-value {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+/* ردیف مبلغ نهایی را برجسته می‌کند. */
+.summary-row.summary-total {
+  padding: 1em 0;
+  font-size: 1.3em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* رنگ و وزن متن مبلغ نهایی. */
+.summary-row.summary-total .summary-label,
+.summary-row.summary-total .summary-value {
+  color: rgba(255, 215, 0, 0.9);
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* خط جداکننده خلاصه سفارش. */
+.summary-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 1em 0;
+}
+
+/* دکمه ورود به مرحله Checkout. */
+.checkout-btn {
+  padding: 1.2em;
+  margin-top: 1em;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.15),
+    rgba(255, 215, 0, 0.08)
+  );
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  color: #ffd700;
+  font-family: "Metal Mania", cursive;
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 0.8em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* افکت Hover Checkout وقتی فعال باشد. */
+.checkout-btn:hover:not(:disabled) {
+  border-color: rgba(255, 215, 0, 0.7);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.25),
+    rgba(255, 215, 0, 0.15)
+  );
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* حالت غیرفعال Checkout. */
+.checkout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* لینک ادامه خرید زیر خلاصه سفارش. */
+.continue-shopping-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
+}
+
+/* افکت Hover لینک ادامه خرید. */
+.continue-shopping-link:hover {
+  color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 215, 0, 0.7);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.25),
+    rgba(255, 215, 0, 0.15)
+  );
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* بخش وارد کردن کد تخفیف. */
+.promo-section {
+  display: flex;
+  gap: 0.8em;
+}
+
+/* ورودی کد تخفیف. */
+.promo-input {
+  flex: 1;
+  padding: 0.8em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.85em;
+  border-radius: 0.6em;
+  transition: all 0.3s ease;
+}
+
+/* حالت Focus ورودی کد تخفیف. */
+.promo-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* رنگ متن راهنمای ورودی کد تخفیف. */
+.promo-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* دکمه اعمال کد تخفیف. */
+.promo-btn {
+  padding: 0.8em 1.2em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.65);
+  font-family: Arial, sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0.6em;
+  transition: all 0.3s ease;
+}
+
+/* افکت Hover دکمه promo. */
+.promo-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.cart-item-image {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* =========================================
+   CART ITEM ACTIONS
+========================================= */
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+}
+
+/* =========================================
+   QUANTITY CONTROLS
+========================================= */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.quantity-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.quantity-btn:active {
+    transform: scale(0.92);
+}
+
+/* =========================================
+   QUANTITY NUMBER
+========================================= */
+
+.quantity {
+    min-width: 28px;
+
+    text-align: center;
+
+    color: #fff;
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =========================================
+   ITEM TOTAL
+========================================= */
+
+.cart-item-total {
+    min-width: 130px;
+
+    color: #fff;
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    text-align: right;
+    direction: rtl;
+}
+
+/* =========================================
+   REMOVE BUTTON
+========================================= */
+
+.remove-item {
+    border: 0;
+    background: transparent;
+
+    padding: 6px 0;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.remove-item:hover {
+    color: #fff;
+}
+
+.remove-item:active {
+    transform: scale(0.95);
+}
+
+/* =========================================
+   ITEM INFO
+========================================= */
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-name {
+    margin: 0 0 8px;
+
+    color: #fff;
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cart-item-size {
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 12px;
+}
+
+.cart-item-sku {
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.4);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.cart-item-price {
+    color: rgba(255, 255, 255, 0.8);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    direction: rtl;
+    text-align: left;
+}
+
+/* =========================================
+   CART ITEM
+========================================= */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    padding: 18px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   IMAGE
+========================================== */
+
+.no-image {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255, 255, 255, 0.3);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 11px;
+}
+a.empty-cart-link,
+.empty-cart a {
+    display: inline-block;
+    margin: 0;
+    padding: 0.8em 1.5em;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.6em;
+    background: rgba(255, 255, 255, 0.025);
+    color: rgba(255, 255, 255, 0.65);
+    font-family: Arial, sans-serif;
+    font-size: 0.8em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.empty-cart a:hover {
+    color: #000;
+    background: linear-gradient(135deg, #fff, #d9d9d9);
+    border-color: #fff;
+}
+/* =========================================
+   STOCK LIMIT POPUP
+========================================= */
+
+#stockPopup {
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    visibility: hidden;
+    opacity: 0;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+#stockPopup.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/* =========================================
+   BACKDROP
+========================================= */
+
+.stock-popup-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.05),
+            rgba(0, 0, 0, 0.88)
+        );
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================================
+   POPUP
+========================================= */
+
+.stock-popup {
+    position: relative;
+
+    width: min(420px, 100%);
+
+    padding: 34px 30px 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 35, 35, 0.98),
+            rgba(10, 10, 10, 0.98)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+
+    border-radius: 12px;
+
+    box-shadow:
+        var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.06));
+
+    text-align: center;
+
+    transform:
+        translateY(20px)
+        scale(0.96);
+
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#stockPopup.show .stock-popup {
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================================
+   CLOSE
+========================================= */
+
+.stock-popup-close {
+    position: absolute;
+
+    top: 12px;
+    right: 14px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.stock-popup-close:hover {
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   ICON
+========================================= */
+
+.stock-popup-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.02)
+        );
+
+    color: #fff;
+
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.stock-popup-content {
+    font-family: "Vazirmatn", sans-serif;
+}
+
+.stock-popup-label {
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.4);
+
+    font-family: "Metal Mania", cursive;
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+.stock-popup h3 {
+    margin: 0 0 12px;
+
+    color: #fff;
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.stock-popup p {
+    margin: 0 auto 25px;
+
+    color: rgba(255, 255, 255, 0.58);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+
+    direction: rtl;
+}
+
+.stock-popup p strong {
+    color: #fff;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.stock-popup-ok {
+    width: 100%;
+
+    padding: 12px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: #fff;
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.stock-popup-ok:hover {
+    background: rgba(255, 255, 255, 0.16);
+
+    border-color:
+        rgba(255, 255, 255, 0.45);
+}
+
+.stock-popup-ok:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 500px) {
+    .stock-popup {
+        padding: 30px 22px 22px;
+    }
+
+    .stock-popup h3 {
+        font-size: 18px;
+    }
+
+    .stock-popup p {
+        font-size: 13px;
+    }
+}
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .cart-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .cart-item-image {
+        width: 90px;
+        height: 90px;
+    }
+
+    .cart-item-info {
+        padding-top: 4px;
+    }
+
+    .cart-item-name {
+        font-size: 15px;
+    }
+
+    .cart-item-actions {
+        width: 100%;
+        margin-left: 0;
+
+        justify-content: space-between;
+
+        gap: 12px;
+    }
+
+    .cart-item-total {
+        min-width: auto;
+        font-size: 13px;
+    }
+}
+
+/* انیمیشن ورود کارت‌های سبد. */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تنظیمات سبد برای صفحه‌های متوسط. */
+@media (max-width: 1024px) {
+  .cart-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+    gap: 1.2em;
+  }
+
+  .cart-item-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* تنظیمات سبد برای موبایل و تبلت کوچک. */
+@media (max-width: 768px) {
+  .cart-page {
+    padding: 2em 1em 3em;
+  }
+
+  .cart-header {
+    margin-bottom: 2em;
+  }
+
+  .cart-title {
+    font-size: 2em;
+  }
+
+  .cart-container {
+    gap: 1.5em;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+    gap: 1em;
+  }
+
+  .cart-item-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .cart-item-actions {
+    width: 100%;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  .cart-summary {
+    padding: 1.5em;
+  }
+
+  .summary-row {
+    font-size: 0.85em;
+  }
+
+  .checkout-btn {
+    padding: 1em;
+    font-size: 0.9em;
+  }
+}
+
+/* تنظیمات برای صفحه‌های خیلی کوچک. */
+@media (max-width: 480px) {
+  .cart-page {
+    padding: 1.5em 1em 2em;
+  }
+
+  .cart-title {
+    font-size: 1.6em;
+  }
+
+  .cart-item {
+    padding: 1em 0;
+  }
+
+  .cart-item-image {
+    height: 150px;
+  }
+
+  .cart-item-name {
+    font-size: 1.05em;
+  }
+
+  .cart-item-total {
+    font-size: 1.1em;
+  }
+
+  .quantity-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .remove-item {
+    padding: 0.5em 0.8em;
+    font-size: 0.8em;
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: auto;
+  }
+
+  .promo-section {
+    flex-direction: column;
+  }
+
+  .promo-input,
+  .promo-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,1 @@
+npm.cmd run check:js; if ($?) { node --test tests/build-products.test.mjs; if ($?) { Remove-Item -LiteralPath dist -Recurse -Force; npm.cmd run build } }

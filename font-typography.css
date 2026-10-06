@@ -1,0 +1,83 @@
+/* =========================================================
+   NICHERZ — PERSIAN TYPOGRAPHY (local fonts)
+
+   Modular font layer for blog pages and the admin blog editor.
+   Load BEFORE page stylesheets.
+
+   Primary Persian family: IRANSansX (Regular = body text,
+   Bold = titles/bold). Latin text still resolves to
+   Arial/system-ui because page font stacks list Arial first,
+   while Persian glyphs fall through to IRANSansX. Vazirmatn
+   stays declared as a graceful fallback.
+   ========================================================= */
+
+@font-face {
+  font-family: "IRANSansX";
+  src: url("/font/IRANSansX_Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANSansX";
+  src: url("/font/IRANSansX_Bold.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Vazirmatn — kept as fallback in case IRANSansX fails to load */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/font/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/font/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/font/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/font/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/font/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Shared font stacks:
+   --font-fa-text  : Persian-first body text; IRANSansX primary, Arial only as fallback
+                     (Arial sits after it because Windows Arial itself covers Arabic
+                     script and would otherwise swallow the Persian glyphs).
+   --font-fa-head  : Persian headings; IRANSansX Bold for titles.
+   --font-latin    : small Latin UI text (unchanged legacy look). */
+:root {
+  --font-fa-text: "IRANSansX", Arial, "Vazirmatn", "Vazir", sans-serif;
+  --font-fa-head: "IRANSansX", "Vazirmatn", "Vazir", Arial, sans-serif;
+  --font-latin: Arial, sans-serif;
+}
+

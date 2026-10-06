@@ -126,6 +126,11 @@ const modalShippingAddress =
         "modalShippingAddress"
     );
 
+const modalShippingPostalCode =
+    document.getElementById(
+        "modalShippingPostalCode"
+    );
+
 const modalCreatedAt =
     document.getElementById(
         "modalCreatedAt"
@@ -478,6 +483,7 @@ async function loadOrders() {
                 shipping_name,
                 shipping_phone,
                 shipping_address,
+                postal_code,
                 created_at,
                 updated_at
             `)
@@ -1140,6 +1146,12 @@ function showOrderDetail(orderId) {
 
     }
 
+    if (modalShippingPostalCode) {
+
+        modalShippingPostalCode.textContent =
+            order.postal_code || "—";
+
+    }
 
     /* -----------------------------------------
        Date
@@ -1429,3 +1441,5 @@ supabase.auth.onAuthStateChange(
 setupEvents();
 
 loadPage();
+
+export { formatPrice, formatDate, escapeHtml, getCurrentUser };

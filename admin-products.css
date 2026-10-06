@@ -34,7 +34,6 @@
 
 .admin-products-search:focus {
     border-color: rgba(255,255,255,0.5);
-    box-shadow: 0 0 16px rgba(255,255,255,0.05);
 }
 
 .admin-product-add-button,
@@ -82,13 +81,13 @@
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 0.9em;
     background: rgba(255,255,255,0.02);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .admin-product-card:hover {
     transform: translateY(-4px);
     border-color: rgba(255,255,255,0.32);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.42), 0 0 18px rgba(255,255,255,0.04);
+    background-color: rgba(255,255,255,0.03);
 }
 
 .admin-product-image {
@@ -257,7 +256,7 @@
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 1.15em;
     background: linear-gradient(180deg, rgba(28,28,28,0.99), rgba(7,7,7,0.99));
-    box-shadow: 0 35px 90px rgba(0,0,0,0.85);
+    box-shadow: var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
 }
 
 .admin-product-editor-close {
@@ -351,7 +350,6 @@
 .admin-product-form-field textarea:focus,
 .admin-product-form-field select:focus {
     border-color: rgba(255,255,255,0.46);
-    box-shadow: 0 0 16px rgba(255,255,255,0.05);
 }
 
 .admin-product-form-field input[type="file"] {
@@ -364,6 +362,77 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1em;
+}
+
+.admin-product-variants-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7em;
+}
+
+.admin-product-variants-header p {
+    margin: 0.5em 0;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.55em;
+}
+
+.admin-product-variants {
+    display: grid;
+    gap: 0.7em;
+    min-width: 0;
+}
+
+.admin-product-variant-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.6em;
+    padding: 0.8em;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 0.5em;
+}
+
+.admin-product-variant-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+    min-width: 0;
+}
+
+.admin-product-variant-field input {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-product-add-variant-button,
+.admin-product-remove-variant {
+    min-height: 44px;
+    padding: 0.5em 0.8em;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 0.45em;
+    background: rgba(255,255,255,0.025);
+    color: #fff;
+    font: inherit;
+    font-size: 0.65em;
+    cursor: pointer;
+}
+
+.admin-product-remove-variant {
+    min-width: 44px;
+    font-family: Arial, sans-serif;
+}
+
+.admin-product-add-variant-button:focus-visible,
+.admin-product-remove-variant:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.admin-product-editor button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .admin-product-form-switch {
@@ -550,4 +619,83 @@
         width: 96vw;
         padding: 1.2em;
     }
+
+    .admin-product-variant-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-product-variant-field:last-of-type {
+        grid-column: 1 / -1;
+    }
+
+    .admin-product-remove-variant {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+.admin-product-variant-hint {
+    margin: -0.3em 0 0.2em;
+    color: rgba(255,255,255,0.45);
+    font-size: 0.6em;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 30em) {
+    .admin-product-variant-row {
+        padding: 0.7em;
+    }
+}
+
+/* =========================================================
+   BULK IMPORT
+   ========================================================= */
+
+.admin-product-import-button {
+  border-color: rgba(198, 161, 91, .45) !important;
+  color: #c6a15b !important;
+}
+
+.admin-product-import-button:hover {
+  background: rgba(198, 161, 91, .12) !important;
+}
+
+.admin-product-import-modal .admin-product-editor-box {
+  width: min(94vw, 760px) !important;
+}
+
+.admin-product-import-status {
+  grid-column: 1 / -1;
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  color: #cfc8bb;
+}
+
+.admin-product-import-status[data-kind="error"] {
+  border-color: rgba(190, 70, 70, .6);
+  color: #e6b3b3;
+}
+
+.admin-product-import-status[data-kind="success"] {
+  border-color: rgba(111, 157, 114, .6);
+  color: #bfe0c1;
+}
+
+.admin-product-import-status[data-kind="info"] {
+  border-color: rgba(198, 161, 91, .5);
+  color: #d9c396;
+}
+
+.admin-product-import-modal textarea {
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
 }

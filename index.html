@@ -5,14 +5,70 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NICHERZ</title>
+  <title>NICHERZ | فروشگاه مرچ متال، استریت‌ور و سفارش اختصاصی</title>
+  <meta name="description"
+    content="مرچ بندهای متال، پوشاک استریت‌ور، اکسسوری و محصولات کلکسیونی را در آرشیو NICHERZ ببینید و سفارش اختصاصی پلاک یا آلبوم با طرح دلخواه خود را ثبت کنید.">
+  <meta property="og:title" content="NICHERZ | آرشیو متال">
+  <meta property="og:description"
+    content="آرشیوی تاریک از افسانه‌ها، داستان‌ها و صداهایی که نسل‌ها را ساخت. مرچ بند، استریت‌ور، اکسسوری و سفارش اختصاصی با طرح دلخواه شما.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <link rel="canonical" href="https://nicherz.ir/">
+  <meta property="og:url" content="https://nicherz.ir/">
+  <meta property="og:site_name" content="NICHERZ">
+  <meta property="og:image" content="https://nicherz.ir/Images/logo.webp">
+  <meta property="og:image:alt" content="NICHERZ logo">
+  <meta name="twitter:image" content="https://nicherz.ir/Images/logo.webp">
+  <meta name="theme-color" content="#040404">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nicherz.ir/#organization",
+          "name": "NICHERZ",
+          "url": "https://nicherz.ir/",
+          "logo": "https://nicherz.ir/Images/logo.webp",
+          "sameAs": ["https://instagram.com/nicherzz", "https://t.me/nicherz"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nicherz.ir/#website",
+          "name": "NICHERZ",
+          "url": "https://nicherz.ir/",
+          "publisher": { "@id": "https://nicherz.ir/#organization" }
+        },
+        {
+          "@type": "Store",
+          "name": "NICHERZ",
+          "url": "https://nicherz.ir/",
+          "parentOrganization": { "@id": "https://nicherz.ir/#organization" },
+          "areaServed": "IR",
+          "currenciesAccepted": "IRR",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://nicherz.ir/shop?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NICHERZ | آرشیو متال">
+  <meta name="twitter:description"
+    content="جایی که متال به افسانه تبدیل می‌شود. مرچ بند، استریت‌ور، اکسسوری و سفارش اختصاصی با طرح دلخواه شما.">
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="auth.css">
-  <link rel="stylesheet" href="index-header-fix.css">
+  <link rel="stylesheet" href="/style.css?v=20260925">
+  <link rel="stylesheet" href="/auth.css?v=20260925">
+  <link rel="stylesheet" href="/index-header-fix.css?v=20260925">
+  <link rel="stylesheet" href="/home.css?v=20260925">
   <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/jpeg" href="./Images/logo.webp">
-  <link rel="stylesheet" href="ui-ux-overrides.css">
+  <link rel="icon" href="/Images/logo.webp">
+  <link rel="stylesheet" href="/ui-ux-overrides.css?v=20260925">
   <style>
     /* Keep Home footer identical to the shared footer used by the other pages. */
     body.bands-page .shop-footer {
@@ -20,7 +76,6 @@
       margin-top: 2em !important;
       background: rgba(4, 4, 4, 0.96) !important;
       border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
-      box-shadow: 0 -18px 45px rgba(0, 0, 0, 0.45) !important;
     }
 
     body.bands-page .shop-footer .footer-grid {
@@ -28,7 +83,7 @@
       margin: 0 auto !important;
       padding: 3em 0 !important;
       display: grid !important;
-      grid-template-columns: 1.5fr 1fr 1fr !important;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr !important;
       gap: 2em !important;
       align-items: start !important;
     }
@@ -58,7 +113,7 @@
 
     body.bands-page .shop-footer .footer-brand p {
       margin: 0.55em 0 0 !important;
-      color: #e1bd2b !important;
+      color: rgba(255, 255, 255, 0.55) !important;
       font-size: 0.68em !important;
       line-height: 1.7 !important;
     }
@@ -86,9 +141,13 @@
 
     @media (max-width: 700px) {
       body.bands-page .shop-footer .footer-grid {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, .825fr) minmax(0, .825fr) !important;
-        gap: .55em !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: .55em 1.2em !important;
         padding: 2em 0 !important;
+      }
+
+      body.bands-page .shop-footer .footer-brand {
+        grid-column: 1 / -1 !important;
       }
     }
   </style>
@@ -104,52 +163,252 @@
   <header class="shop-header">
     <div class="shop-header-inner">
       <a href="/" class="brand-wrap" aria-label="NICHERZ home">
-        <div class="brand-mark"><img src="./Images/logo.webp" alt="NICHERZ logo"></div>
+        <div class="brand-mark"><img src="/Images/logo.webp" alt="NICHERZ logo"></div>
         <div class="brand-copy"><span class="brand-name">NICHERZ</span><small>ARCHIVE</small></div>
       </a>
 
       <nav class="header-nav" aria-label="Main navigation">
         <a href="/" class="active-nav" aria-current="page">HOME</a>
-        <a href="/shop">PRODUCT</a>
+        <a href="/shop">SHOP</a>
+        <a href="/blog">BLOG</a>
         <a href="/#gallery">GALLERY</a>
         <div class="auth-nav" id="auth-nav"></div>
-        <div class="container">
-          <input type="text" id="bandSearch" name="text" class="input" placeholder="Search the band name"
-            autocomplete="off">
-          <button type="button" class="search__btn" aria-label="Search bands">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path
-                d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168L16.6168 18.031Z"
-                fill="#efeff1"></path>
-            </svg>
-          </button>
-        </div>
       </nav>
 
 
       <div class="header-actions">
         <a href="/cart" class="cart-pill" aria-label="Shopping cart">CART <span id="cartHeaderCount">(0)</span></a>
+        <button type="button" class="shop-search-toggle" id="shop-search-toggle" aria-label="جستجوی محصولات"
+          aria-expanded="false" aria-controls="shop-search-form">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168Z"
+              fill="currentColor"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="home-search-wrap">
+        <form class="shop-search" id="shop-search-form" role="search" aria-label="جستجوی محصولات">
+          <label class="shop-search-label" for="shop-search-input">جستجوی محصولات</label>
+          <input class="shop-search-input" id="shop-search-input" type="search" name="q" dir="auto"
+            placeholder="جستجوی محصول یا دسته‌بندی..." autocomplete="off" aria-label="جستجوی محصول یا دسته‌بندی"
+            aria-expanded="false" aria-controls="home-search-panel">
+          <button type="button" class="shop-search-close" id="shop-search-close" aria-label="بستن جستجو">
+            &times;
+          </button>
+        </form>
+        <div class="home-search-panel" id="home-search-panel" aria-label="نتایج جستجو" aria-live="polite" hidden></div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-content">
-        <h1 class="hero-title">LEGENDS <span>IN SHADOWS</span></h1>
-        <p class="hero-subtitle">Where Metal Becomes A Legend</p>
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+    <section class="home-hero" aria-labelledby="homeHeroTitle">
+      <div class="home-hero-content">
+        <p class="home-hero-kicker">NICHERZ ARCHIVE</p>
+        <h1 class="home-hero-title" id="homeHeroTitle">LEGENDS <span>IN SHADOWS</span></h1>
+        <p class="home-hero-subtitle">Where Metal Becomes A Legend</p>
+        <p class="home-hero-text" lang="fa" dir="rtl">مرچ متال، استریت‌ور و اکسسوری — و سفارش اختصاصی پلاک و آلبوم با
+          طرح دلخواه شما.</p>
+        <div class="home-hero-actions">
+          <a class="home-btn home-btn-primary" href="/shop">مشاهده محصولات</a>
+          <a class="home-btn home-btn-outline" href="#custom-order">سفارش اختصاصی</a>
+          <a class="home-btn home-btn-ghost" href="/blog">بلاگ NICHERZ</a>
+        </div>
       </div>
     </section>
 
-    <section class="intro">
-      <h2>THE METAL ARCHIVE</h2>
-      <p>A dark archive dedicated to the legends, stories and sounds that shaped generations.</p>
+    <!-- =========================================================
+         NEW PRODUCTS SLIDER
+    ========================================================== -->
+    <section class="home-new" id="new-products" aria-labelledby="newProductsTitle">
+      <div class="home-section-head">
+        <div class="home-section-titles">
+          <h2 id="newProductsTitle">NEW <span>ARRIVALS</span></h2>
+          <p lang="fa">جدیدترین محصولات اضافه‌شده به آرشیو</p>
+        </div>
+        <a class="home-section-link" href="/shop">مشاهده همه محصولات</a>
+      </div>
+
+      <div class="home-slider" data-home-slider>
+        <div class="home-slider-frame">
+          <div class="home-slider-viewport" id="homeSliderViewport" tabindex="0"
+            aria-label="محصولات جدید — برای پیمایش، بکشید یا از کلیدهای جهت‌دار استفاده کنید">
+            <p class="home-slider-state" id="homeSliderState" role="status">در حال بارگذاری محصولات جدید…</p>
+          </div>
+          <button type="button" class="home-slider-nav home-slider-prev" id="homeSliderPrev" aria-label="محصول قبلی"
+            hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <button type="button" class="home-slider-nav home-slider-next" id="homeSliderNext" aria-label="محصول بعدی"
+            hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="home-slider-scrollbar" id="homeSliderScrollbar" hidden>
+            <div class="home-slider-scrollbar-track" id="homeSliderScrollbarTrack">
+              <div class="home-slider-scrollbar-thumb" id="homeSliderScrollbarThumb"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="bands-section" id="gallery">
+    <!-- =========================================================
+         CUSTOM ORDER — سفارش اختصاصی
+    ========================================================== -->
+    <section class="home-custom" id="custom-order" aria-labelledby="customOrderTitle">
+      <div class="home-custom-inner">
+        <header class="home-custom-head" lang="fa" dir="rtl">
+          <p class="home-custom-kicker">CUSTOM ORDER</p>
+          <h2 id="customOrderTitle">سفارش اختصاصی با طرح دلخواه شما</h2>
+          <p class="home-custom-lead">پلاک یا آلبوم با طرح مورد نظر خودت را سفارش بده. طرح یا عکس مرجع را آپلود کن</p>
+        </header>
+
+        <!-- Login gate (shown by script when the visitor is not signed in) -->
+        <div class="custom-gate" id="customOrderGate" lang="fa" dir="rtl">
+          <div class="custom-gate-icon" aria-hidden="true">!</div>
+          <h3>برای ثبت سفارش اختصاصی وارد حساب خود شوید</h3>
+          <p>سفارش‌های اختصاصی به حساب کاربری شما متصل می‌شوند تا بتوانید وضعیت آن‌ها را دنبال کنید.</p>
+          <div class="custom-gate-actions">
+            <a class="home-btn home-btn-primary" href="/login?redirect=home">ورود</a>
+            <a class="home-btn home-btn-outline" href="/register?redirect=home">ثبت‌نام</a>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div class="custom-success" id="customOrderSuccess" hidden lang="fa" dir="rtl" role="status">
+          <div class="custom-success-icon" aria-hidden="true">✓</div>
+          <h3>اطلاعات طرح ثبت شد</h3>
+          <p class="custom-success-status">مرحله بعد: <strong>آدرس و پرداخت</strong></p>
+          <p>در صفحه تسویه حساب، آدرس و کد پستی را وارد کنید و پرداخت را کامل کنید.</p>
+          <div class="custom-success-actions">
+            <a class="home-btn home-btn-primary" href="/orders">پیگیری سفارش‌ها</a>
+            <button type="button" class="home-btn home-btn-outline" id="customOrderAnother">ثبت سفارش دیگر</button>
+          </div>
+        </div>
+
+        <!-- Form (hidden until session resolves; gate shown first) -->
+        <form class="custom-form" id="customOrderForm" lang="fa" dir="rtl" novalidate hidden>
+          <div class="custom-form-alert" id="customOrderFormAlert" role="alert" hidden></div>
+
+          <fieldset class="custom-type-fieldset">
+            <legend>نوع سفارش را انتخاب کنید</legend>
+            <div class="custom-type-options">
+              <label class="custom-type-card">
+                <input type="radio" name="customType" value="plaque" checked>
+                <span class="custom-type-check" aria-hidden="true"></span>
+                <span class="custom-type-body">
+                  <span class="custom-type-name">پلاک با طرح دلخواه</span>
+                  <span class="custom-type-desc">طرح یا لوگوی دلخواهت را روی پلاک اجرا می‌کنیم.</span>
+                  <span class="custom-type-price">۳۸۰٬۰۰۰ تومان</span>
+                </span>
+              </label>
+              <label class="custom-type-card">
+                <input type="radio" name="customType" value="album">
+                <span class="custom-type-check" aria-hidden="true"></span>
+                <span class="custom-type-body">
+                  <span class="custom-type-name">آلبوم با طرح دلخواه</span>
+                  <span class="custom-type-desc">آلبوم مورد علاقت از خواننده مورد علاقت رو سفارش بده.</span>
+                  <span class="custom-type-price">۶۲۰٬۰۰۰ تومان</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="custom-fields">
+            <div class="custom-field">
+              <label for="customContactName">نام و نام خانوادگی</label>
+              <input id="customContactName" name="contactName" type="text" maxlength="120" autocomplete="name"
+                placeholder="نام شما" aria-describedby="customContactNameError">
+              <small class="custom-field-error" id="customContactNameError"></small>
+            </div>
+
+            <div class="custom-field">
+              <label for="customContactPhone">شماره تماس</label>
+              <input id="customContactPhone" name="contactPhone" type="tel" maxlength="30" inputmode="tel"
+                autocomplete="tel" placeholder="09xxxxxxxxx" aria-describedby="customContactPhoneError">
+              <small class="custom-field-error" id="customContactPhoneError"></small>
+            </div>
+
+            <div class="custom-field custom-field-album">
+              <label for="customArtistName">نام خواننده / گروه</label>
+              <input id="customArtistName" name="artistName" type="text" maxlength="160" placeholder="مثلاً Metallica"
+                aria-describedby="customArtistNameError">
+              <small class="custom-field-error" id="customArtistNameError"></small>
+            </div>
+
+            <div class="custom-field custom-field-album">
+              <label for="customAlbumName">نام آلبوم</label>
+              <input id="customAlbumName" name="albumName" type="text" maxlength="160"
+                placeholder="مثلاً Master of Puppets" aria-describedby="customAlbumNameError">
+              <small class="custom-field-error" id="customAlbumNameError"></small>
+            </div>
+
+            <div class="custom-field custom-field-plaque">
+              <label for="customDesignTitle">عنوان طرح دلخواه</label>
+              <input id="customDesignTitle" name="designTitle" type="text" maxlength="200"
+                placeholder="مثلاً لوگوی گروه مورد علاقه‌ام" aria-describedby="customDesignTitleError">
+              <small class="custom-field-error" id="customDesignTitleError"></small>
+            </div>
+
+            <div class="custom-field custom-field-full">
+              <label for="customDescription">توضیحات تکمیلی <span class="custom-optional">(اختیاری)</span></label>
+              <textarea id="customDescription" name="description" rows="4" maxlength="3000"
+                placeholder="هر توضیحی درباره رنگ، سایز یا جزئیات طرح دلخواه..."></textarea>
+            </div>
+
+            <div class="custom-field custom-field-full">
+              <span class="custom-field-label" id="customUploadLabel">تصویر طرح / عکس مرجع <span
+                  class="custom-optional">(اختیاری)</span></span>
+              <div class="custom-upload">
+                <input type="file" id="customDesignImage" name="designImage"
+                  accept="image/jpeg,image/png,image/webp,image/gif" class="custom-upload-input"
+                  aria-labelledby="customUploadLabel" aria-describedby="customUploadHint customUploadError">
+                <label for="customDesignImage" class="custom-upload-button">انتخاب تصویر</label>
+                <p class="custom-upload-hint" id="customUploadHint">JPG، PNG، WEBP یا GIF — حداکثر ۵ مگابایت</p>
+                <p class="custom-field-error" id="customUploadError" role="alert"></p>
+                <div class="custom-upload-preview" id="customUploadPreview" hidden>
+                  <img id="customUploadPreviewImg" alt="پیش‌نمایش تصویر انتخاب‌شده">
+                  <button type="button" class="custom-upload-remove" id="customUploadRemove">حذف تصویر</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-summary" aria-live="polite">
+            <div class="custom-summary-row">
+              <span>نوع سفارش</span>
+              <strong id="customSummaryType">پلاک با طرح دلخواه</strong>
+            </div>
+            <div class="custom-summary-row custom-summary-price">
+              <span>قیمت</span>
+              <strong id="customSummaryPrice">۳۸۰٬۰۰۰ تومان</strong>
+            </div>
+          </div>
+
+          <p class="custom-form-note">پس از ثبت طرح، به صفحه <strong>تسویه حساب</strong> می‌روید؛ آدرس و کد پستی را
+            وارد کنید، سپس پرداخت را انجام دهید. سفارش شما مثل بقیه سفارش‌ها در «My Orders» ثبت می‌شود.</p>
+
+          <button type="submit" class="custom-submit" id="customOrderSubmit">ادامه و تسویه حساب</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FEATURED BANDS (existing gallery — keep #gallery route)
+    ========================================================== -->
+    <!-- <section class="bands-section" id="gallery">
       <h2>FEATURED LEGENDS</h2>
       <div class="gallery" id="bands-container"></div>
-    </section>
+    </section> -->
   </main>
 
   <footer class="shop-footer">
@@ -170,6 +429,7 @@
       <div class="footer-links">
         <h4>INFO</h4>
         <a href="/contact">Contact</a>
+        <a href="/blog">Blog</a>
         <a href="#">Shipping</a>
         <a href="#">Support</a>
       </div>
@@ -182,8 +442,12 @@
     <div class="footer-bottom"><span>© 2026 NICHERZ</span><span>WEAR THE LEGEND</span></div>
   </footer>
 
-  <script type="module" src="script.js"></script>
-  <script type="module" src="header-auth.js"></script>
+  <script src="/toast.js?v=20260925"></script>
+  <script type="module" src="/script.js?v=20260925"></script>
+  <script type="module" src="/home-search.js?v=20260925"></script>
+  <script type="module" src="/home.js?v=20260925"></script>
+  <script type="module" src="/custom-order.js?v=20260925"></script>
+  <script type="module" src="/header-auth.js?v=20260925"></script>
 </body>
 
 </html>

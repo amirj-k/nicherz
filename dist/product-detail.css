@@ -1,0 +1,686 @@
+@font-face {
+  font-family: 'vazir'; /* یک نام دلخواه برای فونت خود بگذارید */
+  src: url('font/Vazir-Bold.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ظرف اصلی صفحه جزئیات محصول را روی پس‌زمینه قرار می‌دهد. */
+.product-detail-page {
+  position: relative;
+  z-index: 1;
+  padding: 3em 2em 5em;
+}
+
+/* مسیر ناوبری محصول — HOME / SHOP / نام محصول */
+.product-breadcrumb {
+  width: min(90%, 90em);
+  margin: 0 auto 1.5em;
+  padding: 0.7em 1em;
+  font-family: Arial, sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.6em;
+}
+
+/* لینک‌های مسیر ناوبری. */
+.product-breadcrumb a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* افکت Hover روی لینک‌های مسیر ناوبری. */
+.product-breadcrumb a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* صفحه فعلی در مسیر ناوبری (نام محصول). */
+.product-breadcrumb [aria-current="page"] {
+  color: #ffd700;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* عرض و فاصله دکمه برگشت را تنظیم می‌کند. */
+.back-button-wrapper {
+  width: min(90%, 90em);
+  margin: 0 auto 2em;
+}
+
+/* ظاهر دکمه برگشت به فروشگاه. */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 1.2em;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: Arial, sans-serif;
+  font-size: 0.75em;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 0.6em;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* افکت Hover دکمه برگشت. */
+.back-button:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* چیدمان اصلی تصویر و اطلاعات محصول. */
+.product-detail-container {
+  width: min(90%, 90em);
+  margin: 0 auto 5em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3em;
+  align-items: start;
+}
+
+/* بخش تصویر محصول را در زمان اسکرول ثابت نگه می‌دارد. */
+.product-detail-image {
+  position: sticky;
+  top: 7em;
+  overflow: hidden;
+  border-radius: 1.2em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 26, 0.96),
+    rgba(8, 8, 8, 0.98)
+  );
+  animation: revealSection 0.9s ease forwards;
+  animation-delay: 0.2s;
+}
+
+/* انیمیشن ورود نرم بخش‌های صفحه محصول. */
+@keyframes revealSection {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تصویر اصلی محصول را تنظیم می‌کند. */
+.detail-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+/* بزرگ‌نمایی نرم تصویر هنگام Hover. */
+.product-detail-image:hover .detail-image {
+  transform: scale(1.05);
+}
+
+/* بخش اطلاعات محصول را به صورت ستونی می‌چیند. */
+.product-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  animation: revealSection 0.9s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* بخش عنوان محصول و جداکننده زیر آن. */
+.detail-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1.5em;
+}
+
+/* نام بزرگ محصول. */
+.detail-name {
+  margin: 0 0 0.5em;
+  font-size: 2.5em;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+/* نام گروه مرتبط با محصول. */
+.detail-band {
+  margin: 0;
+  font-size: 0.9em;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+}
+
+/* ردیف نمایش امتیاز محصول. */
+.detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+/* ظاهر ستاره‌های امتیاز. */
+.stars {
+  font-size: 1.3em;
+  color: #ffd700;
+  letter-spacing: 0.1em;
+}
+
+/* تعداد نظرهای نمایش‌داده‌شده. */
+.review-count {
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: Arial, sans-serif;
+}
+
+/* توضیح متنی محصول. */
+.detail-description {
+  margin: 0;
+  font-size: 0.95em;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.02em;
+}
+
+/* جعبه مشخصات محصول مثل Type، Price و Stock. */
+.detail-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  padding: 1.5em;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.8em;
+}
+
+/* چیدمان هر ردیف مشخصات. */
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+  font-family: 'vazir', sans-serif;
+}
+
+/* برچسب مشخصات. */
+.spec-label {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* مقدار مشخصات. */
+.spec-value {
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+
+/* قیمت را برجسته‌تر از بقیه مشخصات می‌کند. */
+.price-highlight {
+  font-size: 1.3em;
+  color: rgba(255, 215, 0, 0.8);
+  font-weight: bold;
+  font-family: 'vazir';
+}
+
+/* ردیف قیمت از بقیه ردیف‌های مشخصات متمایزتر دیده شود. */
+.detail-specs .spec-item:has(.price-highlight) {
+  margin-top: 0.2em;
+  padding: 0.7em 0.8em;
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 0.6em;
+}
+
+/* بخش انتخاب سایز. */
+.size-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+/* عنوان بخش‌هایی مثل Size و Quantity. */
+.section-label {
+  font-size: 0.8em;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+}
+
+/* شبکه دکمه‌های سایز. */
+.size-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: 0.8em;
+}
+
+/* ظاهر پایه دکمه سایز. */
+.size-btn {
+  padding: 0.8em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.65);
+  font-family: Arial, sans-serif;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.6em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* افکت Hover دکمه سایز. */
+.size-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* ظاهر سایزی که انتخاب شده است. */
+.size-btn.selected {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* سایز ناموجود: متمایز و غیرقابل کلیک. */
+.size-btn.disabled,
+.size-btn:disabled {
+  opacity: 0.35;
+  border-style: dashed;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.size-btn.disabled:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* بخش انتخاب تعداد محصول. */
+.quantity-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+/* قاب کنترل تعداد. */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 0.6em;
+  overflow: hidden;
+}
+
+/* دکمه‌های کم و زیاد کردن تعداد. */
+.qty-btn {
+  flex: 0 0 auto;
+  width: 3em;
+  height: 3em;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-family: Arial, sans-serif;
+}
+
+/* افکت Hover کنترل تعداد. */
+.qty-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ورودی عددی تعداد محصول. */
+.qty-input {
+  flex: 1;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #fff;
+  padding: 0.8em;
+  text-align: center;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+}
+
+/* فوکوس ورودی تعداد باید واضح باشد. */
+.qty-input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+/* حذف فلش‌های پیش‌فرض input عددی در WebKit. */
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* حذف فلش‌های پیش‌فرض input عددی در Firefox. */
+/* .qty-input[type="number"] {
+  -moz-appearance: textfield;
+} */
+
+/* دکمه اصلی اضافه کردن به سبد. */
+.add-to-cart-btn {
+  padding: 1.2em;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.15),
+    rgba(255, 215, 0, 0.08)
+  );
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  color: #ffd700;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 0.8em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* افکت Hover دکمه اضافه کردن به سبد. */
+.add-to-cart-btn:hover:not(:disabled) {
+  border-color: rgba(255, 215, 0, 0.7);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.25),
+    rgba(255, 215, 0, 0.15)
+  );
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.add-to-cart-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* حالت ناموجود / غیرفعال دکمه خرید. */
+.add-to-cart-btn:disabled,
+.add-to-cart-btn[disabled] {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* اطلاعات تکمیلی ارسال، مرجوعی و پرداخت. */
+.additional-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  padding: 1.5em;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* چینش هر مورد اطلاعات تکمیلی. */
+.info-item {
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+}
+
+/* اندازه آیکن اطلاعات. */
+.info-icon {
+  font-size: 1.4em;
+  flex-shrink: 0;
+}
+
+/* متن اطلاعات تکمیلی. */
+.info-item p {
+  margin: 0;
+  font-size: 0.85em;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.05em;
+}
+
+/* بخش محصولات مرتبط. */
+.related-products {
+  width: min(90%, 90em);
+  margin: 0 auto;
+  padding: 4em 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  animation: revealSection 0.9s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.related-products[hidden] {
+  display: none !important;
+}
+
+/* عنوان محصولات مرتبط. */
+.section-title {
+  margin: 0 0 2em;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
+  font-size: 1.8em;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #fff;
+}
+
+/* شبکه نمایش محصولات مرتبط. */
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6em;
+}
+
+/* ظاهر پایه کارت محصول مرتبط. */
+.related-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 26, 0.96),
+    rgba(8, 8, 8, 0.98)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.2em;
+  box-shadow:
+    var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+/* افکت Hover کارت محصول مرتبط. */
+.related-product-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* قاب تصویر محصول مرتبط. */
+.related-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+/* تصویر داخل کارت مرتبط. */
+.related-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* بزرگ‌نمایی تصویر کارت مرتبط هنگام Hover. */
+.related-product-card:hover .related-image img {
+  transform: scale(1.08);
+}
+
+/* اطلاعات زیر تصویر محصول مرتبط. */
+.related-info {
+  padding: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+/* نام محصول مرتبط. */
+.related-name {
+  margin: 0;
+  font-family: "Metal Mania", 'vazir', Tahoma, sans-serif;
+  font-size: 1.1em;
+  letter-spacing: 0.06em;
+  color: #fff;
+  line-height: 1.2;
+}
+
+/* قیمت محصول مرتبط. */
+.related-price {
+  font-size: 0.9em;
+  color: rgba(255, 215, 0, 0.8);
+  font-weight: bold;
+  font-family: 'vazir';
+}
+
+/* تنظیمات کلی واکنش‌گرا برای صفحه محصول. */
+@media (max-width: 1024px) {
+  .product-detail-container {
+    grid-template-columns: 1fr;
+    gap: 2em;
+  }
+
+  .product-detail-image {
+    position: static;
+  }
+
+  .detail-name {
+    font-size: 2em;
+  }
+
+  .related-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* تنظیمات صفحه محصول برای تبلت و موبایل. */
+@media (max-width: 768px) {
+  .product-detail-page {
+    padding: 2em 1em 3em;
+  }
+
+  .back-button-wrapper {
+    margin-bottom: 1.5em;
+  }
+
+  .detail-name {
+    font-size: 1.6em;
+  }
+
+  .detail-specs {
+    padding: 1em;
+    gap: 0.6em;
+  }
+
+  .size-options {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6em;
+  }
+
+  .quantity-selector {
+    height: 2.8em;
+  }
+
+  .qty-btn {
+    width: 2.8em;
+    height: 2.8em;
+    font-size: 1em;
+  }
+
+  .qty-input {
+    padding: 0.6em;
+  }
+
+  .add-to-cart-btn {
+    padding: 1em;
+    font-size: 0.9em;
+  }
+
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2em;
+  }
+}
+
+/* تنظیمات صفحه‌های خیلی کوچک. */
+@media (max-width: 480px) {
+  .product-detail-page {
+    padding: 1.5em 1em 2em;
+  }
+
+  .detail-name {
+    font-size: 1.3em;
+  }
+
+  .detail-specs {
+    padding: 0.8em;
+  }
+
+  .size-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .additional-info {
+    gap: 1em;
+    padding: 1em;
+  }
+
+  .info-item {
+    gap: 0.8em;
+  }
+
+  .info-item p {
+    font-size: 0.8em;
+  }
+
+  .related-grid {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+}

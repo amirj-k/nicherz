@@ -63,8 +63,7 @@
     object-position: top center;
     border: 1px solid rgba(255,255,255,.13);
     border-radius: .7em;
-    background: #050505;
-    box-shadow: 0 15px 30px rgba(0,0,0,.4);
+    background: linear-gradient(180deg, #101010, #050505);
 }
 
 .admin-receipt-link {
@@ -124,7 +123,6 @@
 
 .admin-payment-approve:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 0 22px rgba(255,255,255,.14);
 }
 
 .admin-payment-reject {

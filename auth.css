@@ -40,11 +40,10 @@ body.bands-page .shop-header {
   -webkit-backdrop-filter: blur(20px) saturate(115%);
   border-bottom: 1px solid rgba(255,255,255,.14);
   box-shadow:
-    0 10px 40px rgba(0,0,0,.42),
-    inset 0 1px 0 rgba(255,255,255,.06);
+    var(--edge-highlight, inset 0 1px 0 rgba(255,255,255,.06));
 }
 
-/* Red glow under Home header, visible mainly during page entry/refresh. */
+/* White glow under Home header, visible mainly during page entry/refresh. */
 body.bands-page .shop-header::after {
   content: "";
   position: absolute;
@@ -56,13 +55,19 @@ body.bands-page .shop-header::after {
   pointer-events: none;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 25, 25, .42),
-    rgba(255, 0, 0, .14) 42%,
+    rgba(255, 255, 255, .32),
+    rgba(255, 255, 255, .10) 42%,
     transparent 74%
   );
   filter: blur(12px);
   opacity: 0;
-  animation: homeHeaderRedGlow 1.8s ease-out 0.05s forwards;
+  animation: homeHeaderGlow 1.8s ease-out 0.05s forwards;
+}
+
+@keyframes homeHeaderGlow {
+  0% { opacity: 0; transform: translateX(-50%) scaleX(.72); }
+  35% { opacity: .9; transform: translateX(-50%) scaleX(1.02); }
+  100% { opacity: .16; transform: translateX(-50%) scaleX(1); }
 }
 
 @keyframes homeHeaderRedGlow {
@@ -101,7 +106,7 @@ body.bands-page .shop-header::after {
   background: linear-gradient(145deg, rgba(25,25,25,.96), rgba(5,5,5,.98));
   border: 1px solid rgba(255,255,255,.18);
   border-radius: 1.1rem;
-  box-shadow: 0 30px 80px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.07), 0 0 35px rgba(255,255,255,.05);
+  box-shadow: var(--edge-highlight, inset 0 1px 0 rgba(255,255,255,.07));
 }
 
 .auth-card::before {
@@ -112,7 +117,6 @@ body.bands-page .shop-header::after {
   right: 8%;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent);
-  box-shadow: 0 0 18px rgba(255,255,255,.35);
 }
 
 .auth-card::after {
@@ -135,9 +139,9 @@ body.bands-page .shop-header::after {
 .auth-form label { margin-top: .55rem; color: rgba(255,255,255,.7); font-size: .65rem; letter-spacing: .2em; }
 .auth-form input { width: 100%; border: 1px solid rgba(255,255,255,.16); border-radius: .35rem; outline: none; background: rgba(255,255,255,.045); color: #fff; padding: .95rem 1rem; font-family: inherit; font-size: .9rem; letter-spacing: .04em; transition: .2s ease; }
 .auth-form input::placeholder { color: rgba(255,255,255,.28); }
-.auth-form input:focus { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.07); box-shadow: 0 0 20px rgba(255,255,255,.07); }
+.auth-form input:focus { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.07); box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
 .auth-submit { margin-top: 1.25rem; border: 1px solid rgba(255,255,255,.55); border-radius: .35rem; background: #fff; color: #000; padding: 1rem; cursor: pointer; font-family: inherit; font-size: .78rem; letter-spacing: .18em; transition: .2s ease; }
-.auth-submit:hover:not(:disabled) { transform: translateY(-2px); background: #000; color: #fff; box-shadow: 0 0 25px rgba(255,255,255,.18); }
+.auth-submit:hover:not(:disabled) { transform: translateY(-2px); background: #000; color: #fff; }
 .auth-submit:disabled { opacity: .5; cursor: wait; }
 .auth-switch { margin: 1.8rem 0 0; text-align: center; color: rgba(255,255,255,.42); font-size: .62rem; letter-spacing: .12em; }
 .auth-switch a { color: #fff; text-decoration: none !important; transition: opacity .2s ease; }

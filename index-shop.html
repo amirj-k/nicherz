@@ -4,13 +4,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop | NICHERZ</title>
-  <link rel="stylesheet" href="style-shop.css" />
-  <link rel="stylesheet" href="toast.css" />
+  <title>خرید مرچ بند، استریت‌ور و اکسسوری | NICHERZ</title>
+  <meta name="description" content="فروشگاه NICHERZ: مرچ بند، پوشاک استریت‌ور، اکسسوری، گردن‌آویز، انگشتر، آلبوم و محصولات کلکسیونی.">
+  <meta property="og:title" content="فروشگاه NICHERZ">
+  <meta property="og:description" content="آرشیو NICHERZ را بگردید: مرچ بند، استریت‌ور، اکسسوری و محصولات کلکسیونی.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <link rel="canonical" href="https://nicherz.ir/shop">
+  <meta property="og:url" content="https://nicherz.ir/shop">
+  <meta property="og:site_name" content="NICHERZ">
+  <meta property="og:image" content="https://nicherz.ir/Images/logo.webp">
+  <meta property="og:image:alt" content="NICHERZ logo">
+  <meta name="twitter:image" content="https://nicherz.ir/Images/logo.webp">
+  <meta name="theme-color" content="#040404">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="فروشگاه NICHERZ">
+  <meta name="twitter:description" content="مرچ بند، استریت‌ور، اکسسوری و کلکسیونی را در آرشیو NICHERZ ببینید.">
+  <link rel="stylesheet" href="/style-shop.css?v=202609222" />
+  <link rel="stylesheet" href="/toast.css" />
   <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/jpeg" href="./Images/logo.webp" />
-  <link rel="stylesheet" href="auth.css">
-  <link rel="stylesheet" href="ui-ux-overrides.css">
+  <link rel="icon" href="/Images/logo.webp" />
+  <link rel="stylesheet" href="/auth.css">
+  <link rel="stylesheet" href="/ui-ux-overrides.css">
   <style>
     @media (max-width: 700px) {
       .shop-header-inner {
@@ -64,7 +81,7 @@
   <header class="shop-header">
     <div class="shop-header-inner">
       <a href="/" class="brand-wrap" aria-label="Brand logo">
-        <div class="brand-mark"><img src="./Images/logo.webp" alt="NICHERZ logo" /></div>
+        <div class="brand-mark"><img src="/Images/logo.webp" alt="NICHERZ logo" /></div>
         <div class="brand-copy"><span class="brand-name">NICHERZ</span><small>ARCHIVE</small></div>
       </a>
       <nav class="header-nav" aria-label="Main navigation">
@@ -72,8 +89,24 @@
           href="/#gallery">BANDS</a><a href="#" class="disabled">APPAREL</a><a href="/contact">CONTACT</a>
         <div id="auth-nav" class="auth-nav"></div>
       </nav>
-      <div class="header-actions"><a href="/cart" class="cart-pill" aria-label="Shopping cart">CART <span
-            id="cartHeaderCount">(0)</span></a></div>
+      <div class="header-actions">
+        <button type="button" class="shop-search-toggle" id="shop-search-toggle" aria-label="جستجوی محصولات"
+          aria-expanded="false" aria-controls="shop-search-form">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168Z"
+              fill="currentColor"></path>
+          </svg>
+        </button>
+        <a href="/cart" class="cart-pill" aria-label="Shopping cart">CART <span id="cartHeaderCount">(0)</span></a>
+      </div>
+      <form class="shop-search" id="shop-search-form" role="search" aria-label="جستجوی محصولات">
+        <label class="shop-search-label" for="shop-search-input">جستجوی محصولات</label>
+        <input class="shop-search-input" id="shop-search-input" type="search" name="q" dir="auto"
+          placeholder="جستجو / Search..." autocomplete="off" aria-label="جستجوی محصولات">
+        <button type="button" class="shop-search-close" id="shop-search-close"
+          aria-label="بستن جستجو">&times;</button>
+      </form>
     </div>
   </header>
   <main class="shop-page">
@@ -96,6 +129,7 @@
           data-category="albums">Albums</button>
       </nav>
       <div class="products-container" id="products-container"></div>
+      <nav class="shop-pagination" id="shop-pagination" aria-label="صفحه‌بندی محصولات" hidden></nav>
     </section>
   </main>
   <footer class="shop-footer">
@@ -121,9 +155,9 @@
     </div>
     <div class="footer-bottom"><span>© 2026 NICHERZ</span><span>WEAR THE LEGEND</span></div>
   </footer>
-  <script src="toast.js"></script>
-  <script type="module" src="shop.js"></script>
-  <script type="module" src="header-auth.js"></script>
+  <script src="/toast.js"></script>
+  <script type="module" src="/shop.js?v=202609222"></script>
+  <script type="module" src="/header-auth.js"></script>
   <script>window.setTimeout(() => { const category = new URLSearchParams(window.location.search).get("category"); if (!category || category === "all") return; const button = document.querySelector(`.category-btn[data-category="${CSS.escape(category)}"]`); if (button) button.click(); }, 0);</script>
 </body>
 

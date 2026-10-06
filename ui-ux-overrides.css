@@ -11,19 +11,45 @@
   --ui-border-strong: rgba(255,255,255,.18);
   --ui-text: #f5f5f5;
   --ui-muted: #a5a5a5;
-  --ui-accent: #e10600;
-  --ui-accent-hover: #ff1710;
+  --ui-accent: #ffffff;
+  --ui-accent-hover: #e8e8e8;
   --ui-radius: 12px;
   --ui-radius-sm: 8px;
   --ui-content: 1180px;
-  --ui-shadow: 0 12px 35px rgba(0,0,0,.28);
+
+  /* ==========================================================
+     MONOCHROME GRADIENT SYSTEM
+     Extracted from the site's existing charcoal surface
+     gradients (product-card / auth-card / toast surfaces).
+     Depth is created through tonal contrast and edge
+     highlights, not through blurred box-shadows.
+     ========================================================== */
+  --grad-surface: linear-gradient(180deg, rgba(26,26,26,.96), rgba(8,8,8,.98));
+  --grad-surface-raised: linear-gradient(180deg, rgba(28,28,28,.99), rgba(7,7,7,.99));
+  --grad-surface-hover: linear-gradient(180deg, rgba(34,34,34,.97), rgba(13,13,13,.99));
+  --grad-sheen: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+  --grad-cta: linear-gradient(135deg, #ffffff, #d9d9d9);
+  --grad-edge: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent);
+
+  /* Tonal edge highlight used instead of inset glow shadows. */
+  --edge-highlight: inset 0 1px 0 rgba(255,255,255,.08);
+
+  /* Accessible focus ring: the only remaining shadow family. */
+  --ring-focus: 0 0 0 3px rgba(255,255,255,.12);
 }
+
+/* Shared gradient utilities. */
+.grad-surface { background: var(--grad-surface); }
+.grad-surface-raised { background: var(--grad-surface-raised); }
+.grad-sheen { background-image: var(--grad-sheen); }
+.grad-cta { background: var(--grad-cta); }
+.grad-edge { background: var(--grad-edge); }
 :where(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
 :where(button, .btn, input[type="submit"], input[type="button"]) { min-height: 42px; transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease; }
 :where(button, .btn, input[type="submit"], input[type="button"]):hover { transform: translateY(-1px); }
 :where(input, select, textarea) { border-radius: var(--ui-radius-sm); transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
 :where(input, select, textarea):hover { border-color: var(--ui-border-strong); }
-:where(input, select, textarea):focus { border-color: rgba(225,6,0,.65); box-shadow: 0 0 0 3px rgba(225,6,0,.12); }
+:where(input, select, textarea):focus { border-color: rgba(255,255,255,.65); box-shadow: var(--ring-focus); }
 :where(.shop-main,.cart-main,.checkout-main,.account-main,.contact-main,.payment-main,.orders-main,.product-detail-main,.admin-main) { width: min(100% - 32px, var(--ui-content)); margin-inline: auto; }
 .shop-header-inner { width: min(100% - 28px, var(--ui-content)); margin-inline: auto; }
 .header-actions { gap: 10px; }
@@ -35,8 +61,8 @@
 .category-btn:hover { transform: translateY(-1px); }
 #products-container { align-items: stretch; }
 #products-container > * { min-width: 0; }
-:where(.product-card, .product, .card) { overflow: hidden; border-radius: var(--ui-radius); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-:where(.product-card, .product, .card):hover { transform: translateY(-3px); box-shadow: var(--ui-shadow); }
+:where(.product-card, .product, .card) { overflow: hidden; border-radius: var(--ui-radius); transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+:where(.product-card, .product, .card):hover { transform: translateY(-3px); border-color: var(--ui-border-strong); background-color: rgba(255,255,255,.025); }
 :where(#checkoutForm,.checkout-form,.contact-form,.account-form,.auth-form) { width: 100%; }
 :where(#checkoutForm input,#checkoutForm select,#checkoutForm textarea,.checkout-form input,.checkout-form select,.checkout-form textarea) { width: 100%; min-height: 44px; box-sizing: border-box; }
 #cartItemsContainer { width: 100%; }

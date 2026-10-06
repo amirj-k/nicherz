@@ -60,13 +60,13 @@ async function saveProfile(event) {
   const saveText = saveProfileBtn.querySelector(".save-text");
   if (saveText) saveText.textContent = "SAVING...";
   try {
-    const { error } = await supabase.from("profiles").upsert({
+    const { error } = await supabase.from("profiles").update({
       id: currentUser.id,
       full_name: fullName?.value.trim() || null,
       phone: phone?.value.trim() || null,
       address: address?.value.trim() || null,
       updated_at: new Date().toISOString()
-    }, { onConflict: "id" });
+    }, { onConflict: "id" }).eq("id", currentUser.id);
     if (error) throw error;
     if (successModal) successModal.hidden = false;
   } catch (error) {

@@ -4,13 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Orders | NICHERZ</title>
-  <link rel="stylesheet" href="style-shop.css">
-  <link rel="stylesheet" href="orders.css">
-  <link rel="stylesheet" href="orders-payment.css">
+  <title>سفارش‌های من | NICHERZ</title>
+  <meta name="description" content="تاریخچه سفارش‌ها و وضعیت پرداخت NICHERZ خود را ببینید.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://nicherz.ir/orders">
+  <link rel="stylesheet" href="/style-shop.css">
+  <link rel="stylesheet" href="/orders.css">
+  <link rel="stylesheet" href="/orders-payment.css">
   <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/jpeg" href="./Images/logo.webp">
-  <link rel="stylesheet" href="ui-ux-overrides.css">
+  <link rel="icon" href="/Images/logo.webp">
+  <link rel="stylesheet" href="/ui-ux-overrides.css">
 </head>
 
 <body>
@@ -21,7 +24,7 @@
   </div>
   <header class="shop-header">
     <div class="shop-header-inner"><a href="/" class="brand-wrap" aria-label="NICHERZ home">
-        <div class="brand-mark"><img src="./Images/logo.webp" alt="NICHERZ logo"></div>
+        <div class="brand-mark"><img src="/Images/logo.webp" alt="NICHERZ logo"></div>
         <div class="brand-copy"><span class="brand-name">NICHERZ</span><small>ARCHIVE</small></div>
       </a>
       <nav class="header-nav" aria-label="Main navigation"><a href="/">HOME</a><a href="/shop">SHOP</a><a
@@ -55,14 +58,30 @@
           <div id="ordersEmpty" class="orders-empty" hidden>
             <div class="orders-empty-icon">—</div>
             <h3>NO ORDERS YET</h3>
-            <p>هنوز سفارشی ثبت نکرده‌اید.</p><a href="/shop" class="orders-button orders-shop-button">START SHOPPING</a>
+            <p lang="fa">هنوز سفارشی ثبت نکرده‌اید.</p><a href="/shop" class="orders-button orders-shop-button">START SHOPPING</a>
+          </div>
+        </section>
+        <section id="customOrdersCard" class="orders-card" hidden>
+          <div class="orders-card-header">
+            <div class="orders-section-number">02</div>
+            <div>
+              <h2 lang="fa">سفارش‌های اختصاصی</h2>
+              <p>CUSTOM PLAQUE &amp; ALBUM ORDERS</p>
+            </div><button id="customOrdersRefreshBtn" type="button" class="orders-button orders-custom-refresh">↻ REFRESH</button>
+          </div>
+          <p id="customOrdersLoadState" class="orders-custom-load" role="status"></p>
+          <div id="customOrdersList" class="orders-list"></div>
+          <div id="customOrdersEmpty" class="orders-empty" hidden>
+            <div class="orders-empty-icon">—</div>
+            <h3>NO CUSTOM ORDERS</h3>
+            <p lang="fa">هنوز سفارش اختصاصی ثبت نکرده‌اید.</p><a href="/#custom-order" class="orders-button orders-shop-button">CREATE CUSTOM ORDER</a>
           </div>
         </section>
       </div>
       <aside class="orders-sidebar">
         <section class="orders-card orders-menu-card">
           <div class="orders-card-header">
-            <div class="orders-section-number">02</div>
+            <div class="orders-section-number">03</div>
             <div>
               <h2>ACCOUNT</h2>
               <p>QUICK ACCESS</p>
@@ -104,6 +123,7 @@
         <div class="modal-info-row"><span>NAME</span><strong id="modalShippingName">—</strong></div>
         <div class="modal-info-row"><span>PHONE</span><strong id="modalShippingPhone">—</strong></div>
         <div class="modal-info-row"><span>ADDRESS</span><strong id="modalShippingAddress">—</strong></div>
+        <div class="modal-info-row"><span>POSTAL CODE</span><strong id="modalShippingPostalCode">—</strong></div>
       </div>
       <div class="modal-created"><span>ORDERED</span><strong id="modalCreatedAt">—</strong></div>
     </div>
@@ -133,9 +153,10 @@
     </div>
     <div class="footer-bottom"><span>© 2026 NICHERZ</span><span>WEAR THE LEGEND</span></div>
   </footer>
-  <script type="module" src="orders.js"></script>
-  <script type="module" src="orders-payment.js"></script>
-  <script type="module" src="header-auth.js"></script>
+  <script type="module" src="/orders.js"></script>
+  <script type="module" src="/orders-payment.js"></script>
+  <script type="module" src="/orders-custom.js"></script>
+  <script type="module" src="/header-auth.js"></script>
 </body>
 
 </html>

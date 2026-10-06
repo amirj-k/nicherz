@@ -1,3 +1,36 @@
+/* فونت فارسی وزیرمتن — بومی سایت */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* =========================================================
    ORDERS PAGE
 ========================================================= */
@@ -180,11 +213,7 @@
     border-radius: 1.2em;
 
     box-shadow:
-        0 18px 35px
-        rgba(0, 0, 0, 0.55),
-
-        inset 0 1px 0
-        rgba(255, 255, 255, 0.08);
+        var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
 }
 
 .orders-card::before {
@@ -368,6 +397,41 @@
     font-size: 0.62em;
 }
 
+/* Custom order design image */
+
+.order-card-design {
+    margin-top: 0.9em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45em;
+}
+
+.order-card-design-link {
+    display: inline-block;
+    line-height: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.55em;
+    overflow: hidden;
+    background: #0c0c0c;
+}
+
+.order-card-design-link img {
+    display: block;
+    width: 8.5em;
+    height: 8.5em;
+    object-fit: cover;
+}
+
+.order-card-design-caption,
+.order-card-design-loading,
+.order-card-design-error {
+    color: rgba(255, 255, 255, 0.35);
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 0.6em;
+    direction: rtl;
+}
+
 
 /* =========================================================
    ORDER INFO
@@ -435,8 +499,7 @@
 }
 
 .payment-status.paid {
-    color:
-        rgba(255, 255, 255, 0.95);
+    color: #b8ffd6;
 }
 
 .payment-status.pending {
@@ -450,8 +513,7 @@
 }
 
 .payment-status.failed {
-    color:
-        rgba(255, 255, 255, 0.38);
+    color: #ff9d9d;
 }
 
 .payment-status.cancelled {
@@ -496,13 +558,11 @@
         Arial,
         sans-serif;
 
-    font-size: 0.58em;
+    font-size: 0.62em;
 
     font-weight: normal;
 
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
 
     white-space: nowrap;
 }
@@ -529,10 +589,6 @@
 
     color:
         rgba(255, 255, 255, 0.82);
-
-    box-shadow:
-        0 0 12px
-        rgba(255, 255, 255, 0.06);
 }
 
 .order-status.shipped {
@@ -544,28 +600,78 @@
 }
 
 .order-status.delivered {
-    color: #fff;
+    color: #b8ffd6;
 
     border-color:
-        rgba(255, 255, 255, 0.65);
+        rgba(140, 255, 180, 0.45);
 
     background:
-        rgba(255, 255, 255, 0.07);
-
-    box-shadow:
-        0 0 14px
-        rgba(255, 255, 255, 0.05);
+        rgba(140, 255, 180, 0.06);
 }
 
 .order-status.cancelled {
     color:
-        rgba(255, 255, 255, 0.4);
+        #ffb3b3;
 
     border-color:
-        rgba(255, 255, 255, 0.1);
+        rgba(255, 120, 120, 0.35);
 
     background:
-        rgba(255, 255, 255, 0.01);
+        rgba(255, 120, 120, 0.04);
+}
+
+.order-status.approved {
+    border-color:
+        rgba(140, 255, 180, 0.5);
+
+    color:
+        #b8ffd6;
+}
+
+.order-status.rejected {
+    border-color:
+        rgba(255, 120, 120, 0.45);
+
+    color:
+        #ffb3b3;
+}
+
+.order-status.completed {
+    border-color:
+        rgba(225, 189, 43, 0.55);
+
+    background:
+        rgba(225, 189, 43, 0.08);
+
+    color:
+        #ffe27a;
+}
+
+.orders-custom-refresh {
+    margin-inline-start: auto;
+}
+
+.orders-custom-load {
+    min-height: 1.4em;
+    padding:
+        0 1.5em;
+
+    margin:
+        0 0 0.6em;
+
+    color:
+        rgba(255, 255, 255, 0.4);
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    font-size: 0.72em;
+
+    direction: rtl;
+
+    text-align: start;
 }
 
 
@@ -628,10 +734,6 @@
     background: #fff;
 
     border-color: #fff;
-
-    box-shadow:
-        0 0 18px
-        rgba(255, 255, 255, 0.13);
 }
 
 .orders-view-button:active {
@@ -769,10 +871,6 @@
 
     transform:
         translateY(-2px);
-
-    box-shadow:
-        0 0 18px
-        rgba(255, 255, 255, 0.15);
 }
 
 
@@ -966,10 +1064,6 @@
             rgba(26, 26, 26, 0.96),
             rgba(8, 8, 8, 0.98)
         );
-
-    box-shadow:
-        0 18px 35px
-        rgba(0, 0, 0, 0.55);
 }
 
 .orders-error-icon {
@@ -1098,11 +1192,7 @@
         );
 
     box-shadow:
-        0 35px 90px
-        rgba(0, 0, 0, 0.85),
-
-        0 0 35px
-        rgba(255, 255, 255, 0.07);
+        var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
 
     animation:
         orderModalEnter

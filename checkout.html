@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout | NICHERZ</title>
-    <link rel="stylesheet" href="style-shop.css">
-    <link rel="stylesheet" href="checkout.css">
-    <link rel="stylesheet" href="manual-payment.css">
+    <title>تسویه حساب | NICHERZ</title>
+    <meta name="description" content="سفارش NICHERZ خود را بررسی کنید و اطلاعات ارسال و پرداخت را وارد کنید.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://nicherz.ir/checkout">
+    <link rel="stylesheet" href="/style-shop.css">
+    <link rel="stylesheet" href="/checkout.css">
+    <link rel="stylesheet" href="/manual-payment.css">
     <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/jpeg" href="./Images/logo.webp">
-    <link rel="stylesheet" href="ui-ux-overrides.css">
+    <link rel="icon" href="/Images/logo.webp">
+    <link rel="stylesheet" href="/ui-ux-overrides.css">
 
 </head>
 
@@ -23,7 +26,7 @@
     <header class="shop-header">
         <div class="shop-header-inner">
             <div class="brand-wrap">
-                <div class="brand-mark"><img src="./Images/logo.webp" alt="NICHERZ logo" class="footer-logo"></div>
+                <div class="brand-mark"><img src="/Images/logo.webp" alt="NICHERZ logo" class="footer-logo"></div>
                 <div class="brand-copy"><span class="brand-name">NICHERZ</span><small>ARCHIVE</small></div>
             </div>
             <nav class="header-nav" aria-label="Main navigation"><a href="/">HOME</a><a href="/shop">SHOP</a><a
@@ -34,14 +37,14 @@
     </header>
     <main class="checkout-page">
         <section class="checkout-hero">
-            <h1 class="checkout-title">CHECKOUT</h1>
-            <p class="checkout-subtitle">COMPLETE YOUR ORDER</p>
+            <h1 class="checkout-title" id="checkoutTitle">CHECKOUT</h1>
+            <p class="checkout-subtitle" id="checkoutSubtitle">COMPLETE YOUR ORDER</p>
         </section>
         <section id="checkoutPageError" class="checkout-page-error" hidden>
             <div class="checkout-error-icon">!</div>
             <h2>SOMETHING WENT WRONG</h2>
-            <p id="checkoutPageErrorText">Unable to load checkout.</p><a href="/cart" class="checkout-back-button">←
-                BACK TO CART</a>
+            <p id="checkoutPageErrorText">Unable to load checkout.</p><a href="/cart" class="checkout-back-button"
+                id="checkoutPageErrorBack">← BACK TO CART</a>
         </section>
         <section id="checkoutContent" class="checkout-container" hidden>
             <div class="checkout-main">
@@ -56,22 +59,39 @@
                     <form id="checkoutForm" class="checkout-form" novalidate>
                         <div class="checkout-field"><label for="shippingName">FULL NAME</label><input id="shippingName"
                                 name="shippingName" type="text" autocomplete="name" maxlength="120"
-                                placeholder="نام و نام خانوادگی" required><small>نام و نام خانوادگی گیرنده</small></div>
+                                placeholder="نام و نام خانوادگی" required><small lang="fa">نام و نام خانوادگی
+                                گیرنده</small></div>
                         <div class="checkout-field"><label for="shippingPhone">PHONE NUMBER</label><input
                                 id="shippingPhone" name="shippingPhone" type="tel" autocomplete="tel" maxlength="30"
-                                placeholder="09xxxxxxxxx" required><small>شماره تماس برای هماهنگی ارسال</small></div>
+                                placeholder="09xxxxxxxxx" required><small lang="fa">شماره تماس برای هماهنگی
+                                ارسال</small></div>
                         <div class="checkout-field">
                             <label for="shippingCity">CITY</label>
 
                             <input id="shippingCity" name="shippingCity" type="text" autocomplete="address-level2"
                                 maxlength="100" placeholder="مثلاً تهران" required>
 
-                            <small>شهری که سفارش به آن ارسال می‌شود</small>
+                            <small lang="fa">شهری که سفارش به آن ارسال می‌شود</small>
+                        </div>
+                        <div class="checkout-field">
+                            <label for="shippingPostalCode">POSTAL CODE</label>
+                            <input id="shippingPostalCode" name="shippingPostalCode" type="text" inputmode="numeric"
+                                autocomplete="postal-code" maxlength="10" placeholder="کد پستی" required>
+                            <small lang="fa">کد پستی منطقه ارسال</small>
                         </div>
                         <div class="checkout-field"><label for="shippingAddress">SHIPPING ADDRESS</label><textarea
                                 id="shippingAddress" name="shippingAddress" autocomplete="street-address"
                                 maxlength="500" rows="5" placeholder="آدرس کامل خود را وارد کنید"
-                                required></textarea><small>شهر، خیابان، پلاک، واحد و سایر جزئیات</small></div>
+                                required></textarea><small lang="fa">شهر، خیابان، پلاک، واحد و سایر جزئیات</small></div>
+                        <div class="checkout-field">
+                            <label>SHIPPING METHOD</label>
+                            <label><input type="radio" name="shippingMethod" value="post" checked> پست پیشتاز — 100,000
+                                تومان</label><br>
+                            <label><input type="radio" name="shippingMethod" value="tipax"> تیپاکس — پرداخت موقع تحویل
+                                (حدود 300,000 تا 350,000 تومان)</label>
+                            <small lang="fa">برای تیپاکس هزینه هنگام تحویل پرداخت می‌شود.</small>
+                        </div>
+
                         <button id="placeOrderBtn" class="checkout-submit" type="submit"><span
                                 class="checkout-submit-text">ثبت سفارش و ادامه پرداخت</span><span
                                 class="checkout-submit-arrow">→</span></button>
@@ -98,7 +118,7 @@
                             تومان</strong></div>
                     <div class="checkout-divider"></div>
                     <div class="checkout-total-row"><span>TOTAL</span><strong id="checkoutTotal">۰ تومان</strong></div>
-                    <a href="/cart" class="checkout-back-cart">← BACK TO CART</a>
+                    <a href="/cart" class="checkout-back-cart" id="checkoutBackCart">← BACK TO CART</a>
                 </section>
                 <div class="checkout-brand">
                     <div class="checkout-brand-symbol">N</div>
@@ -151,8 +171,8 @@
         </div>
         <div class="footer-bottom"><span>© 2026 NICHERZ</span><span>WEAR THE LEGEND</span></div>
     </footer>
-    <script type="module" src="checkout.js"></script>
-    <script type="module" src="header-auth.js"></script>
+    <script type="module" src="/checkout.js"></script>
+    <script type="module" src="/header-auth.js"></script>
 </body>
 
 </html>

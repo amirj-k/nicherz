@@ -1,3 +1,36 @@
+/* فونت فارسی وزیرمتن — بومی سایت */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* =========================================================
    ACCOUNT PAGE
    ========================================================= */
@@ -86,9 +119,6 @@
 
     font-size:
         0.8em;
-
-    letter-spacing:
-        0.16em;
 }
 
 .account-loader {
@@ -109,10 +139,6 @@
         0.8s
         linear
         infinite;
-
-    box-shadow:
-        0 0 20px
-        rgba(255, 255, 255, 0.1);
 }
 
 @keyframes accountSpin {
@@ -133,12 +159,13 @@
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1fr)
-        24em;
+        minmax(0, 1fr);
 
     gap: 1.6em;
 
     align-items: start;
+
+    width: 100%;
 }
 
 .account-main {
@@ -181,11 +208,7 @@
         1.2em;
 
     box-shadow:
-        0 18px 35px
-        rgba(0, 0, 0, 0.55),
-
-        inset 0 1px 0
-        rgba(255, 255, 255, 0.08);
+        var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
 }
 
 .account-card::before {
@@ -248,10 +271,6 @@
 
     font-size:
         0.95em;
-
-    box-shadow:
-        0 0 15px
-        rgba(255, 255, 255, 0.04);
 }
 
 .account-card-header h2 {
@@ -354,6 +373,15 @@
         box-shadow 0.2s ease;
 }
 
+.account-field input:focus,
+.account-field textarea:focus {
+    border-color:
+        rgba(255, 255, 255, 0.6);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
 .account-field input {
     height:
         3.3em;
@@ -394,10 +422,6 @@
 
     border-color:
         rgba(255, 255, 255, 0.62);
-
-    box-shadow:
-        0 0 18px
-        rgba(255, 255, 255, 0.08);
 }
 
 .account-field input:read-only {
@@ -488,13 +512,6 @@
 
     color:
         #000;
-
-    box-shadow:
-        0 0 22px
-        rgba(255, 255, 255, 0.28),
-
-        0 0 38px
-        rgba(255, 255, 255, 0.1);
 }
 
 .account-save-button:active {
@@ -561,9 +578,12 @@
     background:
         rgba(255, 255, 255, 0.02);
 
-    box-shadow:
-        0 12px 25px
-        rgba(0, 0, 0, 0.3);
+    background-image:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.055),
+            rgba(255, 255, 255, 0.015)
+        );
 }
 
 .account-info-icon {
@@ -709,10 +729,6 @@
 
     transform:
         translateY(-2px);
-
-    box-shadow:
-        0 0 18px
-        rgba(255, 255, 255, 0.05);
 }
 
 .account-menu-item.active {
@@ -723,10 +739,6 @@
 
     border-color:
         rgba(255, 255, 255, 0.45);
-
-    box-shadow:
-        inset 0 0 12px
-        rgba(255, 255, 255, 0.025);
 }
 
 .account-logout {
@@ -778,9 +790,12 @@
     font-size:
         1em;
 
-    box-shadow:
-        0 0 15px
-        rgba(255, 255, 255, 0.06);
+    background:
+        linear-gradient(
+            180deg,
+            #101010,
+            #050505
+        );
 }
 
 .account-brand strong {
@@ -842,10 +857,6 @@
             rgba(26, 26, 26, 0.96),
             rgba(8, 8, 8, 0.98)
         );
-
-    box-shadow:
-        0 18px 35px
-        rgba(0, 0, 0, 0.55);
 }
 
 .account-error-icon {
@@ -1028,11 +1039,7 @@
         );
 
     box-shadow:
-        0 30px 80px
-        rgba(0, 0, 0, 0.8),
-
-        0 0 30px
-        rgba(255, 255, 255, 0.07);
+        var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
 
     animation:
         accountModalEnter
@@ -1089,10 +1096,6 @@
 
     font-size:
         1.2em;
-
-    box-shadow:
-        0 0 22px
-        rgba(255, 255, 255, 0.07);
 }
 
 .account-modal-label {

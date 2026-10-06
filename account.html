@@ -4,12 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Account | NICHERZ</title>
-    <link rel="stylesheet" href="style-shop.css">
-    <link rel="stylesheet" href="account.css">
+    <title>حساب کاربری | NICHERZ</title>
+    <meta name="description" content="مدیریت اطلاعات حساب و سفارش‌های NICHERZ.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://nicherz.ir/account">
+    <link rel="stylesheet" href="/style-shop.css">
+    <link rel="stylesheet" href="/account.css">
     <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/jpeg" href="./Images/logo.webp">
-    <link rel="stylesheet" href="ui-ux-overrides.css">
+    <link rel="icon" href="/Images/logo.webp">
+    <link rel="stylesheet" href="/ui-ux-overrides.css">
 
 </head>
 
@@ -21,7 +24,7 @@
     </div>
     <header class="shop-header">
         <div class="shop-header-inner"><a href="/" class="brand-wrap" aria-label="NICHERZ home">
-                <div class="brand-mark"><img src="./Images/logo.webp" alt="NICHERZ logo"></div>
+                <div class="brand-mark"><img src="/Images/logo.webp" alt="NICHERZ logo"></div>
                 <div class="brand-copy"><span class="brand-name">NICHERZ</span><small>ARCHIVE</small></div>
             </a>
             <nav class="header-nav" aria-label="Main navigation"><a href="/">HOME</a><a href="/shop">PRODUCT</a><a
@@ -41,6 +44,10 @@
             <p id="accountErrorText">Unable to load your account.</p><button type="button" id="accountRetryBtn"
                 class="account-action-button">TRY AGAIN</button>
         </section>
+        <section id="accountLoading" class="account-loading" lang="fa" dir="rtl" aria-live="polite">
+            <div class="account-loader" aria-hidden="true"></div>
+            <p>در حال بارگذاری حساب کاربری…</p>
+        </section>
         <section id="accountContent" class="account-container" hidden>
             <div class="account-main">
                 <section class="account-card">
@@ -53,7 +60,7 @@
                     </div>
                     <form id="profileForm" class="profile-form" novalidate>
                         <div class="account-field"><label>EMAIL</label><input id="accountEmail" type="email"
-                                readonly><small>ایمیل حساب قابل تغییر نیست.</small></div>
+                                readonly><small lang="fa">ایمیل حساب قابل تغییر نیست.</small></div>
                         <div class="account-field"><label for="fullName">FULL NAME</label><input id="fullName"
                                 name="fullName" type="text" autocomplete="name" maxlength="120"
                                 placeholder="نام و نام خانوادگی"></div>
@@ -74,9 +81,9 @@
         <div class="account-modal-box">
             <div class="account-modal-icon">✓</div>
             <div class="account-modal-label">PROFILE UPDATED</div>
-            <h2>اطلاعات ذخیره شد</h2>
-            <p>اطلاعات پروفایل شما با موفقیت به‌روزرسانی شد.</p><button id="successModalOk" type="button"
-                class="account-modal-button">متوجه شدم</button>
+            <h2 lang="fa">اطلاعات ذخیره شد</h2>
+            <p lang="fa">اطلاعات پروفایل شما با موفقیت به‌روزرسانی شد.</p><button id="successModalOk" type="button"
+                class="account-modal-button" lang="fa">متوجه شدم</button>
         </div>
     </div>
     <div id="profileErrorModal" class="account-modal" hidden>
@@ -87,7 +94,7 @@
             <div class="account-modal-label">PROFILE ERROR</div>
             <h2>عملیات انجام نشد</h2>
             <p id="profileErrorText">خطایی رخ داده است.</p><button id="profileErrorOk" type="button"
-                class="account-modal-button">متوجه شدم</button>
+                class="account-modal-button" lang="fa">متوجه شدم</button>
         </div>
     </div>
     <footer class="shop-footer">
@@ -109,8 +116,8 @@
         </div>
         <div class="footer-bottom"><span>© 2026 NICHERZ</span><span>WEAR THE LEGEND</span></div>
     </footer>
-    <script type="module" src="account.js"></script>
-    <script type="module" src="header-auth.js"></script>
+    <script type="module" src="/account.js"></script>
+    <script type="module" src="/header-auth.js"></script>
 </body>
 
 </html>

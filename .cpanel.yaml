@@ -1,4 +1,7 @@
 ---
 deployment:
   tasks:
-    - /bin/cp -R * /home/nicher/public_html/
+    - /bin/rm -rf /home/nicher/public_html/product /home/nicher/public_html/artist /home/nicher/public_html/genre /home/nicher/public_html/blog
+    - /bin/cp -R dist/* /home/nicher/public_html/
+    - /bin/cp dist/.htaccess /home/nicher/public_html/.htaccess
+    - /bin/cp .user.ini /home/nicher/public_html/.user.ini

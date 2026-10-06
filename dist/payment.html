@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>پرداخت | NICHERZ</title>
+    <meta name="description" content="پرداخت سفارش NICHERZ خود را کامل کنید.">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="canonical" href="https://nicherz.ir/payment">
+    <link rel="stylesheet" href="/style-shop.css">
+    <link rel="stylesheet" href="/payment.css">
+
+    
+
+    <link rel="icon" href="/Images/logo.webp">
+    <link rel="stylesheet" href="/ui-ux-overrides.css">
+
+  <link rel="stylesheet" href="/nicherz.css?v=2026112601">
+</head>
+
+<body>
+
+    <div class="smoke-background" aria-hidden="true">
+        <div class="smoke smoke-one"></div>
+        <div class="smoke smoke-two"></div>
+        <div class="smoke smoke-three"></div>
+    </div>
+
+
+    <!-- ==================================================
+         HEADER
+    ================================================== -->
+
+    <header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="NICHERZ — صفحه اصلی">
+      <img src="/Images/logo.webp" alt="" width="34" height="34" decoding="async">
+      <span class="site-brand__text"><strong>NICHERZ</strong><small>آلبوم فیزیکی</small></span>
+    </a>
+    <nav class="site-nav" aria-label="ناوبری اصلی"><a href="/shop" class="is-active" aria-current="page">آلبوم‌ها</a><a href="/artists">هنرمندان</a><a href="/genres">ژانرها</a><a href="/blog">وبلاگ</a><a href="/custom-order">سفارش اختصاصی</a><a href="/contact">تماس</a></nav>
+    <div class="site-actions">
+      <form class="site-search" action="/shop" method="get" role="search">
+        <label class="sr-only" for="site-search-input">جستجوی آلبوم یا هنرمند</label>
+        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off">
+        <button type="submit" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.14l4.23 4.23-1.42 1.42-4.23-4.23A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <a class="site-action site-cart" href="/cart" aria-label="سبد خرید">سبد <span id="cartHeaderCount">(۰)</span></a>
+      <a class="site-action" href="/account" data-auth-link>حساب</a>
+    </div>
+  </div>
+</header>
+
+
+    <!-- ==================================================
+         MAIN
+    ================================================== -->
+
+    <main class="payment-page" lang="fa">
+
+
+        <!-- ==================================================
+             HERO
+        ================================================== -->
+
+        <section class="payment-hero">
+
+            <span class="payment-kicker" lang="en">
+                ORDER #
+
+                <strong id="paymentOrderId">
+                    —
+                </strong>
+
+            </span>
+
+
+            <h1 lang="en">
+                COMPLETE YOUR PAYMENT
+            </h1>
+
+
+            <p>
+                برای تکمیل سفارش، مبلغ دقیق را کارت‌به‌کارت کنید و تصویر رسید را همین‌جا ارسال کنید.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             LOADING
+        ================================================== -->
+
+        <section id="paymentLoading" class="payment-state">
+            در حال بارگذاری اطلاعات پرداخت...
+        </section>
+
+
+        <!-- ==================================================
+             ERROR
+        ================================================== -->
+
+        <section id="paymentError" class="payment-state payment-state-error" hidden>
+
+            <h2>
+                پرداخت پیدا نشد
+            </h2>
+
+            <p id="paymentErrorText">
+                اطلاعات پرداخت قابل دریافت نیست.
+            </p>
+
+            <a href="/orders" class="payment-outline-btn">
+                مشاهده سفارش‌ها
+            </a>
+
+        </section>
+
+
+        <!-- ==================================================
+             PAYMENT CONTENT
+        ================================================== -->
+
+        <section id="paymentContent" class="payment-layout" hidden>
+
+            <div class="payment-main">
+
+
+                <!-- ==================================================
+                     PAYMENT STEPS
+                ================================================== -->
+
+                <div class="payment-steps">
+
+                    <div class="payment-step active">
+
+                        <span>
+                            01
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                مبلغ را بررسی کنید
+                            </strong>
+
+                            <small>
+                                همین مبلغ را دقیقاً واریز کنید.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="payment-step">
+
+                        <span>
+                            02
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                کارت‌به‌کارت کنید
+                            </strong>
+
+                            <small>
+                                از طریق اپ بانکی یا ATM پرداخت کنید.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="payment-step">
+
+                        <span>
+                            03
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                رسید را ارسال کنید
+                            </strong>
+
+                            <small>
+                                عکس رسید را انتخاب و ارسال کنید.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     BANK INFORMATION
+                ================================================== -->
+
+                <section class="payment-card payment-bank-card">
+
+                    <div class="payment-card-heading">
+
+                        <span class="payment-icon">
+                            ₿
+                        </span>
+
+                        <div>
+
+                            <span lang="en">
+                                TRANSFER TO
+                            </span>
+
+                            <h2>
+                                اطلاعات کارت
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="paymentDetails" class="payment-details"></div>
+
+
+                    <div class="payment-amount-box">
+
+                        <span>
+                            مبلغ قابل پرداخت
+                        </span>
+
+                        <strong id="paymentAmount">
+                            ۰ تومان
+                        </strong>
+
+                    </div>
+
+
+                    <div class="payment-warning">
+                        قبل از ارسال رسید، نام صاحب کارت و مبلغ را با اطلاعات انتقال خود تطبیق دهید.
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     RECEIPT
+                ================================================== -->
+
+                <section class="payment-card payment-receipt-card">
+
+                    <div class="payment-card-heading">
+
+                        <span class="payment-icon">
+                            ↥
+                        </span>
+
+                        <div>
+
+                            <span lang="en">
+                                FINAL STEP
+                            </span>
+
+                            <h2>
+                                ارسال رسید پرداخت
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="receipt-drop" for="paymentReceiptInput">
+
+                        <input id="paymentReceiptInput" type="file" accept="image/jpeg,image/png,image/webp">
+
+                        <span class="receipt-drop-icon">
+                            ↑
+                        </span>
+
+                        <strong>
+                            تصویر رسید را انتخاب کنید
+                        </strong>
+
+                        <small>
+                            JPG / PNG / WEBP — حداکثر ۵ مگابایت
+                        </small>
+
+                    </label>
+
+
+                    <div id="receiptPreview" class="receipt-preview" hidden></div>
+
+
+                    <button id="submitReceiptBtn" class="payment-submit-btn" type="button" disabled>
+                        ارسال رسید و تکمیل پرداخت
+
+                        <span>
+                            →
+                        </span>
+
+                    </button>
+
+
+                    <p id="paymentStatus" class="payment-status info">
+                        بعد از واریز، رسید را بارگذاری کنید.
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- ==================================================
+                 SIDEBAR
+            ================================================== -->
+
+            <aside class="payment-side">
+
+                <section class="payment-card order-summary-card">
+
+                    <div class="payment-card-heading">
+
+                        <span lang="en">
+                            ORDER SUMMARY
+                        </span>
+
+                        <h2>
+                            خلاصه سفارش
+                        </h2>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            شماره سفارش
+                        </span>
+
+                        <strong id="summaryOrderId">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            مبلغ سفارش
+                        </span>
+
+                        <strong id="summaryTotal">
+                            ۰ تومان
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            وضعیت
+                        </span>
+
+                        <strong id="summaryStatus">
+                            در انتظار پرداخت
+                        </strong>
+
+                    </div>
+
+
+                    <a href="/orders" class="payment-text-link">
+                        مشاهده سفارش در حساب کاربری ←
+                    </a>
+
+                </section>
+
+
+                <section class="payment-note">
+
+                    <strong>
+                        نکته
+                    </strong>
+
+                    <p>
+                        رسید توسط مدیریت بررسی می‌شود. تا زمان تأیید، وضعیت پرداخت سفارش «در انتظار بررسی» خواهد بود.
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================================
+         FOOTER
+    ================================================== -->
+
+    <footer class="site-footer">
+  <div class="site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__logo">NICHERZ</a>
+      <p>آلبوم‌های فیزیکی متال و راک؛ نسخه‌های نو و باکیفیت با عکس واقعی، قیمت روشن و ارسال از تهران.</p>
+      <p class="site-footer__tagline" lang="en" dir="ltr">NICHERZ — the more you larp, the less you larp</p>
+    </div>
+    <div>
+      <h2>فروشگاه</h2>
+      <a href="/shop">همه آلبوم‌ها</a>
+      <a href="/shop?sort=newest">تازه‌ترین‌ها</a>
+      <a href="/artists">هنرمندان</a>
+      <a href="/genres">ژانرها</a>
+    </div>
+    <div>
+      <h2>راهنما</h2>
+      <a href="/about">درباره NICHERZ</a>
+      <a href="/shipping">ارسال و بسته‌بندی</a>
+      <a href="/returns">مرجوعی و تعویض</a>
+      <a href="/faq">سوالات متداول</a>
+    </div>
+    <div>
+      <h2>ارتباط</h2>
+      <a href="/contact">تماس با ما</a>
+      <a href="/custom-order">سفارش اختصاصی</a>
+      <a href="https://instagram.com/nicherzz" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
+      <a href="https://t.me/nicherz" target="_blank" rel="noopener noreferrer">تلگرام</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© ۲۰۲۶ NICHERZ</span>
+    <span>قیمت‌ها به تومان · ارسال از تهران · پرداخت امن</span>
+  </div>
+</footer>
+
+
+    <!-- ==================================================
+         SCRIPTS
+    ================================================== -->
+
+    <script type="module" src="/payment.js"></script>
+
+    <script type="module" src="/header-auth.js"></script>
+
+</body>
+
+</html>

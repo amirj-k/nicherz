@@ -15,6 +15,7 @@ function destinationFromRedirect() {
   if (!raw) return "/shop";
   const key = raw.replace(/\.html$/i, "").replace(/^\/+/, "").split(/[?#]/)[0].toLowerCase();
   if (key === "checkout") return "/cart";
+  if (key === "customcheckout") return "/checkout?custom=1";
   const allowed = {
     cart: "/cart",
     account: "/account",

@@ -1,3 +1,36 @@
+/* فونت فارسی وزیرمتن — بومی سایت */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('font/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ظرف اصلی صفحه سبد خرید را تنظیم می‌کند. */
 .cart-page {
   position: relative;
@@ -134,7 +167,7 @@
   );
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1.2em;
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.08));
   position: sticky;
   top: 2em;
   height: fit-content;
@@ -216,7 +249,6 @@
   border-radius: 0.8em;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
 }
 
 /* افکت Hover Checkout وقتی فعال باشد. */
@@ -228,7 +260,6 @@
     rgba(255, 215, 0, 0.15)
   );
   color: #fff;
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
   transform: translateY(-2px);
 }
 
@@ -246,6 +277,7 @@
   font-family: Arial, sans-serif;
   font-size: 0.85em;
   letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
   transition: all 0.3s ease;
 }
 
@@ -259,7 +291,6 @@
     rgba(255, 215, 0, 0.15)
   );
   color: #fff;
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
   transform: translateY(-2px);
 }
 
@@ -354,8 +385,8 @@
 }
 
 .quantity-btn {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
 
     display: flex;
     align-items: center;
@@ -481,6 +512,16 @@
     font-size: 12px;
 }
 
+.cart-item-sku {
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.4);
+
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
 .cart-item-price {
     color: rgba(255, 255, 255, 0.8);
 
@@ -524,14 +565,27 @@
     font-family: "Vazirmatn", sans-serif;
     font-size: 11px;
 }
-a{
-    margin: 0 0 0.5em;
-  font-family: "Metal Mania", cursive;
-  font-size: 1em;
-  letter-spacing: 0.1em;
-  font-weight: normal;
-  color: #fff;
+a.empty-cart-link,
+.empty-cart a {
+    display: inline-block;
+    margin: 0;
+    padding: 0.8em 1.5em;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.6em;
+    background: rgba(255, 255, 255, 0.025);
+    color: rgba(255, 255, 255, 0.65);
+    font-family: Arial, sans-serif;
+    font-size: 0.8em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
 
+.empty-cart a:hover {
+    color: #000;
+    background: linear-gradient(135deg, #fff, #d9d9d9);
+    border-color: #fff;
 }
 /* =========================================
    STOCK LIMIT POPUP
@@ -605,8 +659,7 @@ a{
     border-radius: 12px;
 
     box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        var(--edge-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.06));
 
     text-align: center;
 
@@ -696,9 +749,6 @@ a{
     font-family: Arial, sans-serif;
     font-size: 25px;
     font-weight: 700;
-
-    box-shadow:
-        0 0 30px rgba(255, 255, 255, 0.08);
 }
 
 
@@ -869,11 +919,11 @@ a{
   }
 
   .cart-item {
-    grid-template-columns: 100px 1fr auto;
+    flex-wrap: wrap;
     gap: 1.2em;
   }
 
-  .item-image {
+  .cart-item-image {
     width: 100px;
     height: 100px;
   }
@@ -898,23 +948,21 @@ a{
   }
 
   .cart-item {
-    grid-template-columns: 1fr;
+    flex-wrap: wrap;
     gap: 1em;
   }
 
-  .item-image {
+  .cart-item-image {
     width: 100%;
     height: 200px;
   }
 
-  .item-actions {
-    align-items: flex-start;
+  .cart-item-actions {
+    width: 100%;
+    align-items: center;
     flex-direction: row;
     justify-content: space-between;
-  }
-
-  .item-controls {
-    flex-wrap: wrap;
+    margin-left: 0;
   }
 
   .cart-summary {
@@ -942,35 +990,29 @@ a{
   }
 
   .cart-item {
-    padding: 1em;
+    padding: 1em 0;
   }
 
-  .item-image {
+  .cart-item-image {
     height: 150px;
   }
 
-  .item-name {
+  .cart-item-name {
+    font-size: 1.05em;
+  }
+
+  .cart-item-total {
     font-size: 1.1em;
   }
 
-  .item-meta {
-    gap: 0.3em;
+  .quantity-btn {
+    width: 42px;
+    height: 42px;
   }
 
-  .item-total {
-    font-size: 1.1em;
-  }
-
-  .qty-control button,
-  .qty-control input {
-    width: 2.2em;
-    height: 2.2em;
-    font-size: 0.9em;
-  }
-
-  .remove-btn {
+  .remove-item {
     padding: 0.5em 0.8em;
-    font-size: 0.75em;
+    font-size: 0.8em;
   }
 
   .cart-summary {

@@ -11,6 +11,10 @@ let products = [];
 
 let editingProductId = null;
 let editingImagePath = null;
+let editingVariantStocks = new Map();
+let variantRowSequence = 0;
+let isSavingProduct = false;
+let hasPartialProductSave = false;
 
 let productSection = null;
 let productList = null;
@@ -189,21 +193,7 @@ function getProductStock(product) {
 }
 
 function getProductPrice(product) {
-  const variants =
-    Array.isArray(
-      product?.product_variants
-    )
-      ? product.product_variants
-      : [];
-
-  const firstVariant =
-    variants[0];
-
-  return Number(
-    firstVariant?.price ??
-    product?.price ??
-    0
-  );
+  return Number(product?.price ?? 0);
 }
 
 function showProductMessage(
@@ -313,61 +303,76 @@ async function loadCategories() {
   categories = data || [];
 }
 
+const PRODUCT_BASE_SELECT = `
+  id,
+  name,
+  slug,
+  description,
+  type,
+  price,
+  material,
+  is_active,
+  category_id,
+  band_id,
+  created_at,
+  updated_at,
+  categories (id, name, slug),
+  bands (id, name, slug, genre),
+  product_variants (id, size, sku, stock, price),
+  product_images (id, storage_path, alt_text, is_primary, sort_order)
+`;
+
+const PRODUCT_META_SELECT = `
+  id,
+  name,
+  slug,
+  description,
+  type,
+  price,
+  material,
+  is_active,
+  category_id,
+  band_id,
+  release_year,
+  format,
+  condition,
+  tracklist,
+  label,
+  created_at,
+  updated_at,
+  categories (id, name, slug),
+  bands (id, name, slug, genre),
+  product_variants (id, size, sku, stock, price),
+  product_images (id, storage_path, alt_text, is_primary, sort_order)
+`;
+
+let albumColumnsAvailable = false;
+
 async function loadProducts() {
-  const {
-    data,
-    error,
-  } = await supabase
+  let result = await supabase
     .from("products")
-    .select(`
-      id,
-      name,
-      slug,
-      description,
-      type,
-      price,
-      material,
-      is_active,
-      category_id,
-      band_id,
-      created_at,
-      updated_at,
-
-      categories (
-        id,
-        name,
-        slug
-      ),
-
-      bands (
-        id,
-        name,
-        slug
-      ),
-
-      product_variants (
-        id,
-        size,
-        sku,
-        stock,
-        price
-      ),
-
-      product_images (
-        id,
-        storage_path,
-        alt_text,
-        is_primary,
-        sort_order
-      )
-    `)
+    .select(PRODUCT_META_SELECT)
     .order("created_at", {
       ascending: false,
     });
 
-  if (error) {
-    throw error;
+  if (result.error) {
+    albumColumnsAvailable = false;
+    result = await supabase
+      .from("products")
+      .select(PRODUCT_BASE_SELECT)
+      .order("created_at", {
+        ascending: false,
+      });
+  } else {
+    albumColumnsAvailable = true;
   }
+
+  if (result.error) {
+    throw result.error;
+  }
+
+  const data = result.data;
 
   products =
     (data || []).map(
@@ -453,7 +458,7 @@ function buildProductSection() {
     <div class="admin-card-header">
 
       <div class="admin-section-number">
-        02
+        03
       </div>
 
       <div>
@@ -475,6 +480,14 @@ function buildProductSection() {
           placeholder="SEARCH PRODUCTS..."
           autocomplete="off"
         >
+
+        <button
+          id="adminImportProductsBtn"
+          class="admin-product-add-button admin-product-import-button"
+          type="button"
+        >
+          IMPORT JSON
+        </button>
 
         <button
           id="adminAddProductBtn"
@@ -531,12 +544,22 @@ function buildProductSection() {
       () => openProductEditor()
     );
 
+  wrapper
+    .querySelector(
+      "#adminImportProductsBtn"
+    )
+    .addEventListener(
+      "click",
+      () => openImportModal()
+    );
+
   productSearch.addEventListener(
     "input",
     renderProducts
   );
 
   buildEditorModal();
+  buildImportModal();
 }
 
 /* =========================================================
@@ -752,6 +775,105 @@ function buildEditorModal() {
             maxlength="120"
             placeholder="Stainless Steel"
           >
+
+        </div>
+
+        <!-- RELEASE YEAR -->
+
+        <div class="admin-product-form-field">
+
+          <label
+            for="adminProductReleaseYear"
+          >
+            RELEASE YEAR
+          </label>
+
+          <input
+            id="adminProductReleaseYear"
+            name="release_year"
+            type="number"
+            min="1900"
+            max="2100"
+            step="1"
+            placeholder="1991"
+          >
+
+        </div>
+
+        <!-- FORMAT -->
+
+        <div class="admin-product-form-field">
+
+          <label
+            for="adminProductFormat"
+          >
+            FORMAT
+          </label>
+
+          <input
+            id="adminProductFormat"
+            name="format"
+            maxlength="40"
+            placeholder="CD"
+          >
+
+        </div>
+
+        <!-- CONDITION -->
+
+        <div class="admin-product-form-field">
+
+          <label
+            for="adminProductCondition"
+          >
+            CONDITION
+          </label>
+
+          <input
+            id="adminProductCondition"
+            name="condition"
+            maxlength="80"
+            placeholder="نو و باکیفیت"
+          >
+
+        </div>
+
+        <!-- LABEL -->
+
+        <div class="admin-product-form-field">
+
+          <label
+            for="adminProductLabel"
+          >
+            LABEL
+          </label>
+
+          <input
+            id="adminProductLabel"
+            name="label"
+            maxlength="120"
+            placeholder="Roadrunner"
+          >
+
+        </div>
+
+        <!-- TRACKLIST -->
+
+        <div class="admin-product-form-field full">
+
+          <label
+            for="adminProductTracklist"
+          >
+            TRACKLIST (ONE TRACK PER LINE)
+          </label>
+
+          <textarea
+            id="adminProductTracklist"
+            name="tracklist"
+            rows="6"
+            maxlength="4000"
+            placeholder="Track 1&#10;Track 2&#10;Track 3"
+          ></textarea>
 
         </div>
 
@@ -992,6 +1114,543 @@ function buildEditorModal() {
 }
 
 /* =========================================================
+   BULK IMPORT
+   ========================================================= */
+
+function buildImportModal() {
+  if (
+    document.getElementById(
+      "adminProductImport"
+    )
+  ) {
+    return;
+  }
+
+  const modal =
+    document.createElement(
+      "div"
+    );
+
+  modal.id =
+    "adminProductImport";
+
+  modal.className =
+    "admin-product-editor admin-product-import-modal";
+
+  modal.hidden = true;
+
+  modal.innerHTML = `
+    <div
+      class="admin-product-editor-backdrop"
+      data-close-import
+    ></div>
+
+    <div class="admin-product-editor-box">
+
+      <button
+        type="button"
+        class="admin-product-editor-close"
+        id="adminImportClose"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <div class="admin-product-editor-header">
+        <div class="admin-product-editor-kicker">
+          BULK IMPORT
+        </div>
+        <h2>
+          IMPORT ALBUMS FROM JSON
+        </h2>
+      </div>
+
+      <div class="admin-product-form">
+
+        <div class="admin-product-form-field full">
+          <label for="adminImportFile">
+            JSON FILE
+          </label>
+          <input
+            id="adminImportFile"
+            type="file"
+            accept="application/json,.json"
+          >
+        </div>
+
+        <div class="admin-product-form-field full">
+          <label for="adminImportText">
+            OR PASTE JSON
+          </label>
+          <textarea
+            id="adminImportText"
+            rows="12"
+            placeholder='{"albums":[{"id":6,"artist":"Metallica","album":"Kill Em All","slug":"metallica-kill-em-all","year":1983}]}'
+          ></textarea>
+        </div>
+
+        <p
+          id="adminImportStatus"
+          class="admin-product-import-status"
+          role="status"
+        ></p>
+
+        <div class="admin-product-form-footer">
+          <button
+            id="adminImportCancel"
+            type="button"
+            class="admin-product-form-cancel"
+          >
+            CANCEL
+          </button>
+          <button
+            id="adminImportRun"
+            type="button"
+            class="admin-product-form-submit"
+          >
+            IMPORT
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(
+    modal
+  );
+
+  modal
+    .querySelector("#adminImportClose")
+    .addEventListener(
+      "click",
+      closeImportModal
+    );
+
+  modal
+    .querySelector("#adminImportCancel")
+    .addEventListener(
+      "click",
+      closeImportModal
+    );
+
+  modal
+    .querySelector("[data-close-import]")
+    .addEventListener(
+      "click",
+      closeImportModal
+    );
+
+  modal
+    .querySelector("#adminImportFile")
+    .addEventListener(
+      "change",
+      async (event) => {
+        const file =
+          event.target.files?.[0];
+
+        if (!file) {
+          return;
+        }
+
+        try {
+          const text =
+            await file.text();
+
+          modal.querySelector(
+            "#adminImportText"
+          ).value = text;
+        } catch (error) {
+          showProductMessage(
+            `Could not read the file: ${error?.message || "unknown error"}`,
+            "error"
+          );
+        }
+      }
+    );
+
+  modal
+    .querySelector("#adminImportRun")
+    .addEventListener(
+      "click",
+      runImport
+    );
+}
+
+function openImportModal() {
+  const modal =
+    document.getElementById(
+      "adminProductImport"
+    );
+
+  if (!modal) {
+    return;
+  }
+
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeImportModal() {
+  const modal =
+    document.getElementById(
+      "adminProductImport"
+    );
+
+  if (!modal) {
+    return;
+  }
+
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+async function ensureAlbumBand(
+  name,
+  genre
+) {
+  const clean =
+    String(name || "").trim();
+
+  if (!clean) {
+    return null;
+  }
+
+  const found =
+    bands.find(
+      (band) =>
+        String(band.name || "")
+          .trim()
+          .toLowerCase() ===
+        clean.toLowerCase()
+    );
+
+  if (found) {
+    return Number(found.id);
+  }
+
+  const slug =
+    slugify(clean) ||
+    `band-${Date.now()}`;
+
+  const {
+    data,
+    error,
+  } = await supabase
+    .from("bands")
+    .insert({
+      name: clean,
+      slug,
+      genre: genre || null,
+    })
+    .select("id, name, slug")
+    .single();
+
+  if (error) {
+    const {
+      data: existing,
+    } = await supabase
+      .from("bands")
+      .select("id, name, slug")
+      .eq("slug", slug)
+      .maybeSingle();
+
+    if (existing) {
+      bands.push(existing);
+      return Number(existing.id);
+    }
+
+    throw error;
+  }
+
+  bands.push(data);
+
+  return Number(data.id);
+}
+
+async function runImport() {
+  const modal =
+    document.getElementById(
+      "adminProductImport"
+    );
+
+  const textarea =
+    modal?.querySelector(
+      "#adminImportText"
+    );
+
+  const status =
+    modal?.querySelector(
+      "#adminImportStatus"
+    );
+
+  const runButton =
+    modal?.querySelector(
+      "#adminImportRun"
+    );
+
+  if (!textarea || !status) {
+    return;
+  }
+
+  let payload;
+
+  try {
+    payload = JSON.parse(
+      textarea.value
+    );
+  } catch (error) {
+    status.dataset.kind = "error";
+    status.textContent =
+      `JSON نامعتبر است: ${error?.message || "parse error"}`;
+    return;
+  }
+
+  const albums =
+    Array.isArray(payload)
+      ? payload
+      : Array.isArray(payload?.albums)
+        ? payload.albums
+        : null;
+
+  if (!albums || albums.length === 0) {
+    status.dataset.kind = "error";
+    status.textContent =
+      "فایل باید یک آرایه یا آبجکت با کلید albums داشته باشد.";
+    return;
+  }
+
+  const category =
+    categories.find(
+      (item) =>
+        item.slug === "albums" ||
+        String(item.name || "")
+          .toLowerCase() === "albums"
+    );
+
+  if (!category) {
+    status.dataset.kind = "error";
+    status.textContent =
+      "دسته Albums پیدا نشد. ابتدا album-metadata.sql را اجرا کن.";
+    return;
+  }
+
+  runButton.disabled = true;
+  textarea.disabled = true;
+
+  let created = 0;
+  let updated = 0;
+  let failed = 0;
+  const errors = [];
+
+  for (let index = 0; index < albums.length; index++) {
+    const album = albums[index] || {};
+
+    try {
+      if (
+        !album.artist ||
+        !album.album ||
+        !album.slug
+      ) {
+        throw new Error(
+          "artist، album و slug الزامی هستند."
+        );
+      }
+
+      status.dataset.kind = "info";
+      status.textContent =
+        `در حال ایمپورت ${index + 1} از ${albums.length}: ${album.artist} — ${album.album}`;
+
+      const bandId =
+        await ensureAlbumBand(
+          album.artist,
+          album.genre
+        );
+
+      const existing =
+        products.find(
+          (product) =>
+            String(product.id) ===
+            String(album.id)
+        ) ||
+        products.find(
+          (product) =>
+            product.slug ===
+            slugify(album.slug)
+        );
+
+      const base = {
+        name:
+          `${album.album} | ${album.artist}`,
+        slug:
+          slugify(album.slug) ||
+          album.slug,
+        description:
+          album.description || null,
+        type: "Album",
+        band_id: bandId,
+        category_id:
+          category.id,
+        is_active: true,
+        updated_at:
+          new Date().toISOString(),
+      };
+
+      if (albumColumnsAvailable) {
+        Object.assign(base, {
+          release_year:
+            Number.isInteger(
+              Number(album.year)
+            )
+              ? Number(album.year)
+              : null,
+          format:
+            album.format || "CD",
+          condition:
+            album.condition ||
+            "نو و باکیفیت",
+          label:
+            album.label || null,
+          tracklist:
+            album.tracklist || null,
+        });
+      }
+
+      if (!existing) {
+        const price =
+          Number.isFinite(
+            Number(album.price)
+          )
+            ? Number(album.price)
+            : 620000;
+
+        const {
+          data,
+          error,
+        } = await supabase
+          .from("products")
+          .insert({
+            ...base,
+            price,
+          })
+          .select("id")
+          .single();
+
+        if (error) {
+          throw error;
+        }
+
+        await supabase
+          .from("product_variants")
+          .insert({
+            product_id: data.id,
+            size: "One Size",
+            stock:
+              Number.isFinite(
+                Number(album.stock)
+              )
+                ? Math.max(
+                    0,
+                    Number(album.stock)
+                  )
+                : 5,
+            price,
+          });
+
+        created++;
+      } else {
+        const patch = {
+          ...base,
+        };
+
+        if (
+          Number.isFinite(
+            Number(album.price)
+          )
+        ) {
+          patch.price =
+            Number(album.price);
+        }
+
+        const {
+          error,
+        } = await supabase
+          .from("products")
+          .update(patch)
+          .eq("id", existing.id);
+
+        if (error) {
+          throw error;
+        }
+
+        const variants =
+          existing.product_variants || [];
+
+        if (variants.length === 0) {
+          await supabase
+            .from("product_variants")
+            .insert({
+              product_id: existing.id,
+              size: "One Size",
+              stock:
+                Number.isFinite(
+                  Number(album.stock)
+                )
+                  ? Math.max(
+                      0,
+                      Number(album.stock)
+                    )
+                  : 5,
+              price:
+                patch.price ??
+                existing.price,
+            });
+        }
+
+        updated++;
+      }
+    } catch (error) {
+      failed++;
+      errors.push(
+        `${album.artist || "?"} — ${album.album || "?"}: ${error?.message || error}`
+      );
+    }
+  }
+
+  await Promise.all([
+    loadBands(),
+    loadProducts(),
+  ]);
+
+  renderBandOptions("");
+  renderProducts();
+
+  const lines = [
+    `تمام شد: ${created} آلبوم جدید، ${updated} به‌روزرسانی، ${failed} خطا.`,
+  ];
+
+  if (errors.length) {
+    lines.push(
+      ...errors.slice(0, 6)
+    );
+  }
+
+  if (!albumColumnsAvailable) {
+    lines.push(
+      "ستون‌های جدید آلبوم در دیتابیس موجود نیستند؛ ابتدا album-metadata.sql را در Supabase اجرا کن و بعد ایمپورت را تکرار کن."
+    );
+  }
+
+  status.dataset.kind =
+    failed ? "error" : "success";
+  status.textContent =
+    lines.join("\n");
+
+  runButton.disabled = false;
+  textarea.disabled = false;
+}
+
+/* =========================================================
    CATEGORY OPTIONS
    ========================================================= */
 
@@ -1068,14 +1727,21 @@ function addVariantRow(
       ? String(variant.id)
       : "";
 
+  const rowId = `adminProductVariant${++variantRowSequence}`;
+
+  if (variant.id) {
+    editingVariantStocks.set(Number(variant.id), Number(variant.stock ?? 0));
+  }
+
   row.innerHTML = `
     <div class="admin-product-variant-field">
 
-      <label>
+      <label for="${rowId}Size">
         SIZE
       </label>
 
       <input
+        id="${rowId}Size"
         type="text"
         class="variant-size"
         maxlength="60"
@@ -1090,11 +1756,12 @@ function addVariantRow(
 
     <div class="admin-product-variant-field">
 
-      <label>
+      <label for="${rowId}Sku">
         SKU
       </label>
 
       <input
+        id="${rowId}Sku"
         type="text"
         class="variant-sku"
         maxlength="120"
@@ -1108,13 +1775,15 @@ function addVariantRow(
 
     <div class="admin-product-variant-field">
 
-      <label>
+      <label for="${rowId}Stock">
         STOCK
       </label>
 
       <input
+        id="${rowId}Stock"
         type="number"
         class="variant-stock"
+        required
         min="0"
         step="1"
         value="${Number(
@@ -1126,19 +1795,23 @@ function addVariantRow(
 
     <div class="admin-product-variant-field">
 
-      <label>
-        PRICE
+      <label for="${rowId}Price">
+        PRICE OVERRIDE
       </label>
 
       <input
+        id="${rowId}Price"
         type="number"
         class="variant-price"
         min="0"
         step="1"
-        value="${Number(
-          variant.price ?? 0
-        )}"
+        value="${escapeHtml(variant.price ?? "")}"
+        placeholder="BASE PRICE"
+        aria-describedby="${rowId}PriceHint"
       >
+      <span id="${rowId}PriceHint" class="admin-product-variant-hint">
+        Blank uses base price
+      </span>
 
     </div>
 
@@ -1147,6 +1820,7 @@ function addVariantRow(
       class="admin-product-remove-variant"
       data-remove-variant
       title="Remove variant"
+      aria-label="Remove variant"
     >
       ×
     </button>
@@ -1236,14 +1910,12 @@ function collectVariantsFromForm() {
         )?.value
       );
 
-    const price =
-      Number(
-        row.querySelector(
-          ".variant-price"
-        )?.value
-      );
+    const priceValue =
+      row.querySelector(".variant-price")?.value.trim() ?? "";
+    const price = priceValue === "" ? null : Number(priceValue);
 
     return {
+      row,
       id,
       size,
       sku,
@@ -1506,6 +2178,8 @@ function renderProducts() {
 function resetEditor() {
   editingProductId = null;
   editingImagePath = null;
+  editingVariantStocks.clear();
+  hasPartialProductSave = false;
 
   if (productForm) {
     productForm.reset();
@@ -1527,7 +2201,7 @@ function resetEditor() {
     size: "One Size",
     sku: "",
     stock: 0,
-    price: 0,
+    price: null,
   });
 
   if (productImagePreview) {
@@ -1552,6 +2226,10 @@ function resetEditor() {
 function openProductEditor(
   productId = null
 ) {
+  if (isSavingProduct) {
+    return;
+  }
+
   resetEditor();
 
   /* =====================================================
@@ -1625,6 +2303,31 @@ function openProductEditor(
   productForm.elements.material.value =
     product.material || "";
 
+  if (productForm.elements.release_year) {
+    productForm.elements.release_year.value =
+      product.release_year ?? "";
+  }
+
+  if (productForm.elements.format) {
+    productForm.elements.format.value =
+      product.format || "";
+  }
+
+  if (productForm.elements.condition) {
+    productForm.elements.condition.value =
+      product.condition || "";
+  }
+
+  if (productForm.elements.label) {
+    productForm.elements.label.value =
+      product.label || "";
+  }
+
+  if (productForm.elements.tracklist) {
+    productForm.elements.tracklist.value =
+      product.tracklist || "";
+  }
+
   if (productActiveInput) {
     productActiveInput.checked =
       product.is_active !== false;
@@ -1667,10 +2370,7 @@ function openProductEditor(
       size: "One Size",
       sku: "",
       stock: 0,
-      price:
-        getProductPrice(
-          product
-        ),
+      price: null,
     });
   } else {
     variants.forEach(
@@ -1705,6 +2405,10 @@ function openProductEditor(
 }
 
 function closeProductEditor() {
+  if (isSavingProduct) {
+    return;
+  }
+
   if (!productFormModal) {
     return;
   }
@@ -1982,10 +2686,30 @@ async function removeStorageFile(
     .remove([path]);
 
   if (error) {
-    console.warn(
-      "Old product image could not be removed:",
-      error
-    );
+    throw error;
+  }
+}
+
+async function cleanupFailedImageUpload(storagePath) {
+  try {
+    const { data, error } = await supabase
+      .from("product_images")
+      .select("id")
+      .eq("storage_path", storagePath)
+      .limit(1);
+
+    if (error) {
+      throw error;
+    }
+
+    if (data?.length) {
+      return `Image record may have saved; uploaded object retained at ${storagePath}.`;
+    }
+
+    await removeStorageFile(storagePath);
+    return "New uploaded object removed.";
+  } catch (error) {
+    return `Could not confirm or clean up uploaded object at ${storagePath}: ${error?.message || "unknown error"}.`;
   }
 }
 
@@ -2050,33 +2774,56 @@ async function saveProductVariants(
           variant.id
         );
 
-      const {
-        error,
-      } = await supabase
-        .from(
-          "product_variants"
-        )
-        .update({
-          size:
-            payload.size,
-          sku:
-            payload.sku,
-          stock:
-            payload.stock,
-          price:
-            payload.price,
-        })
-        .eq(
-          "id",
+      const updatePayload = {
+        size: payload.size,
+        sku: payload.sku,
+        price: payload.price,
+      };
+
+      const expectedStock =
+        editingVariantStocks.get(
           variantId
-        )
-        .eq(
-          "product_id",
-          productId
         );
+
+      if (!Number.isInteger(expectedStock)) {
+        throw new Error(
+          `Variant "${variant.size}" stock baseline is missing. Reload the page before saving.`
+        );
+      }
+
+      const stockChanged =
+        variant.stock !== expectedStock;
+
+      if (stockChanged) {
+        updatePayload.stock = variant.stock;
+      }
+
+      let updateQuery = supabase
+        .from("product_variants")
+        .update(updatePayload)
+        .eq("id", variantId)
+        .eq("product_id", productId);
+
+      if (stockChanged) {
+        updateQuery = updateQuery.eq("stock", expectedStock);
+      }
+
+      const { data, error } = await updateQuery
+        .select("id")
+        .maybeSingle();
 
       if (error) {
         throw error;
+      }
+
+      if (!data) {
+        throw new Error(
+          `Variant "${variant.size}" was removed or its stock changed. Reload the page and review stock before saving again.`
+        );
+      }
+
+      if (stockChanged) {
+        editingVariantStocks.set(variantId, variant.stock);
       }
 
       keptIds.add(
@@ -2108,6 +2855,16 @@ async function saveProductVariants(
             data.id
           )
         );
+
+        variant.row.dataset.variantId =
+          String(
+            data.id
+          );
+
+        editingVariantStocks.set(
+          Number(data.id),
+          payload.stock
+        );
       }
     }
   }
@@ -2122,6 +2879,7 @@ async function saveProductVariants(
       )
       .filter(
         (id) =>
+          editingVariantStocks.has(id) &&
           !keptIds.has(
             id
           )
@@ -2161,6 +2919,10 @@ async function handleProductSubmit(
   event
 ) {
   event.preventDefault();
+
+  if (isSavingProduct) {
+    return;
+  }
 
   const formData =
     new FormData(
@@ -2205,6 +2967,46 @@ async function handleProductSubmit(
     String(
       formData.get(
         "material"
+      ) || ""
+    ).trim();
+
+  const releaseYearRaw =
+    String(
+      formData.get(
+        "release_year"
+      ) || ""
+    ).trim();
+
+  const releaseYear =
+    releaseYearRaw
+      ? Number(releaseYearRaw)
+      : null;
+
+  const format =
+    String(
+      formData.get(
+        "format"
+      ) || ""
+    ).trim();
+
+  const condition =
+    String(
+      formData.get(
+        "condition"
+      ) || ""
+    ).trim();
+
+  const label =
+    String(
+      formData.get(
+        "label"
+      ) || ""
+    ).trim();
+
+  const tracklist =
+    String(
+      formData.get(
+        "tracklist"
       ) || ""
     ).trim();
 
@@ -2322,11 +3124,8 @@ async function handleProductSubmit(
     }
 
     if (
-      !Number.isFinite(
-        variant.price
-      ) ||
-      variant.price <
-        0
+      variant.price !== null &&
+      (!Number.isFinite(variant.price) || variant.price < 0)
     ) {
       showProductMessage(
         `Variant ${index + 1}: enter a valid price.`,
@@ -2362,6 +3161,15 @@ async function handleProductSubmit(
     return;
   }
 
+  const disabledControls = Array.from(
+    productFormModal.querySelectorAll("input, select, textarea, button")
+  ).map((control) => [control, control.disabled]);
+
+  isSavingProduct = true;
+  disabledControls.forEach(([control]) => {
+    control.disabled = true;
+  });
+
   if (
     productSubmitButton
   ) {
@@ -2375,6 +3183,9 @@ async function handleProductSubmit(
   const wasEditing =
     editingProductId !==
     null;
+  let saveStage = "product details";
+  let saveComplete = false;
+  const cleanupWarnings = [];
 
   try {
     const categoryId =
@@ -2391,22 +3202,6 @@ async function handleProductSubmit(
           )
         : null;
 
-    /*
-      Use the first variant price
-      as the product base price.
-    */
-    const firstVariantPrice =
-      Number(
-        variants[0]?.price
-      );
-
-    const productPrice =
-      Number.isFinite(
-        firstVariantPrice
-      )
-        ? firstVariantPrice
-        : basePrice;
-
     const productPayload = {
       name,
       slug,
@@ -2420,11 +3215,36 @@ async function handleProductSubmit(
         null,
 
       price:
-        productPrice,
+        basePrice,
 
       material:
         material ||
         null,
+
+      ...(albumColumnsAvailable
+        ? {
+            release_year:
+              Number.isInteger(releaseYear)
+                ? releaseYear
+                : null,
+
+            format:
+              format ||
+              null,
+
+            condition:
+              condition ||
+              null,
+
+            label:
+              label ||
+              null,
+
+            tracklist:
+              tracklist ||
+              null,
+          }
+        : {}),
 
       category_id:
         Number.isInteger(
@@ -2505,6 +3325,8 @@ async function handleProductSubmit(
 
       productId =
         data.id;
+      editingProductId = productId;
+      productFormTitle.textContent = "EDIT PRODUCT";
     }
 
     /* =====================================================
@@ -2513,6 +3335,7 @@ async function handleProductSubmit(
 
     else {
       const {
+        data,
         error,
       } = await supabase
         .from("products")
@@ -2522,16 +3345,25 @@ async function handleProductSubmit(
         .eq(
           "id",
           productId
-        );
+        )
+        .select("id")
+        .maybeSingle();
 
       if (error) {
         throw error;
+      }
+
+      if (!data) {
+        throw new Error("Product was not updated. Reload the page and check access.");
       }
     }
 
     /* =====================================================
        SAVE VARIANTS
        ===================================================== */
+
+    hasPartialProductSave = true;
+    saveStage = "variants";
 
     await saveProductVariants(
       productId,
@@ -2543,27 +3375,37 @@ async function handleProductSubmit(
        ===================================================== */
 
     if (imageFile) {
+      saveStage = "image upload";
       const uploaded =
         await uploadProductImage(
           slug,
           imageFile
         );
 
-      const oldPath =
-        await saveImageRecord(
+      saveStage = "image record";
+      let oldPath;
+      try {
+        oldPath = await saveImageRecord(
           productId,
           uploaded.storagePath,
           name
         );
+      } catch (error) {
+        const cleanupMessage = await cleanupFailedImageUpload(uploaded.storagePath);
+        throw new Error(`${error?.message || "Image record could not be saved."} ${cleanupMessage}`);
+      }
 
-      if (
-        oldPath &&
-        oldPath !==
-          uploaded.storagePath
-      ) {
-        await removeStorageFile(
-          oldPath
-        );
+      editingImagePath = uploaded.storagePath;
+      productFileInput.value = "";
+
+      if (oldPath && oldPath !== uploaded.storagePath) {
+        try {
+          await removeStorageFile(oldPath);
+        } catch (error) {
+          cleanupWarnings.push(
+            `Old image cleanup failed (${oldPath}): ${error?.message || "unknown error"}.`
+          );
+        }
       }
     }
 
@@ -2571,17 +3413,21 @@ async function handleProductSubmit(
        REFRESH DATA
        ===================================================== */
 
+    saveComplete = true;
+    hasPartialProductSave = false;
+    saveStage = "catalog refresh";
+
     await loadProducts();
 
     renderProducts();
 
-    closeProductEditor();
-
     showProductMessage(
-      wasEditing
-        ? "Product updated successfully."
-        : "Product created successfully.",
-      "success"
+      cleanupWarnings.length
+        ? `Product saved. ${cleanupWarnings.join(" ")}`
+        : wasEditing
+          ? "Product updated successfully."
+          : "Product created successfully.",
+      cleanupWarnings.length ? "error" : "success"
     );
   } catch (error) {
     console.error(
@@ -2589,22 +3435,31 @@ async function handleProductSubmit(
       error
     );
 
+    const message = saveComplete
+      ? `Product saved, but catalog refresh failed. Reload the page; no save retry is needed.`
+      : hasPartialProductSave
+        ? `Partially saved product #${editingProductId}; ${saveStage} failed. Earlier changes remain saved. Retry in this editor to finish.`
+        : `Product details were not confirmed saved.`;
+
     showProductMessage(
-      error?.message ||
-        "Product could not be saved.",
+      `${message} ${error?.message || "Unknown error."} ${cleanupWarnings.join(" ")}`.trim(),
       "error"
     );
   } finally {
-    if (
-      productSubmitButton
-    ) {
-      productSubmitButton.disabled =
-        false;
+    isSavingProduct = false;
+    disabledControls.forEach(([control, disabled]) => {
+      control.disabled = disabled;
+    });
 
+    if (productSubmitButton) {
       productSubmitButton.textContent =
-        wasEditing
+        editingProductId !== null
           ? "SAVE CHANGES"
           : "SAVE PRODUCT";
+    }
+
+    if (saveComplete) {
+      closeProductEditor();
     }
   }
 }
