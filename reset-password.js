@@ -28,7 +28,7 @@ resetForm.addEventListener("submit", async (event) => {
     if (!password || !confirmPassword) {
 
         message.textContent =
-            "Please enter both passwords.";
+            "هر دو رمز عبور را وارد کن.";
 
         return;
     }
@@ -37,7 +37,7 @@ resetForm.addEventListener("submit", async (event) => {
     if (password !== confirmPassword) {
 
         message.textContent =
-            "Passwords do not match.";
+            "رمزهای عبور یکسان نیستند.";
 
         return;
     }
@@ -46,14 +46,14 @@ resetForm.addEventListener("submit", async (event) => {
     if (password.length < 6) {
 
         message.textContent =
-            "Password must be at least 6 characters.";
+            "رمز عبور باید حداقل ۶ کاراکتر باشد.";
 
         return;
     }
 
 
     resetBtn.disabled = true;
-    resetBtn.textContent = "Updating...";
+    resetBtn.textContent = "در حال به‌روزرسانی…";
 
 
     try {
@@ -79,7 +79,7 @@ resetForm.addEventListener("submit", async (event) => {
 
 
         message.textContent =
-            "Password updated successfully.";
+            "رمز عبور با موفقیت به‌روزرسانی شد.";
 
 
         resetForm.reset();
@@ -98,13 +98,13 @@ resetForm.addEventListener("submit", async (event) => {
         );
 
         message.textContent =
-            "Something went wrong. Please try again.";
+            "مشکلی پیش آمد. دوباره تلاش کن.";
 
     } finally {
 
         resetBtn.disabled = false;
         resetBtn.textContent =
-            "Update password";
+            "به‌روزرسانی رمز عبور";
     }
 
 });

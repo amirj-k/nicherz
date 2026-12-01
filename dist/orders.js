@@ -268,22 +268,22 @@ function getOrderStatusLabel(status) {
     const labels = {
 
         pending:
-            "PENDING",
+            "در انتظار",
 
         confirmed:
-            "CONFIRMED",
+            "تایید شده",
 
         processing:
-            "PROCESSING",
+            "در حال پردازش",
 
         shipped:
-            "SHIPPED",
+            "ارسال شده",
 
         delivered:
-            "DELIVERED",
+            "تحویل شده",
 
         cancelled:
-            "CANCELLED"
+            "لغو شده"
 
     };
 
@@ -294,7 +294,7 @@ function getOrderStatusLabel(status) {
 
     return (
         labels[normalized] ||
-        "PENDING"
+        "در انتظار"
     );
 }
 
@@ -328,22 +328,22 @@ function getPaymentStatusLabel(status) {
     const labels = {
 
         unpaid:
-            "UNPAID",
+            "پرداخت نشده",
 
         pending:
-            "PAYMENT PENDING",
+            "پرداخت در انتظار بررسی",
 
         paid:
-            "PAID",
+            "پرداخت شده",
 
         failed:
-            "PAYMENT FAILED",
+            "پرداخت ناموفق",
 
         cancelled:
-            "PAYMENT CANCELLED",
+            "پرداخت لغو شده",
 
         refunded:
-            "REFUNDED"
+            "مرجوع شده"
 
     };
 
@@ -354,7 +354,7 @@ function getPaymentStatusLabel(status) {
 
     return (
         labels[normalized] ||
-        "UNPAID"
+        "پرداخت نشده"
     );
 }
 
@@ -767,7 +767,7 @@ function renderOrders() {
                         <div>
 
                             <div class="order-card-number">
-                                ORDER #${escapeHtml(
+                                سفارش #${escapeHtml(
                 orderNumber
             )}
                             </div>
@@ -801,7 +801,7 @@ function renderOrders() {
                         <div class="order-card-info-item">
 
                             <span>
-                                ITEMS
+                                اقلام
                             </span>
 
                             <strong>
@@ -818,7 +818,7 @@ function renderOrders() {
                         <div class="order-card-info-item">
 
                             <span>
-                                TOTAL
+                                مبلغ نهایی
                             </span>
 
                             <strong>
@@ -835,7 +835,7 @@ function renderOrders() {
                         <div class="order-card-info-item">
 
                             <span>
-                                PAYMENT
+                                پرداخت
                             </span>
 
                             <strong
@@ -862,7 +862,7 @@ function renderOrders() {
                         class="orders-view-button"
                         data-order-id="${escapeHtml(orderId)}"
                     >
-                        VIEW ORDER
+                        مشاهده سفارش
                     </button>
 
                 </div>
@@ -925,7 +925,7 @@ function showOrderDetail(orderId) {
     if (modalOrderTitle) {
 
         modalOrderTitle.textContent =
-            `ORDER #${orderNumber}`;
+            `سفارش #${orderNumber}`;
 
     }
 
@@ -1006,7 +1006,7 @@ function showOrderDetail(orderId) {
                             <div class="modal-order-item-meta">
 
                                 ${item.sku
-                            ? `SKU: ${escapeHtml(item.sku)}`
+                            ? `کد: ${escapeHtml(item.sku)}`
                             : ""
                         }
 

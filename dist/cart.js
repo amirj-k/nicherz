@@ -1111,14 +1111,14 @@ function renderCart() {
 
     cartItemsContainer.innerHTML = `
       <div class="empty-cart">
-        <h2>YOUR CART IS EMPTY</h2>
+        <h2>سبد خرید خالی است</h2>
 
         <p>
-          There are no products in your cart.
+          هنوز آلبومی به سبد اضافه نکرده‌ای.
         </p>
 
         <a href="/shop">
-          CONTINUE SHOPPING
+          ادامه خرید
         </a>
       </div>
     `;
@@ -1141,7 +1141,7 @@ function renderCart() {
 
     const variantSize =
       item.variant?.size ||
-      "One Size";
+      "استاندارد";
 
     const itemElement =
       document.createElement(
@@ -1168,7 +1168,7 @@ function renderCart() {
             `
         : `
               <div class="no-image">
-                NO IMAGE
+                بدون تصویر
               </div>
             `
       }
@@ -1183,7 +1183,7 @@ function renderCart() {
         </h3>
 
         <div class="cart-item-size">
-          SIZE:
+          نسخه:
           ${escapeHtml(
         String(
           variantSize
@@ -1194,7 +1194,7 @@ function renderCart() {
         ${item.variant?.sku
         ? `
               <div class="cart-item-sku">
-                SKU:
+                کد:
                 ${escapeHtml(
           String(
             item.variant.sku
@@ -1220,7 +1220,7 @@ function renderCart() {
           <button
             type="button"
             class="quantity-btn decrease-btn"
-            aria-label="Decrease quantity"
+            aria-label="کاهش تعداد"
           >
             −
           </button>
@@ -1232,7 +1232,7 @@ function renderCart() {
           <button
             type="button"
             class="quantity-btn increase-btn"
-            aria-label="Increase quantity"
+            aria-label="افزایش تعداد"
           >
             +
           </button>
@@ -1249,7 +1249,7 @@ function renderCart() {
           type="button"
           class="remove-item"
         >
-          REMOVE
+          حذف
         </button>
 
       </div>
@@ -1655,9 +1655,11 @@ function updateSummary(
 
   if (shippingAmount) {
     shippingAmount.textContent =
-      formatPrice(
-        shipping
-      );
+      shipping > 0
+        ? formatPrice(
+          shipping
+        )
+        : "رایگان";
   }
 
   if (taxAmount) {
@@ -1760,7 +1762,7 @@ async function updateCartCount(
       ) {
 
         element.textContent =
-          `CART (${count})`;
+          `سبد (${count})`;
 
       } else {
 
@@ -2182,7 +2184,7 @@ function showStockPopup(
         <button
           type="button"
           class="stock-popup-close"
-          aria-label="Close"
+          aria-label="بستن"
         >
           ×
         </button>
@@ -2194,7 +2196,7 @@ function showStockPopup(
         <div class="stock-popup-content">
 
           <div class="stock-popup-label">
-            STOCK LIMIT
+            محدودیت موجودی
           </div>
 
           <h3>

@@ -1,12 +1,12 @@
-import { supabase } from "./js/supabase.js";
+﻿import { supabase } from "./js/supabase.js";
 
 const ordersList = document.getElementById("ordersList");
 function isPayableCard(card) { const paymentStatus = card.querySelector(".payment-status"); if (!paymentStatus) return false; return paymentStatus.classList.contains("unpaid") || paymentStatus.classList.contains("pending"); }
-function createPayButton(orderId) { const button = document.createElement("button"); button.type = "button"; button.className = "orders-pay-button"; button.dataset.orderId = String(orderId); button.textContent = "PAY NOW"; return button; }
+function createPayButton(orderId) { const button = document.createElement("button"); button.type = "button"; button.className = "orders-pay-button"; button.dataset.orderId = String(orderId); button.textContent = "پرداخت"; return button; }
 async function hasSubmittedReceipt(orderId) { const { data, error } = await supabase.from("payments").select("id,receipt_path,status,created_at").eq("order_id", Number(orderId)).order("created_at", { ascending: false }).limit(1); if (error) { console.error("Failed to check payment receipt:", error); return false; } const payment = data?.[0]; return Boolean(payment?.receipt_path) || payment?.status === "paid"; }
 async function injectPaymentButtons() { if (!ordersList) return; const cards = [...ordersList.querySelectorAll(".order-card")]; for (const card of cards) { if (!isPayableCard(card)) continue; if (card.querySelector(".orders-pay-button")) continue; const action = card.querySelector(".order-card-action"); const viewButton = card.querySelector(".orders-view-button"); const orderId = viewButton?.dataset.orderId; if (!action || !orderId) continue; if (await hasSubmittedReceipt(orderId)) continue; action.appendChild(createPayButton(orderId)); } }
 async function startPayment(orderId, button) {
-    const numericOrderId = Number(orderId); if (!numericOrderId || !button) return; const originalText = button.textContent; button.disabled = true; button.textContent = "LOADING...";
+    const numericOrderId = Number(orderId); if (!numericOrderId || !button) return; const originalText = button.textContent; button.disabled = true; button.textContent = "در حال بارگذاری…";
     try {
         const { data: { session }, error: sessionError } = await supabase.auth.getSession(); if (sessionError) throw sessionError; const user = session?.user;
         if (!user) { window.location.href = "/login?redirect=orders"; return; }

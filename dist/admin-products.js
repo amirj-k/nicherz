@@ -136,7 +136,7 @@ function renderBandOptions(selectedBandId = "") {
     document.createElement("option");
 
   noBandOption.value = "";
-  noBandOption.textContent = "NO BAND";
+  noBandOption.textContent = "بدون هنرمند";
 
   productBandSelect.appendChild(
     noBandOption
@@ -207,7 +207,7 @@ function showProductMessage(
   ) {
     window.showError(
       message,
-      "Product Error"
+      "خطای آلبوم"
     );
 
     return;
@@ -220,7 +220,7 @@ function showProductMessage(
   ) {
     window.showSuccess(
       message,
-      "✓ Product"
+      "✓ آلبوم"
     );
 
     return;
@@ -244,10 +244,15 @@ async function getCurrentUser() {
   } = await supabase.auth.getUser();
 
   if (error) {
-    console.error(
-      "Product admin auth check failed:",
-      error
-    );
+    if (
+      error?.name !== "AuthSessionMissingError" &&
+      !/auth session missing/i.test(error?.message || "")
+    ) {
+      console.error(
+        "Product admin auth check failed:",
+        error
+      );
+    }
 
     return null;
   }
@@ -463,11 +468,11 @@ function buildProductSection() {
 
       <div>
         <h2>
-          PRODUCT MANAGEMENT
+          مدیریت محصولات
         </h2>
 
         <p>
-          MANAGE CATALOG, STOCK AND IMAGES
+          مدیریت کاتالوگ، موجودی و تصاویر
         </p>
       </div>
 
@@ -477,7 +482,7 @@ function buildProductSection() {
           id="adminProductSearch"
           class="admin-products-search"
           type="search"
-          placeholder="SEARCH PRODUCTS..."
+          placeholder="جستجوی محصول…"
           autocomplete="off"
         >
 
@@ -486,7 +491,7 @@ function buildProductSection() {
           class="admin-product-add-button admin-product-import-button"
           type="button"
         >
-          IMPORT JSON
+          ایمپورت JSON
         </button>
 
         <button
@@ -494,7 +499,7 @@ function buildProductSection() {
           class="admin-product-add-button"
           type="button"
         >
-          + ADD PRODUCT
+          + افزودن آلبوم
         </button>
 
       </div>
@@ -511,7 +516,7 @@ function buildProductSection() {
       class="admin-products-empty"
       hidden
     >
-      NO PRODUCTS FOUND
+      محصولی پیدا نشد
     </div>
   `;
 
@@ -608,11 +613,11 @@ function buildEditorModal() {
       <div class="admin-product-editor-header">
 
         <div class="admin-product-editor-kicker">
-          PRODUCT MANAGEMENT
+          مدیریت محصولات
         </div>
 
         <h2 id="adminProductFormTitle">
-          ADD PRODUCT
+          افزودن آلبوم
         </h2>
 
       </div>
@@ -622,14 +627,14 @@ function buildEditorModal() {
         class="admin-product-form"
       >
 
-        <!-- PRODUCT NAME -->
+        <!-- نام آلبوم -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductName"
           >
-            PRODUCT NAME
+            نام آلبوم
           </label>
 
           <input
@@ -641,14 +646,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- SLUG -->
+        <!-- اسلاگ -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductSlug"
           >
-            SLUG
+            اسلاگ
           </label>
 
           <input
@@ -659,14 +664,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- DESCRIPTION -->
+        <!-- توضیحات -->
 
         <div class="admin-product-form-field full">
 
           <label
             for="adminProductDescription"
           >
-            DESCRIPTION
+            توضیحات
           </label>
 
           <textarea
@@ -677,14 +682,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- BASE PRICE -->
+        <!-- قیمت پایه -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductPrice"
           >
-            BASE PRICE
+            قیمت پایه
           </label>
 
           <input
@@ -698,14 +703,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- BAND -->
+        <!-- هنرمند -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductBand"
           >
-            BAND
+            هنرمند
           </label>
 
           <select
@@ -713,20 +718,20 @@ function buildEditorModal() {
             name="band_id"
           >
             <option value="">
-              NO BAND
+              بدون هنرمند
             </option>
           </select>
 
         </div>
 
-        <!-- CATEGORY -->
+        <!-- ژانر -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductCategory"
           >
-            CATEGORY
+            ژانر
           </label>
 
           <select
@@ -734,58 +739,58 @@ function buildEditorModal() {
             name="category_id"
           >
             <option value="">
-              NO CATEGORY
+              بدون ژانر
             </option>
           </select>
 
         </div>
 
-        <!-- TYPE -->
+        <!-- نوع -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductType"
           >
-            TYPE
+            نوع
           </label>
 
           <input
             id="adminProductType"
             name="type"
             maxlength="80"
-            placeholder="necklace / pendant / ring / t-shirt"
+            placeholder="آلبوم / نوار کاست / وینیل"
           >
 
         </div>
 
-        <!-- MATERIAL -->
+        <!-- جنس -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductMaterial"
           >
-            MATERIAL
+            جنس
           </label>
 
           <input
             id="adminProductMaterial"
             name="material"
             maxlength="120"
-            placeholder="Stainless Steel"
+            placeholder="ناشر / برچسب"
           >
 
         </div>
 
-        <!-- RELEASE YEAR -->
+        <!-- سال انتشار -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductReleaseYear"
           >
-            RELEASE YEAR
+            سال انتشار
           </label>
 
           <input
@@ -800,14 +805,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- FORMAT -->
+        <!-- فرمت -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductFormat"
           >
-            FORMAT
+            فرمت
           </label>
 
           <input
@@ -819,14 +824,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- CONDITION -->
+        <!-- وضعیت -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductCondition"
           >
-            CONDITION
+            وضعیت
           </label>
 
           <input
@@ -838,14 +843,14 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- LABEL -->
+        <!-- ناشر -->
 
         <div class="admin-product-form-field">
 
           <label
             for="adminProductLabel"
           >
-            LABEL
+            ناشر
           </label>
 
           <input
@@ -864,7 +869,7 @@ function buildEditorModal() {
           <label
             for="adminProductTracklist"
           >
-            TRACKLIST (ONE TRACK PER LINE)
+            لیست قطعات (هر قطعه در یک خط)
           </label>
 
           <textarea
@@ -872,7 +877,7 @@ function buildEditorModal() {
             name="tracklist"
             rows="6"
             maxlength="4000"
-            placeholder="Track 1&#10;Track 2&#10;Track 3"
+            placeholder="قطعه ۱&#10;قطعه ۲&#10;قطعه ۳"
           ></textarea>
 
         </div>
@@ -886,11 +891,11 @@ function buildEditorModal() {
             <div>
 
               <label>
-                PRODUCT VARIANTS
+                نسخه‌های محصول
               </label>
 
               <p>
-                MANAGE SIZE, SKU, STOCK AND PRICE
+                مدیریت نسخه، کد، موجودی و قیمت
               </p>
 
             </div>
@@ -900,7 +905,7 @@ function buildEditorModal() {
               id="adminAddVariantBtn"
               class="admin-product-add-variant-button"
             >
-              + ADD VARIANT
+              + افزودن نسخه
             </button>
 
           </div>
@@ -922,7 +927,7 @@ function buildEditorModal() {
           <span
             id="adminProductImagePreviewText"
           >
-            NO IMAGE SELECTED
+            تصویری انتخاب نشده
           </span>
 
         </div>
@@ -934,7 +939,7 @@ function buildEditorModal() {
           <label
             for="adminProductImage"
           >
-            PRODUCT IMAGE
+            تصویر آلبوم
           </label>
 
           <input
@@ -951,7 +956,7 @@ function buildEditorModal() {
         <div class="admin-product-form-switch">
 
           <span>
-            PRODUCT ACTIVE / VISIBLE IN SHOP
+            نمایش آلبوم در فروشگاه
           </span>
 
           <label class="admin-product-toggle">
@@ -980,7 +985,7 @@ function buildEditorModal() {
             type="button"
             class="admin-product-form-cancel"
           >
-            CANCEL
+            انصراف
           </button>
 
           <button
@@ -988,7 +993,7 @@ function buildEditorModal() {
             type="submit"
             class="admin-product-form-submit"
           >
-            SAVE PRODUCT
+            ذخیره آلبوم
           </button>
 
         </div>
@@ -1114,7 +1119,7 @@ function buildEditorModal() {
 }
 
 /* =========================================================
-   BULK IMPORT
+   ایمپورت گروهی
    ========================================================= */
 
 function buildImportModal() {
@@ -1158,10 +1163,10 @@ function buildImportModal() {
 
       <div class="admin-product-editor-header">
         <div class="admin-product-editor-kicker">
-          BULK IMPORT
+          ایمپورت گروهی
         </div>
         <h2>
-          IMPORT ALBUMS FROM JSON
+          ایمپورت آلبوم‌ها از JSON
         </h2>
       </div>
 
@@ -1169,7 +1174,7 @@ function buildImportModal() {
 
         <div class="admin-product-form-field full">
           <label for="adminImportFile">
-            JSON FILE
+            فایل JSON
           </label>
           <input
             id="adminImportFile"
@@ -1180,7 +1185,7 @@ function buildImportModal() {
 
         <div class="admin-product-form-field full">
           <label for="adminImportText">
-            OR PASTE JSON
+            یا JSON را اینجا بچسبان
           </label>
           <textarea
             id="adminImportText"
@@ -1201,14 +1206,14 @@ function buildImportModal() {
             type="button"
             class="admin-product-form-cancel"
           >
-            CANCEL
+            انصراف
           </button>
           <button
             id="adminImportRun"
             type="button"
             class="admin-product-form-submit"
           >
-            IMPORT
+            ایمپورت
           </button>
         </div>
 
@@ -1262,7 +1267,7 @@ function buildImportModal() {
           ).value = text;
         } catch (error) {
           showProductMessage(
-            `Could not read the file: ${error?.message || "unknown error"}`,
+            `خواندن فایل ممکن نشد: ${error?.message || "خطای نامشخص"}`,
             "error"
           );
         }
@@ -1402,7 +1407,7 @@ async function runImport() {
   } catch (error) {
     status.dataset.kind = "error";
     status.textContent =
-      `JSON نامعتبر است: ${error?.message || "parse error"}`;
+      `JSON نامعتبر است: ${error?.message || "خطای تجزیه"}`;
     return;
   }
 
@@ -1651,7 +1656,7 @@ async function runImport() {
 }
 
 /* =========================================================
-   CATEGORY OPTIONS
+   ژانر OPTIONS
    ========================================================= */
 
 function renderCategoryOptions(
@@ -1663,7 +1668,7 @@ function renderCategoryOptions(
 
   productCategorySelect.innerHTML = `
     <option value="">
-      NO CATEGORY
+      بدون ژانر
     </option>
   `;
 
@@ -1737,7 +1742,7 @@ function addVariantRow(
     <div class="admin-product-variant-field">
 
       <label for="${rowId}Size">
-        SIZE
+        نسخه
       </label>
 
       <input
@@ -1749,7 +1754,7 @@ function addVariantRow(
           variant.size ||
             "One Size"
         )}"
-        placeholder="S / M / L / XL"
+        placeholder="نسخه استاندارد"
       >
 
     </div>
@@ -1757,7 +1762,7 @@ function addVariantRow(
     <div class="admin-product-variant-field">
 
       <label for="${rowId}Sku">
-        SKU
+        کد
       </label>
 
       <input
@@ -1768,7 +1773,7 @@ function addVariantRow(
         value="${escapeHtml(
           variant.sku || ""
         )}"
-        placeholder="PRODUCT-S-001"
+        placeholder="ALBUM-001"
       >
 
     </div>
@@ -1776,7 +1781,7 @@ function addVariantRow(
     <div class="admin-product-variant-field">
 
       <label for="${rowId}Stock">
-        STOCK
+        موجودی
       </label>
 
       <input
@@ -1796,7 +1801,7 @@ function addVariantRow(
     <div class="admin-product-variant-field">
 
       <label for="${rowId}Price">
-        PRICE OVERRIDE
+        قیمت جایگزین
       </label>
 
       <input
@@ -1806,11 +1811,11 @@ function addVariantRow(
         min="0"
         step="1"
         value="${escapeHtml(variant.price ?? "")}"
-        placeholder="BASE PRICE"
+        placeholder="قیمت پایه"
         aria-describedby="${rowId}PriceHint"
       >
       <span id="${rowId}PriceHint" class="admin-product-variant-hint">
-        Blank uses base price
+        خالی = قیمت پایه
       </span>
 
     </div>
@@ -1819,8 +1824,8 @@ function addVariantRow(
       type="button"
       class="admin-product-remove-variant"
       data-remove-variant
-      title="Remove variant"
-      aria-label="Remove variant"
+      title="حذف نسخه"
+      aria-label="حذف نسخه"
     >
       ×
     </button>
@@ -2024,11 +2029,11 @@ function renderProducts() {
 
       const categoryName =
         product.categories?.name ||
-        "NO CATEGORY";
+        "بدون ژانر";
 
       const bandName =
         product.bands?.name ||
-        "NO BAND";
+        "بدون هنرمند";
 
       const variantCount =
         product.product_variants
@@ -2066,8 +2071,8 @@ function renderProducts() {
           >
             ${
               active
-                ? "ACTIVE"
-                : "HIDDEN"
+                ? "فعال"
+                : "پنهان"
             }
           </span>
 
@@ -2097,7 +2102,7 @@ function renderProducts() {
 
             <div>
               <span>
-                PRICE
+                قیمت
               </span>
 
               <strong>
@@ -2109,7 +2114,7 @@ function renderProducts() {
 
             <div>
               <span>
-                STOCK
+                موجودی
               </span>
 
               <strong>
@@ -2128,8 +2133,8 @@ function renderProducts() {
 
             ${
               variantCount === 1
-                ? "VARIANT"
-                : "VARIANTS"
+                ? "نسخه"
+                : "نسخه"
             }
           </div>
 
@@ -2142,7 +2147,7 @@ function renderProducts() {
                 product.id
               )}"
             >
-              EDIT
+              ویرایش
             </button>
 
             <button
@@ -2154,8 +2159,8 @@ function renderProducts() {
             >
               ${
                 active
-                  ? "HIDE"
-                  : "RESTORE"
+                  ? "پنهان کن"
+                  : "بازگردانی"
               }
             </button>
 
@@ -2207,7 +2212,7 @@ function resetEditor() {
   if (productImagePreview) {
     productImagePreview.innerHTML = `
       <span id="adminProductImagePreviewText">
-        NO IMAGE SELECTED
+        تصویری انتخاب نشده
       </span>
     `;
 
@@ -2219,7 +2224,7 @@ function resetEditor() {
 
   if (productSubmitButton) {
     productSubmitButton.textContent =
-      "SAVE PRODUCT";
+      "ذخیره آلبوم";
   }
 }
 
@@ -2233,12 +2238,12 @@ function openProductEditor(
   resetEditor();
 
   /* =====================================================
-     ADD PRODUCT
+     افزودن آلبوم
      ===================================================== */
 
   if (productId === null) {
     productFormTitle.textContent =
-      "ADD PRODUCT";
+      "افزودن آلبوم";
 
     renderBandOptions("");
 
@@ -2252,7 +2257,7 @@ function openProductEditor(
   }
 
   /* =====================================================
-     EDIT PRODUCT
+     ویرایش آلبوم
      ===================================================== */
 
   const product =
@@ -2283,7 +2288,7 @@ function openProductEditor(
     null;
 
   productFormTitle.textContent =
-    "EDIT PRODUCT";
+    "ویرایش آلبوم";
 
   productForm.elements.name.value =
     product.name || "";
@@ -2340,7 +2345,7 @@ function openProductEditor(
   );
 
   /*
-    IMPORTANT:
+    مهم:
     Load the saved band when editing.
   */
   renderBandOptions(
@@ -2709,7 +2714,7 @@ async function cleanupFailedImageUpload(storagePath) {
     await removeStorageFile(storagePath);
     return "New uploaded object removed.";
   } catch (error) {
-    return `Could not confirm or clean up uploaded object at ${storagePath}: ${error?.message || "unknown error"}.`;
+    return `تأیید یا پاک‌سازی فایل آپلودشده ممکن نشد در ${storagePath}: ${error?.message || "خطای نامشخص"}.`;
   }
 }
 
@@ -2787,7 +2792,7 @@ async function saveProductVariants(
 
       if (!Number.isInteger(expectedStock)) {
         throw new Error(
-          `Variant "${variant.size}" stock baseline is missing. Reload the page before saving.`
+          `مبنای موجودی نسخه «${variant.size}» پیدا نشد. پیش از ذخیره، صفحه را دوباره بارگذاری کن.`
         );
       }
 
@@ -2818,7 +2823,7 @@ async function saveProductVariants(
 
       if (!data) {
         throw new Error(
-          `Variant "${variant.size}" was removed or its stock changed. Reload the page and review stock before saving again.`
+          `نسخه «${variant.size}» حذف شده یا موجودی‌اش تغییر کرده است. صفحه را دوباره بارگذاری کن و موجودی را بررسی کن.`
         );
       }
 
@@ -2912,7 +2917,7 @@ async function saveProductVariants(
 }
 
 /* =========================================================
-   SAVE PRODUCT
+   ذخیره آلبوم
    ========================================================= */
 
 async function handleProductSubmit(
@@ -3048,7 +3053,7 @@ async function handleProductSubmit(
 
   if (!name) {
     showProductMessage(
-      "Product name is required.",
+      "نام آلبوم الزامی است.",
       "error"
     );
 
@@ -3057,7 +3062,7 @@ async function handleProductSubmit(
 
   if (!slug) {
     showProductMessage(
-      "A valid English slug is required.",
+      "یک اسلاگ انگلیسی معتبر لازم است.",
       "error"
     );
 
@@ -3071,7 +3076,7 @@ async function handleProductSubmit(
     basePrice < 0
   ) {
     showProductMessage(
-      "Enter a valid base price.",
+      "قیمت پایه معتبر وارد کن.",
       "error"
     );
 
@@ -3083,7 +3088,7 @@ async function handleProductSubmit(
     0
   ) {
     showProductMessage(
-      "Add at least one product variant.",
+      "حداقل یک نسخه برای محصول اضافه کن.",
       "error"
     );
 
@@ -3154,7 +3159,7 @@ async function handleProductSubmit(
     hasDuplicateSizes
   ) {
     showProductMessage(
-      "Each variant must have a unique size.",
+      "هر نسخه باید عنوان یکتا داشته باشد.",
       "error"
     );
 
@@ -3177,13 +3182,13 @@ async function handleProductSubmit(
       true;
 
     productSubmitButton.textContent =
-      "SAVING...";
+      "در حال ذخیره…";
   }
 
   const wasEditing =
     editingProductId !==
     null;
-  let saveStage = "product details";
+  let saveStage = "جزئیات محصول";
   let saveComplete = false;
   const cleanupWarnings = [];
 
@@ -3254,7 +3259,7 @@ async function handleProductSubmit(
           : null,
 
       /*
-        IMPORTANT:
+        ایمپورتANT:
         Save the selected band ID.
       */
       band_id:
@@ -3293,7 +3298,7 @@ async function handleProductSubmit(
                 bandId
               )
           )?.name ||
-          "NO BAND",
+          "بدون هنرمند",
         productPayload,
       }
     );
@@ -3326,7 +3331,7 @@ async function handleProductSubmit(
       productId =
         data.id;
       editingProductId = productId;
-      productFormTitle.textContent = "EDIT PRODUCT";
+      productFormTitle.textContent = "ویرایش آلبوم";
     }
 
     /* =====================================================
@@ -3354,7 +3359,7 @@ async function handleProductSubmit(
       }
 
       if (!data) {
-        throw new Error("Product was not updated. Reload the page and check access.");
+        throw new Error("محصول به‌روزرسانی نشد. صفحه را دوباره بارگذاری کن و دسترسی را بررسی کن.");
       }
     }
 
@@ -3375,14 +3380,14 @@ async function handleProductSubmit(
        ===================================================== */
 
     if (imageFile) {
-      saveStage = "image upload";
+      saveStage = "آپلود تصویر";
       const uploaded =
         await uploadProductImage(
           slug,
           imageFile
         );
 
-      saveStage = "image record";
+      saveStage = "ثبت تصویر";
       let oldPath;
       try {
         oldPath = await saveImageRecord(
@@ -3392,7 +3397,7 @@ async function handleProductSubmit(
         );
       } catch (error) {
         const cleanupMessage = await cleanupFailedImageUpload(uploaded.storagePath);
-        throw new Error(`${error?.message || "Image record could not be saved."} ${cleanupMessage}`);
+        throw new Error(`${error?.message || "رکورد تصویر ذخیره نشد."} ${cleanupMessage}`);
       }
 
       editingImagePath = uploaded.storagePath;
@@ -3403,7 +3408,7 @@ async function handleProductSubmit(
           await removeStorageFile(oldPath);
         } catch (error) {
           cleanupWarnings.push(
-            `Old image cleanup failed (${oldPath}): ${error?.message || "unknown error"}.`
+            `پاک‌سازی تصویر قبلی ناموفق بود (${oldPath}): ${error?.message || "خطای نامشخص"}.`
           );
         }
       }
@@ -3415,7 +3420,7 @@ async function handleProductSubmit(
 
     saveComplete = true;
     hasPartialProductSave = false;
-    saveStage = "catalog refresh";
+    saveStage = "بازخوانی کاتالوگ";
 
     await loadProducts();
 
@@ -3425,8 +3430,8 @@ async function handleProductSubmit(
       cleanupWarnings.length
         ? `Product saved. ${cleanupWarnings.join(" ")}`
         : wasEditing
-          ? "Product updated successfully."
-          : "Product created successfully.",
+          ? "آلبوم با موفقیت به‌روزرسانی شد."
+          : "آلبوم با موفقیت ساخته شد.",
       cleanupWarnings.length ? "error" : "success"
     );
   } catch (error) {
@@ -3436,13 +3441,13 @@ async function handleProductSubmit(
     );
 
     const message = saveComplete
-      ? `Product saved, but catalog refresh failed. Reload the page; no save retry is needed.`
+      ? `محصول ذخیره شد، اما بازخوانی کاتالوگ ناموفق بود. صفحه را دوباره بارگذاری کن؛ نیازی به ذخیره دوباره نیست.`
       : hasPartialProductSave
         ? `Partially saved product #${editingProductId}; ${saveStage} failed. Earlier changes remain saved. Retry in this editor to finish.`
-        : `Product details were not confirmed saved.`;
+        : `ذخیره جزئیات محصول تأیید نشد.`;
 
     showProductMessage(
-      `${message} ${error?.message || "Unknown error."} ${cleanupWarnings.join(" ")}`.trim(),
+      `${message} ${error?.message || "خطای نامشخص."} ${cleanupWarnings.join(" ")}`.trim(),
       "error"
     );
   } finally {
@@ -3454,8 +3459,8 @@ async function handleProductSubmit(
     if (productSubmitButton) {
       productSubmitButton.textContent =
         editingProductId !== null
-          ? "SAVE CHANGES"
-          : "SAVE PRODUCT";
+          ? "ذخیره تغییرات"
+          : "ذخیره آلبوم";
     }
 
     if (saveComplete) {
@@ -3488,8 +3493,8 @@ async function toggleProductActive(
 
   const actionText =
     nextActive
-      ? "restore"
-      : "hide";
+      ? "بازگردانی"
+      : "پنهان‌کردن";
 
   const confirmed =
     window.confirm(
@@ -3530,8 +3535,8 @@ async function toggleProductActive(
 
     showProductMessage(
       nextActive
-        ? "Product restored to the shop."
-        : "Product hidden from the shop.",
+        ? "آلبوم به فروشگاه برگردانده شد."
+        : "آلبوم از فروشگاه پنهان شد.",
       "success"
     );
   } catch (error) {

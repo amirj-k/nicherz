@@ -63,19 +63,18 @@ if (form && input && panel) {
     return state.loading;
   }
 
-  function score(item, query) {
+  function score(item, tokens) {
+    const query = tokens.join(" ");
     if (item._title === query) return 0;
     if (item._title.startsWith(query)) return 1;
-    if (item._title.includes(query)) return 2;
+    if (tokens.every(token => item._title.includes(token))) return 2;
     if (item._artist.startsWith(query)) return 3;
-    if (item._artist.includes(query)) return 4;
-    if (item._search.includes(query)) return 5;
-    return 99;
+    if (tokens.every(token => item._artist.includes(token))) return 4;
+    return 5;
   }
 
-  function matches(item, tokens, query) {
-    if (!tokens.every(token => item._search.includes(token))) return false;
-    return score(item, query) < 99;
+  function matches(item, tokens) {
+    return tokens.every(token => item._search.includes(token));
   }
 
   function renderEmpty(query) {
@@ -106,7 +105,19 @@ if (form && input && panel) {
     openPanel();
   }
 
+  function positionPanel() {
+    if (!window.matchMedia("(max-width: 860px)").matches) {
+      panel.style.removeProperty("--search-panel-top");
+      return;
+    }
+    const header = form.closest("[data-site-header]");
+    const top = (header ? header.getBoundingClientRect().top : 0);
+    const bottom = form.getBoundingClientRect().bottom;
+    panel.style.setProperty("--search-panel-top", `${Math.round(bottom - top + 8)}px`);
+  }
+
   function openPanel() {
+    positionPanel();
     panel.hidden = false;
     input.setAttribute("aria-expanded", "true");
   }
@@ -130,8 +141,8 @@ if (form && input && panel) {
 
     const tokens = query.split(" ").filter(Boolean);
     const matchesList = items
-      .filter(item => matches(item, tokens, query))
-      .sort((a, b) => score(a, query) - score(b, query) || a._title.localeCompare(b._title, "en"))
+      .filter(item => matches(item, tokens))
+      .sort((a, b) => score(a, tokens) - score(b, tokens) || a._title.localeCompare(b._title, "en"))
       .slice(0, MAX_RESULTS);
 
     if (!matchesList.length) renderEmpty(input.value.trim());
@@ -179,6 +190,10 @@ if (form && input && panel) {
     if (panel.hidden) return;
     if (form.contains(event.target)) return;
     closePanel();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!panel.hidden) positionPanel();
   });
 
   const initial = new URLSearchParams(window.location.search).get("q");

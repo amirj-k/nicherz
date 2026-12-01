@@ -221,6 +221,9 @@ export function replaceShell(html, { active = "", title = null, description = nu
   if (!/header-search\.js/.test(output)) {
     output = output.replace(/<\/body>/i, `  <script type="module" src="/header-search.js?v=${ASSET_VERSION}"></script>\n</body>`);
   }
+  if (!/header-auth\.js/.test(output)) {
+    output = output.replace(/<\/body>/i, `  <script type="module" src="/header-auth.js?v=${ASSET_VERSION}"></script>\n</body>`);
+  }
   return output;
 }
 

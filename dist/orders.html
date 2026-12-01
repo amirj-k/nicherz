@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa-IR" dir="rtl">
 
 <head>
   <meta charset="UTF-8">
@@ -31,12 +31,13 @@
     </a>
     <nav class="site-nav" aria-label="ناوبری اصلی"><a href="/shop">آلبوم‌ها</a><a href="/artists">هنرمندان</a><a href="/genres">ژانرها</a><a href="/blog">وبلاگ</a><a href="/custom-order">سفارش اختصاصی</a><a href="/contact">تماس</a></nav>
     <div class="site-actions">
-      <form class="site-search" action="/shop" method="get" role="search">
+      <form class="site-search" action="/shop" method="get" role="search" data-site-search>
         <label class="sr-only" for="site-search-input">جستجوی آلبوم یا هنرمند</label>
-        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off">
+        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off" aria-controls="siteSearchPanel" aria-expanded="false">
         <button type="submit" aria-label="جستجو">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.14l4.23 4.23-1.42 1.42-4.23-4.23A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
         </button>
+        <div class="site-search__panel" id="siteSearchPanel" role="listbox" aria-label="نتایج جستجو" hidden></div>
       </form>
       <a class="site-action site-cart" href="/cart" aria-label="سبد خرید">سبد <span id="cartHeaderCount">(۰)</span></a>
       <a class="site-action" href="/account" data-auth-link>حساب</a>
@@ -45,15 +46,15 @@
 </header>
   <main class="orders-page">
     <section class="orders-hero">
-      <h1 class="orders-title">MY ORDERS</h1>
-      <p class="orders-subtitle">YOUR ORDER HISTORY</p>
+      <h1 class="orders-title">سفارش‌های من</h1>
+      <p class="orders-subtitle">تاریخچه سفارش‌ها</p>
     </section>
     <section id="ordersLoading" class="orders-loading"></section>
     <section id="ordersError" class="orders-error" hidden>
       <div class="orders-error-icon">!</div>
-      <h2>SOMETHING WENT WRONG</h2>
-      <p id="ordersErrorText">Unable to load orders.</p><button id="ordersRetryBtn" type="button"
-        class="orders-button">TRY AGAIN</button>
+      <h2>مشکلی پیش آمد</h2>
+      <p id="ordersErrorText">سفارش‌ها بارگذاری نشد.</p><button id="ordersRetryBtn" type="button"
+        class="orders-button">تلاش دوباره</button>
     </section>
     <section id="ordersContent" class="orders-layout" hidden>
       <div class="orders-main">
@@ -61,15 +62,15 @@
           <div class="orders-card-header">
             <div class="orders-section-number">01</div>
             <div>
-              <h2>ORDER HISTORY</h2>
-              <p>ALL YOUR ORDERS</p>
+              <h2>تاریخچه سفارش‌ها</h2>
+              <p>همه سفارش‌های شما</p>
             </div>
           </div>
           <div id="ordersList" class="orders-list"></div>
           <div id="ordersEmpty" class="orders-empty" hidden>
             <div class="orders-empty-icon">—</div>
-            <h3>NO ORDERS YET</h3>
-            <p lang="fa">هنوز سفارشی ثبت نکرده‌اید.</p><a href="/shop" class="orders-button orders-shop-button">START SHOPPING</a>
+            <h3>هنوز سفارشی نداری</h3>
+            <p lang="fa">هنوز سفارشی ثبت نکرده‌اید.</p><a href="/shop" class="orders-button orders-shop-button">شروع خرید</a>
           </div>
         </section>
         <section id="customOrdersCard" class="orders-card" hidden>
@@ -77,15 +78,15 @@
             <div class="orders-section-number">02</div>
             <div>
               <h2 lang="fa">سفارش‌های اختصاصی</h2>
-              <p>CUSTOM PLAQUE &amp; ALBUM ORDERS</p>
-            </div><button id="customOrdersRefreshBtn" type="button" class="orders-button orders-custom-refresh">↻ REFRESH</button>
+              <p>سفارش‌های اختصاصی پلاک و آلبوم</p>
+            </div><button id="customOrdersRefreshBtn" type="button" class="orders-button orders-custom-refresh">↻ به‌روزرسانی</button>
           </div>
           <p id="customOrdersLoadState" class="orders-custom-load" role="status"></p>
           <div id="customOrdersList" class="orders-list"></div>
           <div id="customOrdersEmpty" class="orders-empty" hidden>
             <div class="orders-empty-icon">—</div>
-            <h3>NO CUSTOM ORDERS</h3>
-            <p lang="fa">هنوز سفارش اختصاصی ثبت نکرده‌اید.</p><a href="/#custom-order" class="orders-button orders-shop-button">CREATE CUSTOM ORDER</a>
+            <h3>سفارش اختصاصی نداری</h3>
+            <p lang="fa">هنوز سفارش اختصاصی ثبت نکرده‌اید.</p><a href="/#custom-order" class="orders-button orders-shop-button">ثبت سفارش اختصاصی</a>
           </div>
         </section>
       </div>
@@ -94,13 +95,13 @@
           <div class="orders-card-header">
             <div class="orders-section-number">03</div>
             <div>
-              <h2>ACCOUNT</h2>
-              <p>QUICK ACCESS</p>
+              <h2>حساب کاربری</h2>
+              <p>دسترسی سریع</p>
             </div>
           </div>
-          <div class="orders-menu"><a href="/account" class="orders-menu-item"><span>PROFILE</span><span>→</span></a><a
-              href="/orders" class="orders-menu-item active"><span>MY ORDERS</span><span>→</span></a><a href="/cart"
-              class="orders-menu-item"><span>CART</span><span>→</span></a></div>
+          <div class="orders-menu"><a href="/account" class="orders-menu-item"><span>پروفایل</span><span>→</span></a><a
+              href="/orders" class="orders-menu-item active"><span>سفارش‌های من</span><span>→</span></a><a href="/cart"
+              class="orders-menu-item"><span>سبد خرید</span><span>→</span></a></div>
         </section>
         <div class="orders-brand">
           <div class="orders-brand-symbol">N</div>
@@ -112,31 +113,31 @@
   <div id="orderDetailModal" class="order-modal" hidden>
     <div class="order-modal-backdrop" data-close-order-modal></div>
     <div class="order-modal-box"><button id="closeOrderModal" type="button" class="order-modal-close"
-        aria-label="Close">×</button>
+        aria-label="بستن">×</button>
       <div class="order-modal-top">
         <div>
-          <div class="order-modal-label">ORDER DETAILS</div>
+          <div class="order-modal-label">جزئیات سفارش</div>
           <h2 id="modalOrderTitle">ORDER #—</h2>
-        </div><span id="modalOrderStatus" class="order-status">PENDING</span>
+        </div><span id="modalOrderStatus" class="order-status">در انتظار</span>
       </div>
       <div id="modalOrderItems" class="modal-order-items"></div>
       <div class="modal-divider"></div>
       <div class="modal-summary">
-        <div class="modal-summary-row"><span>SUBTOTAL</span><strong id="modalSubtotal">۰ تومان</strong></div>
-        <div class="modal-summary-row"><span>SHIPPING</span><strong id="modalShipping">۰ تومان</strong></div>
-        <div class="modal-summary-row"><span>TAX</span><strong id="modalTax">۰ تومان</strong></div>
-        <div class="modal-summary-row"><span>DISCOUNT</span><strong id="modalDiscount">۰ تومان</strong></div>
+        <div class="modal-summary-row"><span>جمع اقلام</span><strong id="modalSubtotal">۰ تومان</strong></div>
+        <div class="modal-summary-row"><span>ارسال</span><strong id="modalShipping">۰ تومان</strong></div>
+        <div class="modal-summary-row"><span>مالیات</span><strong id="modalTax">۰ تومان</strong></div>
+        <div class="modal-summary-row"><span>تخفیف</span><strong id="modalDiscount">۰ تومان</strong></div>
         <div class="modal-divider"></div>
-        <div class="modal-total-row"><span>TOTAL</span><strong id="modalTotal">۰ تومان</strong></div>
+        <div class="modal-total-row"><span>مبلغ نهایی</span><strong id="modalTotal">۰ تومان</strong></div>
       </div>
       <div class="modal-shipping">
-        <div class="modal-block-title">SHIPPING INFORMATION</div>
-        <div class="modal-info-row"><span>NAME</span><strong id="modalShippingName">—</strong></div>
-        <div class="modal-info-row"><span>PHONE</span><strong id="modalShippingPhone">—</strong></div>
-        <div class="modal-info-row"><span>ADDRESS</span><strong id="modalShippingAddress">—</strong></div>
-        <div class="modal-info-row"><span>POSTAL CODE</span><strong id="modalShippingPostalCode">—</strong></div>
+        <div class="modal-block-title">اطلاعات ارسال</div>
+        <div class="modal-info-row"><span>نام</span><strong id="modalShippingName">—</strong></div>
+        <div class="modal-info-row"><span>تلفن</span><strong id="modalShippingPhone">—</strong></div>
+        <div class="modal-info-row"><span>آدرس</span><strong id="modalShippingAddress">—</strong></div>
+        <div class="modal-info-row"><span>کد پستی</span><strong id="modalShippingPostalCode">—</strong></div>
       </div>
-      <div class="modal-created"><span>ORDERED</span><strong id="modalCreatedAt">—</strong></div>
+      <div class="modal-created"><span>تاریخ ثبت</span><strong id="modalCreatedAt">—</strong></div>
     </div>
   </div>
   <footer class="site-footer">
@@ -177,6 +178,7 @@
   <script type="module" src="/orders-payment.js"></script>
   <script type="module" src="/orders-custom.js"></script>
   <script type="module" src="/header-auth.js"></script>
+  <script type="module" src="/header-search.js?v=2026112601"></script>
 </body>
 
 </html>

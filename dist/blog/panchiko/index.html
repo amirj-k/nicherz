@@ -36,12 +36,13 @@
     </a>
     <nav class="site-nav" aria-label="ناوبری اصلی"><a href="/shop">آلبوم‌ها</a><a href="/artists">هنرمندان</a><a href="/genres">ژانرها</a><a href="/blog" class="is-active" aria-current="page">وبلاگ</a><a href="/custom-order">سفارش اختصاصی</a><a href="/contact">تماس</a></nav>
     <div class="site-actions">
-      <form class="site-search" action="/shop" method="get" role="search">
+      <form class="site-search" action="/shop" method="get" role="search" data-site-search>
         <label class="sr-only" for="site-search-input">جستجوی آلبوم یا هنرمند</label>
-        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off">
+        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off" aria-controls="siteSearchPanel" aria-expanded="false">
         <button type="submit" aria-label="جستجو">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.14l4.23 4.23-1.42 1.42-4.23-4.23A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
         </button>
+        <div class="site-search__panel" id="siteSearchPanel" role="listbox" aria-label="نتایج جستجو" hidden></div>
       </form>
       <a class="site-action site-cart" href="/cart" aria-label="سبد خرید">سبد <span id="cartHeaderCount">(۰)</span></a>
       <a class="site-action" href="/account" data-auth-link>حساب</a>
@@ -89,7 +90,7 @@
         <p>از فروشگاه NICHERZ</p>
       </div>
       <div class="blog-products__track">
-<a class="album-card" href="/product/selected-ambient-works-volume-ii" data-album data-artist="aphex-twin" data-artist-name="Aphex Twin" data-title="Selected Ambient Works Volume II" data-genre="ambient" data-year="1994" data-price="620000" data-stock="5" data-search="selected ambient works volume ii aphex twin امبینت warp" style="--i:0">
+<a class="album-card" href="/product/aphex-twin-selected-ambient-works-volume-ii" data-album data-artist="aphex-twin" data-artist-name="Aphex Twin" data-title="Selected Ambient Works Volume II" data-genre="ambient" data-year="1994" data-price="620000" data-stock="5" data-search="selected ambient works volume ii aphex twin امبینت warp" style="--i:0">
   <span class="album-card__cover"><img src="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/selected-ambient-works-volume-ii/main-1795706264050.jpg?width=600&amp;quality=78" srcset="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/selected-ambient-works-volume-ii/main-1795706264050.jpg?width=360&amp;quality=78 360w, https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/selected-ambient-works-volume-ii/main-1795706264050.jpg?width=600&amp;quality=78 600w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw" width="600" height="600" alt="selected ambient works volume ii | Aphex Twin" loading="lazy" decoding="async"><span class="album-card__format">CD</span></span>
   <span class="album-card__body">
     <span class="album-card__artist">Aphex Twin</span>
@@ -107,7 +108,7 @@
     <span class="album-card__bottom"><span class="album-card__price">۶۲۰٬۰۰۰ تومان</span><span class="album-card__cta">مشاهده</span></span>
   </span>
 </a>
-<a class="album-card" href="/product/deathmetal-panchiko" data-album data-artist="panchiko" data-artist-name="Panchiko" data-title="Deathmetal" data-genre="shoegaze" data-year="2000" data-price="620000" data-stock="5" data-search="deathmetal panchiko شوگیز independent" style="--i:0">
+<a class="album-card" href="/product/panchiko-deathmetal" data-album data-artist="panchiko" data-artist-name="Panchiko" data-title="Deathmetal" data-genre="shoegaze" data-year="2000" data-price="620000" data-stock="5" data-search="deathmetal panchiko شوگیز independent" style="--i:0">
   <span class="album-card__cover"><img src="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/deathmetal-panchiko/main-1790523549902.jfif?width=600&amp;quality=78" srcset="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/deathmetal-panchiko/main-1790523549902.jfif?width=360&amp;quality=78 360w, https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/deathmetal-panchiko/main-1790523549902.jfif?width=600&amp;quality=78 600w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw" width="600" height="600" alt="D&lt;E&lt;A&lt;T&lt;H&lt;M&lt;E&lt;T&lt;A&lt;L | Panchiko" loading="lazy" decoding="async"><span class="album-card__format">CD</span></span>
   <span class="album-card__body">
     <span class="album-card__artist">Panchiko</span>
@@ -201,6 +202,7 @@
 </footer>
   <script src="/toast.js?v=2026112601"></script>
   <script type="module" src="/header-auth.js?v=2026112601"></script>
+  <script type="module" src="/header-search.js?v=2026112601"></script>
 
 </body>
 </html>

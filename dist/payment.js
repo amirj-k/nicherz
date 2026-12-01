@@ -833,7 +833,7 @@ async function init() {
         if (!user) {
 
             location.href =
-                "/login?redirect=payment";
+                "/login?redirect=/payment";
 
             return;
         }

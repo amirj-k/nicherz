@@ -17,6 +17,7 @@ const TYPE_LABELS = {
 };
 
 const $ = (id) => document.getElementById(id);
+const isMissingSession = (error) => error?.name === "AuthSessionMissingError" || /auth session missing/i.test(error?.message || "");
 
 let currentUser = null;
 let authorized = false;
@@ -29,12 +30,12 @@ let modalFocus = null;
 let savedOverflow = null;
 
 function notifyError(message) {
-    if (typeof window.showError === "function") window.showError(message || "خطایی رخ داد.", "Custom Orders");
+    if (typeof window.showError === "function") window.showError(message || "خطایی رخ داد.", "سفارش‌های اختصاصی");
     else window.alert(message || "خطایی رخ داد.");
 }
 
 function notifySuccess(message) {
-    if (typeof window.showSuccess === "function") window.showSuccess(message, "Custom Orders");
+    if (typeof window.showSuccess === "function") window.showSuccess(message, "سفارش‌های اختصاصی");
 }
 
 function normalizeStatus(status) {
@@ -61,7 +62,10 @@ function normalizeSearch(value) {
 
 async function getUser() {
     const { data, error } = await supabase.auth.getUser();
-    if (error) throw error;
+    if (error) {
+        if (isMissingSession(error)) return null;
+        throw error;
+    }
     return data?.user || null;
 }
 
@@ -126,7 +130,7 @@ function renderList() {
         element.className = "admin-order-item";
         element.innerHTML = `
             <div class="admin-order-main">
-                <strong class="admin-order-id">CUSTOM #${esc(order.id)}${order.order_id ? ` · ORDER #${esc(order.order_id)}` : ""}</strong>
+                <strong class="admin-order-id">اختصاصی #${esc(order.id)}${order.order_id ? ` · سفارش #${esc(order.order_id)}` : ""}</strong>
                 <span class="admin-customer">${esc(order.contact_name || "بدون نام")}${order.contact_phone ? ` · ${esc(order.contact_phone)}` : ""}</span>
                 <span class="admin-custom-item-meta">
                     <span class="admin-custom-type">${esc(typeLabel(order.custom_type))}</span>
@@ -137,7 +141,7 @@ function renderList() {
             </div>
             <div class="admin-order-right">
                 <span class="admin-status ${esc(status)}">${esc(statusLabel(status))}</span>
-                <button type="button" class="admin-view-button" data-custom-id="${esc(order.id)}" aria-label="View custom order ${esc(order.id)}">VIEW</button>
+                <button type="button" class="admin-view-button" data-custom-id="${esc(order.id)}" aria-label="مشاهده سفارش اختصاصی ${esc(order.id)}">مشاهده</button>
             </div>
         `;
         list.appendChild(element);
@@ -149,7 +153,7 @@ function syncModalState() {
     if (!modal) return;
     const open = !modal.hidden;
     const page = document.querySelector(".admin-page");
-    const header = document.querySelector(".shop-header");
+    const header = document.querySelector("[data-site-header]");
     if (page) page.inert = open;
     if (header) header.inert = open;
     if (open) {
@@ -188,7 +192,7 @@ async function loadDesignImage(order) {
             <div class="admin-custom-image-frame">
                 <img src="${esc(url)}" alt="تصویر طرح سفارش ${esc(order.id)}">
                 <div class="admin-custom-image-actions">
-                    <a class="admin-custom-image-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">OPEN FULL SIZE ↗</a>
+                    <a class="admin-custom-image-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">مشاهده اندازه کامل ↗</a>
                     <button type="button" class="admin-custom-image-save" data-save-design>ذخیره تصویر ⬇</button>
                 </div>
             </div>

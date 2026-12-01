@@ -9,7 +9,6 @@ const grid = document.getElementById("shopGrid");
 const empty = document.getElementById("shopEmpty");
 const count = document.getElementById("shopCount");
 const searchInput = document.getElementById("shopSearch");
-const headerSearch = document.getElementById("site-search-input");
 const artistSelect = document.getElementById("shopArtist");
 const sortSelect = document.getElementById("shopSort");
 const filterForm = document.getElementById("shopFilterForm");
@@ -31,11 +30,20 @@ if (grid) {
 
   function normalize(value) {
     return String(value || "")
+      .normalize("NFKC")
       .toLowerCase()
       .replace(/[\u064A]/g, "ی")
       .replace(/[\u0643]/g, "ک")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[\u200C\u200D]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function matchesText(haystack, query) {
+    if (!query) return true;
+    const text = normalize(haystack);
+    return query.split(" ").filter(Boolean).every(token => text.includes(token));
   }
 
   function updateUrl() {
@@ -54,7 +62,7 @@ if (grid) {
     let visible = 0;
 
     for (const card of cards) {
-      const matchesQuery = !query || normalize(card.dataset.search).includes(query);
+      const matchesQuery = matchesText(card.dataset.search, query);
       const matchesGenre = !state.genre || card.dataset.genre === state.genre;
       const matchesArtist = !state.artist || card.dataset.artist === state.artist;
       const show = matchesQuery && matchesGenre && matchesArtist;
@@ -84,13 +92,6 @@ if (grid) {
   }
 
   function syncControls() {
-  if (searchInput) searchInput.value = state.q;
-  if (headerSearch) headerSearch.value = state.q;
-  if (artistSelect) artistSelect.value = state.artist;
-  if (sortSelect) sortSelect.value = state.sort;
-  const radios = filterForm?.querySelectorAll('input[name="genre"]') || [];
-  for (const radio of radios) radio.checked = radio.value === state.genre;
-}
     if (searchInput) searchInput.value = state.q;
     if (artistSelect) artistSelect.value = state.artist;
     if (sortSelect) sortSelect.value = state.sort;
@@ -100,14 +101,6 @@ if (grid) {
 
   searchInput?.addEventListener("input", () => {
     state.q = searchInput.value;
-    apply();
-  });
-
-  // Live header search synchronization
-  headerSearch?.addEventListener("input", () => {
-    state.q = headerSearch.value;
-    // Keep the sidebar search input in sync
-    if (searchInput) searchInput.value = headerSearch.value;
     apply();
   });
 

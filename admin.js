@@ -19,6 +19,7 @@ let successFocus = null;
 let savedOverflow = null;
 
 const $ = (id) => document.getElementById(id);
+const isMissingSession = (error) => error?.name === "AuthSessionMissingError" || /auth session missing/i.test(error?.message || "");
 const sameId = (a, b) => a != null && b != null && String(a) === String(b);
 const number = (v) => new Intl.NumberFormat("fa-IR").format(v);
 function money(v) { return `${number(Math.round(Number(v) || 0))} تومان`; }
@@ -33,10 +34,10 @@ function date(v) {
     return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "long", day: "numeric" }).format(d);
 }
 function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
-function statusLabel(s) { return ({ pending: "PENDING", confirmed: "CONFIRMED", processing: "PROCESSING", shipped: "SHIPPED", delivered: "DELIVERED", cancelled: "CANCELLED" }[s] || String(s || "").toUpperCase()); }
-function paymentLabel(s) { return ({ unpaid: "UNPAID", pending: "در انتظار بررسی", paid: "تأیید شده", failed: "رد شده", cancelled: "لغو شده", refunded: "مرجوع شده" }[s] || s || "—"); }
+function statusLabel(s) { return ({ pending: "در انتظار", confirmed: "تایید شده", processing: "در حال پردازش", shipped: "ارسال شده", delivered: "تحویل شده", cancelled: "لغو شده" }[s] || String(s || "").toUpperCase()); }
+function paymentLabel(s) { return ({ unpaid: "پرداخت نشده", pending: "در انتظار بررسی", paid: "تأیید شده", failed: "رد شده", cancelled: "لغو شده", refunded: "مرجوع شده" }[s] || s || "—"); }
 function adminError(message) {
-    if (typeof window.showError === "function") window.showError(message || "خطایی رخ داد.", "Admin Error");
+    if (typeof window.showError === "function") window.showError(message || "خطایی رخ داد.", "خطای مدیریت");
     else window.alert(message || "خطایی رخ داد.");
 }
 function syncModalState() {
@@ -74,7 +75,10 @@ function closeSuccess() {
 }
 async function getUser() {
     const { data, error } = await supabase.auth.getUser();
-    if (error) throw error;
+    if (error) {
+        if (isMissingSession(error)) return null;
+        throw error;
+    }
     return data?.user || null;
 }
 async function isAdmin() {
@@ -132,7 +136,7 @@ function renderOrders() {
     list.forEach(o => {
         const p = paymentFor(o.id), s = String(o.status || "pending").toLowerCase(), el = document.createElement("article");
         el.className = "admin-order-item";
-        el.innerHTML = `<div class="admin-order-main"><strong class="admin-order-id">ORDER #${esc(o.id)}</strong><span class="admin-customer">${esc(o.shipping_name || "Unknown customer")}</span><span class="admin-order-date">${date(o.created_at)}</span></div><div class="admin-order-right"><strong class="admin-order-total">${money(o.total)}</strong><span class="admin-status ${esc(s)}">${esc(statusLabel(s))}</span>${p?.gateway === "card_to_card" && p.status === "pending" ? `<span class="admin-payment-pending">رسید در انتظار بررسی</span>` : `<span class="admin-payment-state">${esc(paymentLabel(paymentStatus(o)))}</span>`}<button type="button" class="admin-view-button" data-order-id="${esc(o.id)}" aria-label="View order ${esc(o.id)}">VIEW</button></div>`;
+        el.innerHTML = `<div class="admin-order-main"><strong class="admin-order-id">سفارش #${esc(o.id)}</strong><span class="admin-customer">${esc(o.shipping_name || "مشتری بدون نام")}</span><span class="admin-order-date">${date(o.created_at)}</span></div><div class="admin-order-right"><strong class="admin-order-total">${money(o.total)}</strong><span class="admin-status ${esc(s)}">${esc(statusLabel(s))}</span>${p?.gateway === "card_to_card" && p.status === "pending" ? `<span class="admin-payment-pending">رسید در انتظار بررسی</span>` : `<span class="admin-payment-state">${esc(paymentLabel(paymentStatus(o)))}</span>`}<button type="button" class="admin-view-button" data-order-id="${esc(o.id)}" aria-label="مشاهده سفارش ${esc(o.id)}">مشاهده</button></div>`;
         box.appendChild(el);
     });
 }
@@ -147,7 +151,7 @@ function syncControls() {
 async function receiptUrl(path) {
     const { data, error } = await supabase.storage.from("payment_receipts").createSignedUrl(path, 600);
     if (error) throw error;
-    if (!data?.signedUrl) throw new Error("Receipt URL unavailable");
+    if (!data?.signedUrl) throw new Error("لینک رسید در دسترس نیست");
     return data.signedUrl;
 }
 async function renderPaymentSection(order) {
@@ -158,32 +162,32 @@ async function renderPaymentSection(order) {
     section.className = "admin-detail-section";
     const payment = paymentFor(order.id);
     const active = () => version === paymentVersion && sameId(selectedOrderId, order.id) && !$("adminOrderModal").hidden && section.isConnected;
-    section.innerHTML = `<div class="admin-detail-title">PAYMENT REVIEW</div><div class="admin-payment-panel"></div>`;
+    section.innerHTML = `<div class="admin-detail-title">بررسی پرداخت</div><div class="admin-payment-panel"></div>`;
     $("adminModalItems").closest("section").after(section);
     const panel = section.querySelector(".admin-payment-panel");
     if (!payment) {
-        panel.innerHTML = `<div class="admin-payment-empty"><strong>NO LOADED PAYMENT</strong><span>No payment record was returned for this order.</span></div>`;
+        panel.innerHTML = `<div class="admin-payment-empty"><strong>پرداختی بارگذاری نشده</strong><span>برای این سفارش رکورد پرداختی برنگشت.</span></div>`;
         return;
     }
-    panel.innerHTML = `<div class="admin-payment-grid"><div><span>METHOD</span><strong>${esc(payment.gateway || "unknown")}</strong></div><div><span>AMOUNT</span><strong>${money(payment.amount)}</strong></div><div><span>STATUS</span><strong>${esc(paymentLabel(payment.status))}</strong></div><div><span>CREATED</span><strong>${datetime(payment.created_at)}</strong></div></div><div id="adminReceiptArea" class="admin-receipt-area"></div>`;
+    panel.innerHTML = `<div class="admin-payment-grid"><div><span>روش</span><strong>${esc(payment.gateway || "نامشخص")}</strong></div><div><span>مبلغ</span><strong>${money(payment.amount)}</strong></div><div><span>وضعیت</span><strong>${esc(paymentLabel(payment.status))}</strong></div><div><span>تاریخ</span><strong>${datetime(payment.created_at)}</strong></div></div><div id="adminReceiptArea" class="admin-receipt-area"></div>`;
     const area = section.querySelector("#adminReceiptArea");
     if (payment.gateway !== "card_to_card") {
-        area.innerHTML = `<div class="admin-payment-note">درگاه: ${esc(payment.gateway || "unknown")}</div>`;
+        area.innerHTML = `<div class="admin-payment-note">درگاه: ${esc(payment.gateway || "نامشخص")}</div>`;
         return;
     }
     if (payment.receipt_path) {
-        area.textContent = "Loading receipt…";
+        area.textContent = "در حال بارگذاری رسید…";
         try {
             const url = await receiptUrl(payment.receipt_path);
             if (!active()) return;
-            area.innerHTML = `<div class="admin-receipt-heading"><span>PAYMENT RECEIPT</span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="admin-receipt-link">OPEN FULL SIZE ↗</a></div><div class="admin-receipt-frame"><img src="${esc(url)}" alt="Payment receipt" class="admin-receipt-image"></div>`;
+            area.innerHTML = `<div class="admin-receipt-heading"><span>رسید پرداخت</span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="admin-receipt-link">مشاهده اندازه کامل ↗</a></div><div class="admin-receipt-frame"><img src="${esc(url)}" alt="رسید پرداخت" class="admin-receipt-image"></div>`;
             area.querySelector("img").addEventListener("error", () => {
-                if (active()) adminError("Receipt image could not be displayed. Try opening it full size or refresh.");
+                if (active()) adminError("تصویر رسید نمایش داده نشد. آن را در اندازه کامل باز کن یا صفحه را دوباره بارگذاری کن.");
             }, { once: true });
         } catch {
             if (!active()) return;
             area.innerHTML = `<div class="admin-payment-note">امکان دریافت رسید وجود ندارد.</div>`;
-            adminError("Receipt could not be loaded. Refresh to try again.");
+            adminError("رسید بارگذاری نشد. برای تلاش دوباره صفحه را تازه کن.");
         }
     } else {
         area.innerHTML = `<div class="admin-payment-note">کاربر هنوز رسیدی ارسال نکرده است.</div>`;
@@ -192,7 +196,7 @@ async function renderPaymentSection(order) {
     if (payment.admin_note) {
         const note = document.createElement("div");
         note.className = "admin-receipt-note";
-        note.textContent = `ADMIN NOTE: ${payment.admin_note}`;
+        note.textContent = `یادداشت مدیر: ${payment.admin_note}`;
         area.appendChild(note);
     }
     if (payment.status === "pending") {
@@ -214,7 +218,7 @@ async function showOrder(id, focus = true) {
         if ($("adminOrderModal").hidden) orderFocus = document.activeElement;
     }
     selectedOrderId = order.id;
-    $("adminModalOrderTitle").textContent = `ORDER #${order.id}`;
+    $("adminModalOrderTitle").textContent = `سفارش #${order.id}`;
     const s = String(order.status || "pending").toLowerCase();
     $("adminModalStatus").textContent = statusLabel(s);
     $("adminModalStatus").className = `admin-status ${s}`;
@@ -224,7 +228,7 @@ async function showOrder(id, focus = true) {
     $("adminCustomerPostalCode").textContent = order.postal_code || "—";
     $("adminCustomerAddress").textContent = order.shipping_address || "—";
     const items = orderItems.filter(i => sameId(i.order_id, order.id));
-    $("adminModalItems").innerHTML = items.length ? items.map(i => `<div class="admin-modal-item"><div><div class="admin-modal-item-name">${esc(i.product_name)}</div><div class="admin-modal-item-meta">${i.sku ? `SKU: ${esc(i.sku)} · ` : ""}${money(i.unit_price)}</div></div><span class="admin-modal-item-quantity">×${number(i.quantity)}</span><strong class="admin-modal-item-total">${money(i.total_price)}</strong></div>`).join("") : "<p>NO LOADED ITEMS</p>";
+    $("adminModalItems").innerHTML = items.length ? items.map(i => `<div class="admin-modal-item"><div><div class="admin-modal-item-name">${esc(i.product_name)}</div><div class="admin-modal-item-meta">${i.sku ? `کد: ${esc(i.sku)} · ` : ""}${money(i.unit_price)}</div></div><span class="admin-modal-item-quantity">×${number(i.quantity)}</span><strong class="admin-modal-item-total">${money(i.total_price)}</strong></div>`).join("") : "<p>قلمی بارگذاری نشده</p>";
     $("adminModalSubtotal").textContent = money(order.subtotal);
     $("adminModalShipping").textContent = money(order.shipping);
     $("adminModalTax").textContent = money(order.tax);
@@ -253,24 +257,24 @@ function reviewablePayment(id) {
 }
 async function approvePayment(id) {
     if (!reviewablePayment(id)) return;
-    await mutate("admin_confirm_card_payment", { p_payment_id: id }, "Payment approved");
+    await mutate("admin_confirm_card_payment", { p_payment_id: id }, "پرداخت تأیید شد");
 }
 async function rejectPayment(id) {
     if (!reviewablePayment(id)) return;
     const note = window.prompt("دلیل رد پرداخت را وارد کنید (اختیاری):", "");
     if (note === null) return;
-    await mutate("admin_reject_card_payment", { p_payment_id: id, p_admin_note: note || null }, "Payment rejected");
+    await mutate("admin_reject_card_payment", { p_payment_id: id, p_admin_note: note || null }, "پرداخت رد شد");
 }
 async function updateStatus() {
     if (!canMutate()) return;
     const status = $("adminStatusSelect").value;
     if (!["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"].includes(status)) {
-        adminError("Choose a valid order status.");
+        adminError("یک وضعیت معتبر برای سفارش انتخاب کن.");
         return;
     }
     const order = orders.find(o => sameId(o.id, selectedOrderId));
     if (order?.status === status) return;
-    await mutate("admin_update_order_status", { p_order_id: selectedOrderId, p_status: status }, "Order status updated");
+    await mutate("admin_update_order_status", { p_order_id: selectedOrderId, p_status: status }, "وضعیت سفارش به‌روزرسانی شد");
 }
 async function mutate(rpc, params, message) {
     if (!canMutate()) return;
@@ -283,19 +287,19 @@ async function mutate(rpc, params, message) {
         const { data, error } = await supabase.rpc(rpc, params);
         if (session !== sessionVersion) return;
         if (error) throw error;
-        if (data !== true) throw new Error("The update was not confirmed.");
+        if (data !== true) throw new Error("به‌روزرسانی تأیید نشد.");
         const refreshed = await refresh(true);
         if (session !== sessionVersion) return;
         if (!refreshed) {
-            adminError(`${message} for order #${id}, but reloading failed. Refresh before making another change.`);
+            adminError(`${message} برای سفارش #${id}، اما بارگذاری دوباره انجام نشد. پیش از تغییر بعدی، صفحه را تازه کن.`);
             return;
         }
-        if (selection === selectionVersion && sameId(id, selectedOrderId)) success(`${message} for order #${id}.`);
-        else if (typeof window.showSuccess === "function") window.showSuccess(`${message} for order #${id}.`, "Admin");
+        if (selection === selectionVersion && sameId(id, selectedOrderId)) success(`${message} برای سفارش #${id}.`);
+        else if (typeof window.showSuccess === "function") window.showSuccess(`${message} برای سفارش #${id}.`, "مدیریت");
     } catch (e) {
         if (session === sessionVersion) {
-            $("adminLoadState").textContent = "Update not confirmed. Refresh loaded data before trying again.";
-            adminError(`${e?.message || "Update failed."} Refresh before trying again.`);
+            $("adminLoadState").textContent = "به‌روزرسانی تأیید نشد. پیش از تلاش دوباره، داده‌ها را تازه کن.";
+            adminError(`${e?.message || "به‌روزرسانی انجام نشد."} پیش از تلاش دوباره صفحه را تازه کن.`);
         }
     } finally {
         mutating = false;
@@ -309,7 +313,7 @@ async function refresh(afterMutation = false) {
     dataFresh = false;
     paymentVersion++;
     syncControls();
-    $("adminLoadState").textContent = "Loading orders, items and payments…";
+    $("adminLoadState").textContent = "در حال بارگذاری سفارش‌ها، اقلام و پرداخت‌ها…";
     try {
         const loadedOrders = await loadOrders();
         if (version !== refreshVersion || !authorized) return false;
@@ -321,7 +325,7 @@ async function refresh(afterMutation = false) {
         dataFresh = true;
         renderStats();
         renderOrders();
-        $("adminLoadState").textContent = `${number(orders.length)} orders loaded. Counts and filters cover loaded data only.`;
+        $("adminLoadState").textContent = `${number(orders.length)} سفارش بارگذاری شد. شمارش‌ها و فیلترها فقط روی داده‌های بارگذاری‌شده اعمال می‌شوند.`;
         if (selectedOrderId != null) {
             if (orders.some(o => sameId(o.id, selectedOrderId))) showOrder(selectedOrderId, false).catch(e => adminError(e?.message));
             else hideOrder();
@@ -329,8 +333,8 @@ async function refresh(afterMutation = false) {
         return true;
     } catch (e) {
         if (version === refreshVersion && authorized) {
-            $("adminLoadState").textContent = "Reload failed. Displayed data may be outdated. Use Refresh to retry; changes are disabled.";
-            if (!afterMutation) adminError(e?.message || "Orders could not be loaded.");
+            $("adminLoadState").textContent = "بارگذاری دوباره ناموفق بود. داده‌های نمایش‌داده‌شده ممکن است قدیمی باشند. با دکمه به‌روزرسانی دوباره تلاش کن؛ تغییرات غیرفعال است.";
+            if (!afterMutation) adminError(e?.message || "سفارش‌ها بارگذاری نشد.");
         }
         return false;
     } finally {
@@ -414,8 +418,8 @@ async function init() {
         if (session !== sessionVersion) return;
         if (!admin) {
             $("adminError").hidden = false;
-            $("adminErrorText").textContent = "این صفحه فقط برای Admin قابل دسترسی است.";
-            $("adminLoadState").textContent = "Admin access required.";
+            $("adminErrorText").textContent = "این صفحه فقط برای مدیر سایت قابل دسترسی است.";
+            $("adminLoadState").textContent = "دسترسی مدیر لازم است.";
             return;
         }
         authorized = true;
@@ -426,8 +430,8 @@ async function init() {
         $("adminContent").hidden = true;
         $("adminError").hidden = false;
         $("adminErrorText").textContent = "خطا در بررسی دسترسی پنل مدیریت.";
-        $("adminLoadState").textContent = "Access check failed. Reload the page to retry.";
-        adminError(e?.message || "Admin access check failed.");
+        $("adminLoadState").textContent = "بررسی دسترسی ناموفق بود. صفحه را دوباره بارگذاری کن.";
+        adminError(e?.message || "بررسی دسترسی مدیر ناموفق بود.");
     }
 }
 setup();

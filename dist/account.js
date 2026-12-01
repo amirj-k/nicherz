@@ -58,7 +58,7 @@ async function saveProfile(event) {
   if (!currentUser || !saveProfileBtn) return;
   saveProfileBtn.disabled = true;
   const saveText = saveProfileBtn.querySelector(".save-text");
-  if (saveText) saveText.textContent = "SAVING...";
+  if (saveText) saveText.textContent = "در حال ذخیره…";
   try {
     const { error } = await supabase.from("profiles").update({
       id: currentUser.id,
@@ -74,7 +74,7 @@ async function saveProfile(event) {
     showProfileError(error?.message || "ذخیره اطلاعات انجام نشد.");
   } finally {
     saveProfileBtn.disabled = false;
-    if (saveText) saveText.textContent = "SAVE CHANGES";
+    if (saveText) saveText.textContent = "ذخیره تغییرات";
   }
 }
 
@@ -120,7 +120,13 @@ async function initAccount() {
   showLoading();
   try {
     const { data: { user }, error } = await supabase.auth.getUser();
-    if (error) throw error;
+    if (error) {
+      if (error?.name === "AuthSessionMissingError" || /auth session missing/i.test(error?.message || "")) {
+        window.location.href = "/login?redirect=/account";
+        return;
+      }
+      throw error;
+    }
     currentUser = user || null;
     if (!currentUser) {
       window.location.href = "/login?redirect=/account";

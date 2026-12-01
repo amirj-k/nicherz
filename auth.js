@@ -14,7 +14,7 @@ function destinationFromRedirect() {
   const raw = (new URLSearchParams(window.location.search).get("redirect") || "").trim();
   if (!raw) return "/shop";
   const key = raw.replace(/\.html$/i, "").replace(/^\/+/, "").split(/[?#]/)[0].toLowerCase();
-  if (key === "checkout") return "/cart";
+  if (key === "checkout") return "/checkout";
   if (key === "customcheckout") return "/checkout?custom=1";
   const allowed = {
     cart: "/cart",
@@ -34,7 +34,7 @@ function destinationFromRedirect() {
 function setLoading(loading, text) {
   if (!button) return;
   button.disabled = loading;
-  button.textContent = loading ? text : (button.id === "loginBtn" ? "ENTER ARCHIVE" : "CREATE ACCOUNT");
+  button.textContent = loading ? text : (button.id === "loginBtn" ? "ورود" : "ساخت حساب");
 }
 
 if (form?.id === "loginForm") {
@@ -45,7 +45,7 @@ if (form?.id === "loginForm") {
     const password = document.getElementById("password").value;
 
     showMessage("");
-    setLoading(true, "ENTERING...");
+    setLoading(true, "در حال ورود…");
 
     const { error } = await supabase.auth.signInWithPassword({ email, password });
 
@@ -56,7 +56,7 @@ if (form?.id === "loginForm") {
       return;
     }
 
-    showMessage("Welcome back. Redirecting...", "success");
+    showMessage("خوش برگشتی. در حال انتقال…", "success");
     window.location.href = destinationFromRedirect();
   });
 }
@@ -70,17 +70,17 @@ if (form?.id === "registerForm") {
     const confirmPassword = document.getElementById("confirmPassword").value;
 
     if (password !== confirmPassword) {
-      showMessage("Passwords do not match.", "error");
+      showMessage("رمزهای عبور یکسان نیستند.", "error");
       return;
     }
 
     if (password.length < 6) {
-      showMessage("Password must be at least 6 characters.", "error");
+      showMessage("رمز عبور باید حداقل ۶ کاراکتر باشد.", "error");
       return;
     }
 
     showMessage("");
-    setLoading(true, "CREATING...");
+    setLoading(true, "در حال ساخت حساب…");
 
     const { data, error } = await supabase.auth.signUp({ email, password });
 
@@ -92,13 +92,13 @@ if (form?.id === "registerForm") {
     }
 
     if (data.session) {
-      showMessage("Account created. Redirecting...", "success");
+      showMessage("حساب ساخته شد. در حال انتقال…", "success");
       window.location.href = destinationFromRedirect();
 
       return;
     }
 
-    showMessage("Account created. Check your email to confirm your account.", "success");
+    showMessage("حساب ساخته شد. ایمیلت را برای تأیید حساب بررسی کن.", "success");
     form.reset();
     setLoading(false);
   });

@@ -8,6 +8,18 @@
 > the files in this folder unless phrased as "expected", "verify", or "unknown" (mostly live-DB internals
 > that can't be read from this repo, such as RPC bodies and RLS policies).
 
+> **2026-11 rebuild update:** The public storefront and legacy account/cart/checkout/admin pages now use
+> one build-time RTL shell (`scripts/shell.mjs` + `nicherz.css`), `<html lang="fa-IR" dir="rtl">`, and a
+> generated `search-index.json` for instant header search. `header-auth.js` now only syncs auth links and
+> the cart counter; it no longer rebuilds the header/footer. The catalog is built from `data/albums.json`
+> and the 53-album dataset, with optional DB metadata columns from `album-metadata.sql`. Treat older
+> statements below about `lang="en"` and runtime header rewriting as historical.
+>
+> **Mobile pass (2026-12):** the header search panel is constrained to the viewport (fixed, 12px insets
+> below 560px), the mobile nav wraps/centers below 620px instead of clipping, and `color-scheme: dark`
+> keeps native radios/selects on-theme. Audited at 320/390/768 across all public routes: no page-level
+> horizontal overflow. The only intentional overflow is the horizontal album track on blog posts.
+
 ---
 
 ## At a glance

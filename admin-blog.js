@@ -137,7 +137,7 @@ function showBlogMessage(
     type === "error" &&
     typeof window.showError === "function"
   ) {
-    window.showError(message, "Blog Error");
+    window.showError(message, "خطای وبلاگ");
 
     return;
   }
@@ -146,7 +146,7 @@ function showBlogMessage(
     type === "success" &&
     typeof window.showSuccess === "function"
   ) {
-    window.showSuccess(message, "✓ Blog");
+    window.showSuccess(message, "✓ وبلاگ");
 
     return;
   }
@@ -167,10 +167,15 @@ async function getCurrentUser() {
   } = await supabase.auth.getUser();
 
   if (error) {
-    console.error(
-      "Blog admin auth check failed:",
-      error
-    );
+    if (
+      error?.name !== "AuthSessionMissingError" &&
+      !/auth session missing/i.test(error?.message || "")
+    ) {
+      console.error(
+        "Blog admin auth check failed:",
+        error
+      );
+    }
 
     return null;
   }
@@ -281,11 +286,11 @@ function buildBlogSection() {
 
       <div>
         <h2>
-          BLOG MANAGEMENT
+          مدیریت وبلاگ
         </h2>
 
         <p>
-          MANAGE BLOG PAGES AND SEO SETTINGS
+          مدیریت نوشته‌ها و تنظیمات سئو
         </p>
       </div>
 
@@ -295,7 +300,7 @@ function buildBlogSection() {
           id="adminBlogSearch"
           class="admin-blog-search"
           type="search"
-          placeholder="SEARCH POSTS..."
+          placeholder="جستجوی نوشته…"
           autocomplete="off"
         >
 
@@ -304,7 +309,7 @@ function buildBlogSection() {
           class="admin-blog-add-button"
           type="button"
         >
-          + ADD POST
+          + نوشته جدید
         </button>
 
       </div>
@@ -321,7 +326,7 @@ function buildBlogSection() {
       class="admin-blog-empty"
       hidden
     >
-      NO POSTS FOUND
+      نوشته‌ای پیدا نشد
     </div>
   `;
 
@@ -396,11 +401,11 @@ function buildEditorModal() {
       <div class="admin-blog-editor-header">
 
         <div class="admin-blog-editor-kicker">
-          BLOG MANAGEMENT
+          مدیریت وبلاگ
         </div>
 
         <h2 id="adminBlogFormTitle">
-          ADD POST
+          نوشته جدید
         </h2>
 
       </div>
@@ -415,7 +420,7 @@ function buildEditorModal() {
         <div class="admin-blog-form-field">
 
           <label for="adminBlogTitle">
-            POST TITLE (INTERNAL)
+            عنوان داخلی نوشته
           </label>
 
           <input
@@ -432,7 +437,7 @@ function buildEditorModal() {
         <div class="admin-blog-form-field">
 
           <label for="adminBlogH1">
-            PAGE H1 *
+            تیتر اصلی صفحه *
           </label>
 
           <input
@@ -440,7 +445,7 @@ function buildEditorModal() {
             name="h1"
             required
             maxlength="160"
-            placeholder="The single <h1> of the page"
+            placeholder="تیتر اصلی یکتای صفحه"
           >
 
         </div>
@@ -450,14 +455,14 @@ function buildEditorModal() {
         <div class="admin-blog-form-field">
 
           <label for="adminBlogSlug">
-            SLUG *
+            اسلاگ *
           </label>
 
           <input
             id="adminBlogSlug"
             name="slug"
             maxlength="180"
-            placeholder="best-metal-jewelry-2026"
+            placeholder="best-metal-albums-2026"
           >
 
           <p
@@ -467,19 +472,19 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- FOCUS KEYWORD -->
+        <!-- کلمه کلیدی اصلی -->
 
         <div class="admin-blog-form-field">
 
           <label for="adminBlogFocusKeyword">
-            FOCUS KEYWORD
+            کلمه کلیدی اصلی
           </label>
 
           <input
             id="adminBlogFocusKeyword"
             name="focus_keyword"
             maxlength="120"
-            placeholder="metal jewelry"
+            placeholder="آلبوم متال"
           >
 
         </div>
@@ -489,7 +494,7 @@ function buildEditorModal() {
         <div class="admin-blog-form-field">
 
           <label for="adminBlogMetaTitle">
-            META TITLE (TITLE TAG)
+            عنوان متا (تگ عنوان)
           </label>
 
           <input
@@ -505,12 +510,12 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- META DESCRIPTION -->
+        <!-- توضیحات متا -->
 
         <div class="admin-blog-form-field">
 
           <label for="adminBlogMetaDescription">
-            META DESCRIPTION
+            توضیحات متا
           </label>
 
           <textarea
@@ -531,7 +536,7 @@ function buildEditorModal() {
         <div class="admin-blog-form-field full">
 
           <label for="adminBlogCanonical">
-            CANONICAL URL (OPTIONAL)
+            آدرس کانونیکال (اختیاری)
           </label>
 
           <input
@@ -543,68 +548,68 @@ function buildEditorModal() {
 
         </div>
 
-        <!-- CONTENT -->
+        <!-- محتوا -->
 
         <div class="admin-blog-form-field full">
 
           <label for="adminBlogContent">
-            CONTENT
+            محتوا
           </label>
 
           <div
             id="adminBlogToolbar"
             class="admin-blog-toolbar"
             role="toolbar"
-            aria-label="Markdown formatting"
+            aria-label="قالب‌بندی مارک‌داون"
           >
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="h2"
-              title="Heading 2 — renders as <h2> on the blog"
+              title="تیتر ۲ — در وبلاگ به‌صورت <h2> نمایش داده می‌شود"
             >H2</button>
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="h3"
-              title="Heading 3 — renders as <h3> on the blog"
+              title="تیتر ۳ — در وبلاگ به‌صورت <h3> نمایش داده می‌شود"
             >H3</button>
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="bold"
-              title="Bold"
+              title="ضخیم"
             >B</button>
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="italic"
-              title="Italic"
+              title="مورب"
             >I</button>
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="list"
-              title="Bullet list"
+              title="فهرست نقطه‌ای"
             >•</button>
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="quote"
-              title="Blockquote"
+              title="نقل‌قول"
             >Q</button>
 
             <button
               type="button"
               class="admin-blog-tool"
               data-blog-tool="link"
-              title="Insert link"
+              title="افزودن لینک"
             >A</button>
 
             <span class="admin-blog-toolbar-spacer"></span>
@@ -614,7 +619,7 @@ function buildEditorModal() {
               id="adminBlogPreviewToggle"
               class="admin-blog-tool admin-blog-tool-check"
               aria-pressed="false"
-            >LIVE PREVIEW</button>
+            >پیش‌نمایش زنده</button>
 
           </div>
 
@@ -627,7 +632,7 @@ function buildEditorModal() {
           ></textarea>
 
           <p class="admin-blog-content-guide">
-            # or ## TITLE (bold H2) &nbsp;·&nbsp; ### SUB-TITLE (H3) &nbsp;·&nbsp; **bold** &nbsp;·&nbsp; *italic* &nbsp;·&nbsp; - list &nbsp;·&nbsp; &gt; quote &nbsp;·&nbsp; [text](https://link) &nbsp;·&nbsp; --- separator — space after the # is optional, and every title marker renders as a real bold &lt;h2&gt; / &lt;h3&gt; on the blog automatically.
+            # یا ## برای تیتر (H2 ضخیم) &nbsp;·&nbsp; ### برای زیرتیتر (H3) &nbsp;·&nbsp; **ضخیم** &nbsp;·&nbsp; *مورب* &nbsp;·&nbsp; - فهرست &nbsp;·&nbsp; &gt; نقل‌قول &nbsp;·&nbsp; [متن](https://link) &nbsp;·&nbsp; --- جداکننده — فاصله بعد از # اختیاری است و هر نشانه تیتر به‌صورت خودکار به &lt;h2&gt; / &lt;h3&gt; واقعی تبدیل می‌شود.
           </p>
 
           <div
@@ -645,14 +650,14 @@ function buildEditorModal() {
         <div class="admin-blog-form-field full">
 
           <label for="adminBlogTags">
-            TAGS (COMMA SEPARATED)
+            برچسب‌ها (با کاما جدا شود)
           </label>
 
           <input
             id="adminBlogTags"
             name="tags"
             maxlength="300"
-            placeholder="metal jewelry, silver plaque, custom design"
+            placeholder="آلبوم متال، آلبوم فیزیکی، خرید آلبوم"
           >
 
         </div>
@@ -665,17 +670,17 @@ function buildEditorModal() {
         >
 
           <span id="adminBlogCoverPreviewText">
-            NO COVER IMAGE SELECTED
+            تصویر کاور انتخاب نشده
           </span>
 
         </div>
 
-        <!-- COVER IMAGE -->
+        <!-- تصویر کاور -->
 
         <div class="admin-blog-form-field">
 
           <label for="adminBlogCover">
-            COVER IMAGE
+            تصویر کاور
           </label>
 
           <input
@@ -692,14 +697,14 @@ function buildEditorModal() {
         <div class="admin-blog-form-field">
 
           <label for="adminBlogCoverAlt">
-            COVER IMAGE ALT TEXT
+            متن جایگزین تصویر کاور
           </label>
 
           <input
             id="adminBlogCoverAlt"
             name="cover_image_alt"
             maxlength="160"
-            placeholder="Describe the image for SEO and a11y"
+            placeholder="توضیح تصویر برای سئو و دسترس‌پذیری"
           >
 
         </div>
@@ -709,7 +714,7 @@ function buildEditorModal() {
         <div class="admin-blog-serp">
 
           <p class="admin-blog-serp-label">
-            SEARCH PREVIEW (GOOGLE)
+            پیش‌نمایش جستجوی گوگل
           </p>
 
           <p
@@ -734,7 +739,7 @@ function buildEditorModal() {
         <div class="admin-blog-form-switch">
 
           <span>
-            POST PUBLISHED / VISIBLE ON THE BLOG
+            انتشار نوشته / نمایش در وبلاگ
           </span>
 
           <label class="admin-blog-toggle">
@@ -762,7 +767,7 @@ function buildEditorModal() {
             type="button"
             class="admin-blog-form-cancel"
           >
-            CANCEL
+            انصراف
           </button>
 
           <button
@@ -770,7 +775,7 @@ function buildEditorModal() {
             type="submit"
             class="admin-blog-form-submit"
           >
-            SAVE POST
+            ذخیره نوشته
           </button>
 
         </div>
@@ -922,7 +927,7 @@ function updateSlugHint() {
 
   blogSlugHint.textContent = slug
     ? `URL: ${SITE_ORIGIN}/blog/${slug}`
-    : `URL: ${SITE_ORIGIN}/blog/your-slug`;
+    : `URL: ${SITE_ORIGIN}/blog/نام-نوشته`;
 }
 
 function updateCounter(
@@ -938,7 +943,7 @@ function updateCounter(
     countCharacters(value);
 
   element.textContent =
-    `${length} / ${guide} CHARS`;
+    `${length} / ${guide} کاراکتر`;
 
   element.classList.toggle(
     "over",
@@ -983,13 +988,13 @@ function updateSerpPreview() {
 
   if (blogSerpTitle) {
     blogSerpTitle.textContent =
-      metaTitle || h1 || "Meta title…";
+      metaTitle || h1 || "عنوان متا…";
   }
 
   if (blogSerpDesc) {
     blogSerpDesc.textContent =
       metaDescription ||
-      "Meta description…";
+      "توضیحات متا…";
   }
 
   updateCounter(
@@ -1040,7 +1045,7 @@ function handleEditorInput(event) {
 }
 
 /* =========================================================
-   CONTENT FORMATTING (markdown toolbar + live preview)
+   ابزار قالب‌بندی محتوا (markdown toolbar + live preview)
 
    The preview mirrors the exact safe-subset markdown the
    build script renders (`renderMarkdown` in
@@ -1137,8 +1142,8 @@ function setBlogPreviewMode(enabled) {
     );
 
     blogPreviewToggle.textContent = isPreviewMode
-      ? "WRITE"
-      : "LIVE PREVIEW";
+      ? "نوشتن"
+      : "پیش‌نمایش زنده";
   }
 
   refreshBlogContentPreview();
@@ -1281,7 +1286,7 @@ function applyBlogTool(action) {
 }
 
 /* =========================================================
-   COVER IMAGE PREVIEW
+   تصویر کاور PREVIEW
    ========================================================= */
 
 function showCoverPreview(src) {
@@ -1307,7 +1312,7 @@ function resetCoverPreview() {
 
   blogCoverPreview.innerHTML = `
     <span id="adminBlogCoverPreviewText">
-      NO COVER IMAGE SELECTED
+      تصویر کاور انتخاب نشده
     </span>
   `;
 
@@ -1358,7 +1363,7 @@ function resetEditor() {
 
   if (blogSubmitButton) {
     blogSubmitButton.textContent =
-      "SAVE POST";
+      "ذخیره نوشته";
   }
 }
 
@@ -1370,12 +1375,12 @@ function openBlogEditor(postId = null) {
   resetEditor();
 
   /* =====================================================
-     ADD POST
+     نوشته جدید
      ===================================================== */
 
   if (postId === null) {
     blogFormTitle.textContent =
-      "ADD POST";
+      "نوشته جدید";
 
     blogFormModal.hidden = false;
 
@@ -1388,7 +1393,7 @@ function openBlogEditor(postId = null) {
   }
 
   /* =====================================================
-     EDIT POST
+     ویرایش نوشته
      ===================================================== */
 
   const post = posts.find(
@@ -1399,7 +1404,7 @@ function openBlogEditor(postId = null) {
 
   if (!post) {
     showBlogMessage(
-      "Blog post not found.",
+      "نوشته پیدا نشد.",
       "error"
     );
 
@@ -1416,7 +1421,7 @@ function openBlogEditor(postId = null) {
   slugTouched = true;
 
   blogFormTitle.textContent =
-    "EDIT POST";
+    "ویرایش نوشته";
 
   blogForm.elements.title.value =
     post.title || "";
@@ -1537,7 +1542,7 @@ function getPostExcerpt(post) {
     return content.slice(0, 140);
   }
 
-  return "NO DESCRIPTION YET — ADD A META DESCRIPTION FOR SEO.";
+  return "NO DESCRIPTION YET — ADD A توضیحات متا FOR SEO.";
 }
 
 function renderPosts() {
@@ -1606,8 +1611,8 @@ function renderPosts() {
         >
           ${
             published
-              ? "PUBLISHED"
-              : "DRAFT"
+              ? "منتشر شده"
+              : "پیش‌نویس"
           }
         </span>
 
@@ -1639,7 +1644,7 @@ function renderPosts() {
 
           <div>
             <span>
-              UPDATED
+              آخرین به‌روزرسانی
             </span>
 
             <strong>
@@ -1651,13 +1656,13 @@ function renderPosts() {
 
           <div>
             <span>
-              META DESC
+              توضیحات متا
             </span>
 
             <strong>
               ${formatNumber(
                 descriptionLength
-              )} CHARS
+              )} کاراکتر
             </strong>
           </div>
 
@@ -1672,7 +1677,7 @@ function renderPosts() {
               post.id
             )}"
           >
-            EDIT
+            ویرایش
           </button>
 
           <button
@@ -1684,8 +1689,8 @@ function renderPosts() {
           >
             ${
               published
-                ? "UNPUBLISH"
-                : "PUBLISH"
+                ? "لغو انتشار"
+                : "انتشار"
             }
           </button>
 
@@ -1696,7 +1701,7 @@ function renderPosts() {
               post.id
             )}"
           >
-            DELETE
+            حذف
           </button>
 
         </div>
@@ -1778,8 +1783,8 @@ async function togglePostPublished(
 
     showBlogMessage(
       nextPublished
-        ? "Post published."
-        : "Post unpublished.",
+        ? "نوشته منتشر شد."
+        : "انتشار نوشته لغو شد.",
       "success"
     );
   } catch (error) {
@@ -1790,7 +1795,7 @@ async function togglePostPublished(
 
     showBlogMessage(
       error?.message ||
-        "Could not update publish state.",
+        "وضعیت انتشار به‌روزرسانی نشد.",
       "error"
     );
   }
@@ -1900,7 +1905,7 @@ async function deletePost(postId) {
     renderPosts();
 
     showBlogMessage(
-      "Post deleted.",
+      "نوشته حذف شد.",
       "success"
     );
   } catch (error) {
@@ -1911,7 +1916,7 @@ async function deletePost(postId) {
 
     showBlogMessage(
       error?.message ||
-        "Could not delete post.",
+        "نوشته حذف نشد.",
       "error"
     );
   }
@@ -1974,7 +1979,7 @@ async function uploadBlogCover(
 }
 
 /* =========================================================
-   SAVE POST
+   ذخیره نوشته
    ========================================================= */
 
 async function handleBlogSubmit(
@@ -2063,7 +2068,7 @@ async function handleBlogSubmit(
 
   if (!title) {
     showBlogMessage(
-      "Post title is required.",
+      "عنوان نوشته الزامی است.",
       "error"
     );
 
@@ -2072,7 +2077,7 @@ async function handleBlogSubmit(
 
   if (!h1) {
     showBlogMessage(
-      "Page H1 is required — every page needs exactly one H1.",
+      "تیتر اصلی صفحه الزامی است — هر صفحه باید دقیقاً یک تیتر اصلی داشته باشد.",
       "error"
     );
 
@@ -2081,7 +2086,7 @@ async function handleBlogSubmit(
 
   if (!slug) {
     showBlogMessage(
-      "A valid English slug is required.",
+      "یک اسلاگ انگلیسی معتبر لازم است.",
       "error"
     );
 
@@ -2090,7 +2095,7 @@ async function handleBlogSubmit(
 
   if (!SLUG_PATTERN.test(slug)) {
     showBlogMessage(
-      "The slug may only contain lowercase letters, numbers and hyphens.",
+      "اسلاگ فقط می‌تواند شامل حروف کوچک انگلیسی، عدد و خط تیره باشد.",
       "error"
     );
 
@@ -2121,7 +2126,7 @@ async function handleBlogSubmit(
     )
   ) {
     showBlogMessage(
-      "Canonical URL must start with http:// or https://.",
+      "آدرس کانونیکال باید با http:// یا https:// شروع شود.",
       "error"
     );
 
@@ -2130,7 +2135,7 @@ async function handleBlogSubmit(
 
   if (coverFile && !coverAlt) {
     showBlogMessage(
-      "Cover image alt text is required (image SEO and accessibility).",
+      "متن جایگزین تصویر کاور الزامی است (سئوی تصویر و دسترس‌پذیری).",
       "error"
     );
 
@@ -2143,7 +2148,7 @@ async function handleBlogSubmit(
     !coverAlt
   ) {
     showBlogMessage(
-      "Add cover image alt text before publishing this post.",
+      "پیش از انتشار، متن جایگزین تصویر کاور را وارد کن.",
       "error"
     );
 
@@ -2176,12 +2181,12 @@ async function handleBlogSubmit(
       true;
 
     blogSubmitButton.textContent =
-      "SAVING...";
+      "در حال ذخیره…";
   }
 
   const wasEditing =
     editingPostId !== null;
-  let saveStage = "post details";
+  let saveStage = "جزئیات نوشته";
   let saveComplete = false;
   const cleanupWarnings = [];
 
@@ -2255,7 +2260,7 @@ async function handleBlogSubmit(
       postId = data.id;
       editingPostId = postId;
       blogFormTitle.textContent =
-        "EDIT POST";
+        "ویرایش نوشته";
     }
 
     /* =====================================================
@@ -2279,7 +2284,7 @@ async function handleBlogSubmit(
 
       if (!data) {
         throw new Error(
-          "Post was not updated. Reload the page and check access."
+          "نوشته به‌روزرسانی نشد. صفحه را دوباره بارگذاری کن و دسترسی را بررسی کن."
         );
       }
     }
@@ -2287,11 +2292,11 @@ async function handleBlogSubmit(
     hasPartialPostSave = true;
 
     /* =====================================================
-       COVER IMAGE
+       تصویر کاور
        ===================================================== */
 
     if (coverFile) {
-      saveStage = "cover upload";
+      saveStage = "آپلود کاور";
 
       const uploaded =
         await uploadBlogCover(
@@ -2299,7 +2304,7 @@ async function handleBlogSubmit(
           coverFile
         );
 
-      saveStage = "cover record";
+      saveStage = "ثبت کاور";
 
       try {
         const {
@@ -2328,12 +2333,12 @@ async function handleBlogSubmit(
           );
         } catch (cleanupError) {
           cleanupWarnings.push(
-            `Uploaded cover retained at ${uploaded.storagePath}: ${cleanupError?.message || "unknown error"}.`
+            `کاور آپلودشده نگه داشته شد در ${uploaded.storagePath}: ${cleanupError?.message || "خطای نامشخص"}.`
           );
         }
 
         throw new Error(
-          `${error?.message || "Cover record could not be saved."} ${cleanupWarnings.join(" ")}`
+          `${error?.message || "رکورد تصویر کاور ذخیره نشد."} ${cleanupWarnings.join(" ")}`
         );
       }
 
@@ -2355,7 +2360,7 @@ async function handleBlogSubmit(
           );
         } catch (error) {
           cleanupWarnings.push(
-            `Old cover cleanup failed (${oldPath}): ${error?.message || "unknown error"}.`
+            `پاک‌سازی کاور قبلی ناموفق بود (${oldPath}): ${error?.message || "خطای نامشخص"}.`
           );
         }
       }
@@ -2367,7 +2372,7 @@ async function handleBlogSubmit(
 
     saveComplete = true;
     hasPartialPostSave = false;
-    saveStage = "post list refresh";
+    saveStage = "بازخوانی فهرست نوشته‌ها";
 
     await loadPosts();
 
@@ -2375,10 +2380,10 @@ async function handleBlogSubmit(
 
     showBlogMessage(
       cleanupWarnings.length
-        ? `Post saved. ${cleanupWarnings.join(" ")}`
+        ? `نوشته ذخیره شد. ${cleanupWarnings.join(" ")}`
         : wasEditing
-          ? "Post updated successfully."
-          : "Post created successfully.",
+          ? "نوشته با موفقیت به‌روزرسانی شد."
+          : "نوشته با موفقیت ساخته شد.",
       cleanupWarnings.length
         ? "error"
         : "success"
@@ -2391,13 +2396,13 @@ async function handleBlogSubmit(
 
     const message =
       saveComplete
-        ? "Post saved, but the post list refresh failed. Reload the page; no save retry is needed."
+        ? "نوشته ذخیره شد، اما بازخوانی فهرست نوشته‌ها ناموفق بود. صفحه را دوباره بارگذاری کن؛ نیازی به ذخیره دوباره نیست."
         : hasPartialPostSave
           ? `Partially saved post #${editingPostId}; ${saveStage} failed. Earlier changes remain saved. Retry in this editor to finish.`
-          : "Post details were not confirmed saved.";
+          : "ذخیره جزئیات نوشته تأیید نشد.";
 
     showBlogMessage(
-      `${message} ${error?.message || "Unknown error."} ${cleanupWarnings.join(" ")}`.trim(),
+      `${message} ${error?.message || "خطای نامشخص."} ${cleanupWarnings.join(" ")}`.trim(),
       "error"
     );
   } finally {
@@ -2411,8 +2416,8 @@ async function handleBlogSubmit(
     if (blogSubmitButton) {
       blogSubmitButton.textContent =
         editingPostId !== null
-          ? "SAVE CHANGES"
-          : "SAVE POST";
+          ? "ذخیره تغییرات"
+          : "ذخیره نوشته";
     }
 
     if (saveComplete) {

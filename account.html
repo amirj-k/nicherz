@@ -35,14 +35,17 @@
     </header>
     <main class="account-page">
         <section class="account-hero">
-            <h1 class="account-title">MY ACCOUNT</h1>
-            <p class="account-subtitle">YOUR NICHERZ PROFILE</p>
+            <div>
+                <h1 class="account-title">حساب کاربری</h1>
+                <p class="account-subtitle">پروفایل شما در NICHERZ</p>
+            </div>
+            <button type="button" id="logoutBtn" class="account-action-button">خروج از حساب</button>
         </section>
         <section id="accountError" class="account-error" hidden>
             <div class="account-error-icon">!</div>
-            <h2>SOMETHING WENT WRONG</h2>
-            <p id="accountErrorText">Unable to load your account.</p><button type="button" id="accountRetryBtn"
-                class="account-action-button">TRY AGAIN</button>
+            <h2>مشکلی پیش آمد</h2>
+            <p id="accountErrorText">حساب کاربری بارگذاری نشد.</p><button type="button" id="accountRetryBtn"
+                class="account-action-button">تلاش دوباره</button>
         </section>
         <section id="accountLoading" class="account-loading" lang="fa" dir="rtl" aria-live="polite">
             <div class="account-loader" aria-hidden="true"></div>
@@ -54,22 +57,22 @@
                     <div class="account-card-header">
                         <div class="account-section-number">01</div>
                         <div>
-                            <h2>PROFILE</h2>
-                            <p>PERSONAL INFORMATION</p>
+                            <h2>پروفایل</h2>
+                            <p>اطلاعات شخصی</p>
                         </div>
                     </div>
                     <form id="profileForm" class="profile-form" novalidate>
-                        <div class="account-field"><label>EMAIL</label><input id="accountEmail" type="email"
+                        <div class="account-field"><label>ایمیل</label><input id="accountEmail" type="email"
                                 readonly><small lang="fa">ایمیل حساب قابل تغییر نیست.</small></div>
-                        <div class="account-field"><label for="fullName">FULL NAME</label><input id="fullName"
+                        <div class="account-field"><label for="fullName">نام و نام خانوادگی</label><input id="fullName"
                                 name="fullName" type="text" autocomplete="name" maxlength="120"
                                 placeholder="نام و نام خانوادگی"></div>
-                        <div class="account-field"><label for="phone">PHONE NUMBER</label><input id="phone" name="phone"
+                        <div class="account-field"><label for="phone">شماره تماس</label><input id="phone" name="phone"
                                 type="tel" autocomplete="tel" maxlength="30" placeholder="09xxxxxxxxx"></div>
-                        <div class="account-field"><label for="address">ADDRESS</label><textarea id="address"
+                        <div class="account-field"><label for="address">آدرس</label><textarea id="address"
                                 name="address" autocomplete="street-address" maxlength="500" rows="5"
                                 placeholder="آدرس کامل"></textarea></div><button id="saveProfileBtn"
-                            class="account-save-button" type="submit"><span class="save-text">SAVE CHANGES</span><span
+                            class="account-save-button" type="submit"><span class="save-text">ذخیره تغییرات</span><span
                                 class="save-arrow">→</span></button>
                     </form>
                 </section>
@@ -80,7 +83,7 @@
         <div class="account-modal-backdrop" data-close-success></div>
         <div class="account-modal-box">
             <div class="account-modal-icon">✓</div>
-            <div class="account-modal-label">PROFILE UPDATED</div>
+            <div class="account-modal-label">پروفایل به‌روز شد</div>
             <h2 lang="fa">اطلاعات ذخیره شد</h2>
             <p lang="fa">اطلاعات پروفایل شما با موفقیت به‌روزرسانی شد.</p><button id="successModalOk" type="button"
                 class="account-modal-button" lang="fa">متوجه شدم</button>
@@ -91,7 +94,7 @@
         <div class="account-modal-box"><button id="closeProfileErrorModal" type="button"
                 class="account-modal-close">×</button>
             <div class="account-modal-icon">!</div>
-            <div class="account-modal-label">PROFILE ERROR</div>
+            <div class="account-modal-label">خطای پروفایل</div>
             <h2>عملیات انجام نشد</h2>
             <p id="profileErrorText">خطایی رخ داده است.</p><button id="profileErrorOk" type="button"
                 class="account-modal-button" lang="fa">متوجه شدم</button>

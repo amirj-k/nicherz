@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/font/Vazirmatn-ExtraBold.woff2" crossorigin>
   <link rel="stylesheet" href="/nicherz.css?v=2026112601">
   <link rel="stylesheet" href="/toast.css?v=2026112601">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"آلبوم‌های هارد راک","url":"https://nicherz.ir/genre/hard-rock","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://nicherz.ir/product/back-in-black-acdc","name":"Back in Black — AC/DC"},{"@type":"ListItem","position":2,"url":"https://nicherz.ir/product/black-breaker-acdc","name":"Ballbreaker — AC/DC"},{"@type":"ListItem","position":3,"url":"https://nicherz.ir/product/appetite-for-festruction-guns-n-roses","name":"Appetite for Destruction — Guns N' Roses"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"آلبوم‌های هارد راک","url":"https://nicherz.ir/genre/hard-rock","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://nicherz.ir/product/ac-dc-back-in-black","name":"Back in Black — AC/DC"},{"@type":"ListItem","position":2,"url":"https://nicherz.ir/product/ac-dc-ballbreaker","name":"Ballbreaker — AC/DC"},{"@type":"ListItem","position":3,"url":"https://nicherz.ir/product/guns-n-roses-appetite-for-destruction","name":"Appetite for Destruction — Guns N' Roses"}]}</script>
 </head>
 <body class="">
 <header class="site-header" data-site-header>
@@ -35,12 +35,13 @@
     </a>
     <nav class="site-nav" aria-label="ناوبری اصلی"><a href="/shop">آلبوم‌ها</a><a href="/artists">هنرمندان</a><a href="/genres" class="is-active" aria-current="page">ژانرها</a><a href="/blog">وبلاگ</a><a href="/custom-order">سفارش اختصاصی</a><a href="/contact">تماس</a></nav>
     <div class="site-actions">
-      <form class="site-search" action="/shop" method="get" role="search">
+      <form class="site-search" action="/shop" method="get" role="search" data-site-search>
         <label class="sr-only" for="site-search-input">جستجوی آلبوم یا هنرمند</label>
-        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off">
+        <input id="site-search-input" name="q" type="search" placeholder="جستجو…" autocomplete="off" aria-controls="siteSearchPanel" aria-expanded="false">
         <button type="submit" aria-label="جستجو">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.14l4.23 4.23-1.42 1.42-4.23-4.23A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
         </button>
+        <div class="site-search__panel" id="siteSearchPanel" role="listbox" aria-label="نتایج جستجو" hidden></div>
       </form>
       <a class="site-action site-cart" href="/cart" aria-label="سبد خرید">سبد <span id="cartHeaderCount">(۰)</span></a>
       <a class="site-action" href="/account" data-auth-link>حساب</a>
@@ -56,7 +57,7 @@
     <div class="listing-hero__meta"><span><strong>۳</strong> آلبوم</span><span><strong>۲</strong> هنرمند</span><span>Hard Rock</span></div>
   </section>
   <section class="listing-body">
-    <div class="album-grid"><a class="album-card" href="/product/back-in-black-acdc" data-album data-artist="ac-dc" data-artist-name="AC/DC" data-title="Back in Black" data-genre="hard-rock" data-year="1980" data-price="620000" data-stock="5" data-search="back in black ac/dc هارد راک atlantic" style="--i:0">
+    <div class="album-grid"><a class="album-card" href="/product/ac-dc-back-in-black" data-album data-artist="ac-dc" data-artist-name="AC/DC" data-title="Back in Black" data-genre="hard-rock" data-year="1980" data-price="620000" data-stock="5" data-search="back in black ac/dc هارد راک atlantic" style="--i:0">
   <span class="album-card__cover"><img src="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/back-in-black-acdc/main-1789320937721.jpg?width=600&amp;quality=78" srcset="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/back-in-black-acdc/main-1789320937721.jpg?width=360&amp;quality=78 360w, https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/back-in-black-acdc/main-1789320937721.jpg?width=600&amp;quality=78 600w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw" width="600" height="600" alt="Back In Black | AC/DC" loading="lazy" decoding="async"><span class="album-card__format">CD</span></span>
   <span class="album-card__body">
     <span class="album-card__artist">AC/DC</span>
@@ -65,7 +66,7 @@
     <span class="album-card__bottom"><span class="album-card__price">۶۲۰٬۰۰۰ تومان</span><span class="album-card__cta">مشاهده</span></span>
   </span>
 </a>
-<a class="album-card" href="/product/black-breaker-acdc" data-album data-artist="ac-dc" data-artist-name="AC/DC" data-title="Ballbreaker" data-genre="hard-rock" data-year="1995" data-price="620000" data-stock="5" data-search="ballbreaker ac/dc هارد راک albert" style="--i:1">
+<a class="album-card" href="/product/ac-dc-ballbreaker" data-album data-artist="ac-dc" data-artist-name="AC/DC" data-title="Ballbreaker" data-genre="hard-rock" data-year="1995" data-price="620000" data-stock="5" data-search="ballbreaker ac/dc هارد راک albert" style="--i:1">
   <span class="album-card__cover"><img src="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/black-breaker-acdc/main-1789321195242.jpg?width=600&amp;quality=78" srcset="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/black-breaker-acdc/main-1789321195242.jpg?width=360&amp;quality=78 360w, https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/black-breaker-acdc/main-1789321195242.jpg?width=600&amp;quality=78 600w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw" width="600" height="600" alt="Black Breaker | AC/DC" loading="lazy" decoding="async"><span class="album-card__format">CD</span></span>
   <span class="album-card__body">
     <span class="album-card__artist">AC/DC</span>
@@ -74,7 +75,7 @@
     <span class="album-card__bottom"><span class="album-card__price">۶۲۰٬۰۰۰ تومان</span><span class="album-card__cta">مشاهده</span></span>
   </span>
 </a>
-<a class="album-card" href="/product/appetite-for-festruction-guns-n-roses" data-album data-artist="guns-n-roses" data-artist-name="Guns N&#039; Roses" data-title="Appetite for Destruction" data-genre="hard-rock" data-year="1987" data-price="620000" data-stock="5" data-search="appetite for destruction guns n&#039; roses هارد راک geffen" style="--i:2">
+<a class="album-card" href="/product/guns-n-roses-appetite-for-destruction" data-album data-artist="guns-n-roses" data-artist-name="Guns N&#039; Roses" data-title="Appetite for Destruction" data-genre="hard-rock" data-year="1987" data-price="620000" data-stock="5" data-search="appetite for destruction guns n&#039; roses هارد راک geffen" style="--i:2">
   <span class="album-card__cover"><img src="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/appetite-for-festruction-guns-n-roses/main-1789321059715.jpg?width=600&amp;quality=78" srcset="https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/appetite-for-festruction-guns-n-roses/main-1789321059715.jpg?width=360&amp;quality=78 360w, https://upuqgnysdzqlxpfehqhp.supabase.co/storage/v1/render/image/public/product_image/appetite-for-festruction-guns-n-roses/main-1789321059715.jpg?width=600&amp;quality=78 600w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw" width="600" height="600" alt="Appetite For Festruction | Guns &#039;N Roses" loading="lazy" decoding="async"><span class="album-card__format">CD</span></span>
   <span class="album-card__body">
     <span class="album-card__artist">Guns N&#039; Roses</span>
@@ -121,6 +122,7 @@
 </footer>
   <script src="/toast.js?v=2026112601"></script>
   <script type="module" src="/header-auth.js?v=2026112601"></script>
+  <script type="module" src="/header-search.js?v=2026112601"></script>
 
 </body>
 </html>

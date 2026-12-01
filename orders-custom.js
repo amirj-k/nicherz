@@ -94,7 +94,7 @@ function render(orders) {
       <div class="order-card-main">
         <div class="order-card-top">
           <div>
-            <div class="order-card-number" dir="ltr">CUSTOM #${escapeHtml(order.id)}${order.order_id ? ` · ORDER #${escapeHtml(order.order_id)}` : ""}</div>
+            <div class="order-card-number" dir="ltr">اختصاصی #${escapeHtml(order.id)}${order.order_id ? ` · سفارش #${escapeHtml(order.order_id)}` : ""}</div>
             <div class="order-card-date">${escapeHtml(formatDate(order.created_at))}</div>
             <div class="order-card-date" dir="rtl">${escapeHtml(detailLine(order))}</div>
           </div>

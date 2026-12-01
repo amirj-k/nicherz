@@ -437,21 +437,21 @@ function applyCustomChrome() {
     if (!isCustomMode) return;
 
     const title = $("checkoutTitle");
-    if (title) title.textContent = "CUSTOM CHECKOUT";
+    if (title) title.textContent = "تسویه سفارش اختصاصی";
 
     const subtitle = $("checkoutSubtitle");
-    if (subtitle) subtitle.textContent = "SHIPPING & PAYMENT";
+    if (subtitle) subtitle.textContent = "ارسال و پرداخت";
 
     const backCart = $("checkoutBackCart");
     if (backCart) {
         backCart.href = "/#custom-order";
-        backCart.textContent = "← BACK TO CUSTOM ORDER";
+        backCart.textContent = "← بازگشت به سفارش اختصاصی";
     }
 
     const errorBack = $("checkoutPageErrorBack");
     if (errorBack) {
         errorBack.href = "/#custom-order";
-        errorBack.textContent = "← BACK TO CUSTOM ORDER";
+        errorBack.textContent = "← بازگشت به سفارش اختصاصی";
     }
 
     if (customDraft?.contact_name && !$("shippingName")?.value) {
@@ -581,7 +581,7 @@ function renderItems() {
                 <div class="checkout-item-info">
                     <h3>${esc(label)}</h3>
                     ${detail ? `<p>${esc(detail)}</p>` : ""}
-                    <p>QTY: 1</p>
+                    <p>تعداد: 1</p>
                     ${hasImage ? "<p>📷 طرح پیوست شده</p>" : ""}
                 </div>
                 <div class="checkout-item-price">${money(subtotal())}</div>
@@ -629,14 +629,14 @@ function renderItems() {
                         </h3>
 
                         <p>
-                            SIZE:
+                            نسخه:
                             ${esc(product.size)}
                         </p>
 
                         ${product.sku
                         ? `
                                     <p>
-                                        SKU:
+                                        کد:
                                         ${esc(product.sku)}
                                     </p>
                                 `
@@ -644,7 +644,7 @@ function renderItems() {
                     }
 
                         <p>
-                            QTY:
+                            تعداد:
                             ${quantity}
                         </p>
 
@@ -742,7 +742,7 @@ async function placeOrder(event) {
     if (!currentUser) {
         location.href = isCustomMode
             ? "/login?redirect=customcheckout"
-            : "/login?redirect=checkout";
+            : "/login?redirect=/checkout";
 
         return;
     }
@@ -1069,7 +1069,7 @@ async function init() {
         if (!currentUser) {
             const loginHref = isCustomMode
                 ? "/login?redirect=customcheckout"
-                : "/login?redirect=checkout";
+                : "/login?redirect=/checkout";
 
             location.href = loginHref;
 

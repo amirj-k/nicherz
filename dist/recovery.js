@@ -29,14 +29,14 @@ if (recoveryForm) {
 
         if (!email) {
             message.textContent =
-                "Please enter your email.";
+                "ایمیلت را وارد کن.";
 
             return;
         }
 
 
         recoverBtn.disabled = true;
-        recoverBtn.textContent = "Sending...";
+        recoverBtn.textContent = "در حال ارسال…";
 
 
         try {
@@ -66,7 +66,7 @@ if (recoveryForm) {
 
 
             message.textContent =
-                "Password reset link sent. Check your email.";
+                "لینک بازیابی رمز عبور ارسال شد. ایمیلت را بررسی کن.";
 
 
         } catch (error) {
@@ -77,13 +77,13 @@ if (recoveryForm) {
             );
 
             message.textContent =
-                "Something went wrong. Please try again.";
+                "مشکلی پیش آمد. دوباره تلاش کن.";
 
         } finally {
 
             recoverBtn.disabled = false;
             recoverBtn.textContent =
-                "Recover password";
+                "بازیابی رمز عبور";
         }
 
     });
